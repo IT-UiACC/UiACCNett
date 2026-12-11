@@ -1,0 +1,5 @@
+﻿Nokkel,Verdi,Forklaring
+partner_pdf_url,,"Lim inn offentlig Google Drive- eller Canva-lenke (https://...) til bedriftspresentasjon/partner-PDF"
+ressurs_mappe_url,,"Lim inn offentlig Google Disk-mappelenke (https://drive.google.com/drive/folders/...) til medlemmenes ressursbibliotek"
+medlem_skjema_url,https://docs.google.com/forms/d/e/1FAIpQLSdJ9Ol_Li7k5ljvVv1ecCOG3ly1c0FMGzlRXK3NAT-8b0hvaA/viewform,"Lenke til innmeldingsskjema (valgfritt, overstyrer standardlenke hvis fylt ut)"
+kontakt_epost,uiacaseclub@gmail.com,"Styrets kontakt-e-post vist på nettsiden og brukt ved kopiering"

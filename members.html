@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>window.location.replace('index.html#members');</script>
 
   <!-- Primary Meta Tags -->
   <title>UiA Case Club | For medlemmer</title>
@@ -22,18 +23,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="UiA Case Club">
   <meta property="og:url" content="https://uiacaseclub.no/members.html">
-  <meta property="og:title" content="For Members (For medlemmer) — UiA Case Club">
+  <meta property="og:title" content="For Members (For medlemmer), UiA Case Club">
   <meta property="og:description" content="UiA Case Club member hub: workshop schedules, toolkits, and official Certificate of Membership verification.">
-  <meta property="og:image" content="https://uiacaseclub.no/assets/UiACC-Styrebilde.png">
+  <meta property="og:image" content="https://uiacaseclub.no/assets/og-share.jpg">
   <meta property="og:locale" content="no_NO">
   <meta property="og:locale:alternate" content="en_US">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://uiacaseclub.no/members.html">
-  <meta name="twitter:title" content="For Members — UiA Case Club">
+  <meta name="twitter:title" content="For Members, UiA Case Club">
   <meta name="twitter:description" content="Access toolkits, workshop schedules, and request your official Certificate of Membership.">
-  <meta name="twitter:image" content="https://uiacaseclub.no/assets/UiACC-Styrebilde.png">
+  <meta name="twitter:image" content="https://uiacaseclub.no/assets/og-share.jpg">
 
   <!-- Geographic Targeting -->
   <meta name="geo.region" content="NO-42">
@@ -53,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=26.0">
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -195,8 +196,7 @@
     <!-- Subpage Hero -->
     <section class="subpage-hero">
       <div class="page-container center-col">
-        <div class="subpage-badge reveal" data-i18n="members_hero_tag">Member Portal & Resources</div>
-        <h1 class="subpage-title reveal" data-i18n="members_hero_title">UiA Case Club Members</h1>
+        <h1 class="subpage-title reveal" data-i18n="members_hero_title">UiA Case Club Medlemmer</h1>
         <p class="subpage-desc reveal delay-1" data-i18n="members_hero_desc">
           Access workshop schedules, case problem libraries, toolkits, and community updates. Everything you need to excel as a student case solver at the University of Agder.
         </p>
@@ -209,26 +209,25 @@
         <div class="certificate-card reveal">
           <div class="certificate-header">
             <div class="certificate-icon-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
               </svg>
             </div>
             <div>
-              <span class="certificate-badge-tag" data-i18n="cert_badge">Official Verification</span>
-              <h2 class="certificate-title" data-i18n="cert_title">Do you want a certificate of membership?</h2>
+              <h2 class="certificate-title" data-i18n="cert_title">Ønsker du medlemsbevis eller diplom?</h2>
             </div>
           </div>
 
           <p class="certificate-desc" data-i18n="cert_desc">
-            Active members can request an official Certificate of Membership (diploma) from UiA Case Club to document their case-solving training and extracurricular commitment on their CV and LinkedIn. Send an email with your full name and study program, and our executive board will issue your certificate.
+            Aktive medlemmer kan be om et offisielt diplom og bekreftelse på medlemskap fra UiA Case Club til bruk på CV og LinkedIn. Send oss en e-post med ditt navn og studieprogram, så utsteder styret ditt personlige medlemsbevis.
           </p>
 
           <div class="certificate-actions">
             <a href="mailto:uiacaseclub@gmail.com?subject=UiA%20Case%20Club%20-%20Request%20for%20Certificate%20of%20Membership&body=Hi%20UiA%20Case%20Club%20Board%2C%0A%0AI%20would%20like%20to%20request%20an%20official%20Certificate%20of%20Membership.%0A%0AMy%20information%3A%0AFull%20Name%3A%20%0AStudy%20Program%20%26%20Year%3A%20%0AStudent%20ID%20(optional)%3A%20%0A%0AThank%20you!" class="btn btn-primary btn-callout" data-i18n="cert_btn_email">
-              Request Certificate via Email
+              Be om medlemsbevis via e-post
             </a>
             <button type="button" class="btn btn-secondary btn-copy-email" id="cert-copy-email-btn" data-i18n="cert_btn_copy">
-              Copy uiacaseclub@gmail.com
+              Kopier uiacaseclub@gmail.com
             </button>
           </div>
         </div>
@@ -238,10 +237,9 @@
     <!-- Member Activities & Resources Grid -->
     <section class="section-container">
       <div class="page-container center-col">
-        <div class="section-label reveal" data-i18n="members_sec_label">Member Hub</div>
-        <h2 class="section-heading reveal" data-i18n="members_sec_heading">Resources & Activities</h2>
+        <h2 class="section-heading reveal" data-i18n="members_sec_heading">Medlemsfordeler, verktøy & konkurranser</h2>
         <p class="section-subheading reveal" data-i18n="members_sec_subheading">
-          Everything available to active members of UiA Case Club.
+          Hva du får tilgang til som aktivt medlem i UiA Case Club.
         </p>
 
         <!-- Member Workshop Showcase Banner -->
@@ -249,7 +247,6 @@
           <div class="panning-image-wrap">
             <img src="assets/photos/casetraining-workshop.jpg" alt="UiA Case Club Workshop & Casetrening" class="panning-img" loading="lazy">
             <div class="panning-image-overlay">
-              <span class="panning-badge">Praktisk Caseløsning • Campus Kristiansand</span>
               <p class="panning-caption">Aktive workshops hvor studenter bryter ned reelle forretningscaser i tverrfaglige team.</p>
             </div>
           </div>
@@ -413,7 +410,6 @@
       <!-- Step 1: Registration Form Pane -->
       <div class="join-pane-form" id="join-pane-form">
         <div class="join-modal-header">
-          <span class="join-modal-badge" data-i18n="join_modal_badge">UiA Case Club • Registration</span>
           <h2 class="join-modal-title" id="join-modal-title" data-i18n="join_modal_title">Join UiA Case Club</h2>
           <p class="join-modal-lead" data-i18n="join_modal_lead">Open to all students across every study discipline. Complete the details below to join.</p>
         </div>
@@ -507,6 +503,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="ios-toast" role="alert" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=17.0"></script>
 </body>
 </html>

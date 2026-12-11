@@ -1,17 +1,9 @@
-// Immediate theme, text size & language initialization to prevent flash
-(function() {
-  const savedTheme = localStorage.getItem('uiacc_theme') || 'light';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  const savedSize = localStorage.getItem('uiacc_text_size') || 'normal';
-  document.documentElement.setAttribute('data-text-size', savedSize);
-  const savedLang = localStorage.getItem('uiacc_lang_v2') || 'no';
-  document.documentElement.setAttribute('lang', savedLang);
-})();
-
 document.addEventListener('DOMContentLoaded', () => {
+  initFrontpageIntro();
   initLanguageSwitcher();
   initSettingsWidget();
-  initActiveNavLink();
+  initSpaRouter();
+  initNavbarGliders();
   initAudienceEdgeSlideToggle();
   initMobileNavigation();
   initFaqAccordion();
@@ -22,158 +14,323 @@ document.addEventListener('DOMContentLoaded', () => {
   initDynamicYear();
   initJoinModal();
   initPreviousBoardsAccordion();
+  initBoardSheetSync();
+  initCaseNightBuilder();
 });
+
+/* ==========================================================================
+   0. Board Google Sheet & Contact Form Configuration (Easy Board Setup)
+   ========================================================================== */
+const BOARD_DATA_CONFIG = {
+  // Google Sheet ID for kommende arrangementer (rad 3 = kolonnetitler, rad 4+ = data)
+  sheetId: '12t2ddXc-M6-jvl3EbNcqNWyoEbb_PACEEBVoiyDmnEU',
+  // Google Drive Folder ID for medlemmenes ressursbibliotek
+  driveFolderId: '1OvqpM-XbckSVKZWx40mMsvpSVVOuenm0',
+  eventsGid: '0',
+  eventsRange: 'A3:Z',
+  eventsHeaderRows: 1,
+  settingsTab: 'Innstillinger',
+  cacheKey: 'uiacc_board_sheet_cache_v2',
+  cacheTtlMs: 5 * 60 * 1000
+};
+
+const CONTACT_FORM_CONFIG = {
+  // Sender direkte til uiacaseclub@gmail.com uten e-postprogram (første innsending krever én engangsbekreftelse i innboksen)
+  endpoint: 'https://formsubmit.co/ajax/uiacaseclub@gmail.com',
+  fallbackEmail: 'uiacaseclub@gmail.com'
+};
+
+function trapFocus(container, e) {
+  if (!container || e.key !== 'Tab') return;
+  const focusables = Array.from(
+    container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ).filter(el => el.offsetParent !== null && !el.classList.contains('visually-hidden'));
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
 
 /* ==========================================================================
    1. Bilingual Language Switcher (EN / NO) with Glider & Persistence
    ========================================================================== */
 const I18N = {
   en: {
+    skip_to_content: "Skip to main content",
+
     // Navigation
     nav_home: "Home",
+    nav_case_club: "UiA Case Club",
+    nav_case_teams: "UiA Case Teams",
+    nav_partners: "For Companies",
     nav_about: "About",
     nav_board: "Board",
-    nav_members: "For Members",
+    nav_members: "Members",
     btn_join_nav: "Join Us",
     btn_join_mobile: "Join UiA Case Club",
-    
+
     // Frontpage Hero
     hero_title_1: "Real Strategy.",
     hero_title_2: "Real Impact.",
-    hero_desc: "The student-driven case solving organization at the University of Agder. We bridge academic theory and executive business strategy through workshops, company case nights, and national competitions.",
-    btn_join_hero: "Join UiA Case Club",
-    btn_partner_hero: "Partner With Us",
-    hero_meta_1: "Open to All UiA Students",
-    hero_meta_2: "All Disciplines & Study Years",
-    hero_meta_3: "Kristiansand Campus",
+    hero_desc: "UiA's student organization for case solving, strategy, and corporate connection, open to all study programs.",
+    btn_join_hero: "Join Us",
+    btn_partner_hero: "For Companies",
+    hero_reassurance: "No prior experience or attendance required, drop in whenever it suits you.",
+    hero_meta_1: "200+ Members",
+    hero_meta_2: "20+ Study Programs",
+    hero_meta_3: "All Study Years",
+    hero_meta_4: "Campus Kristiansand",
 
     // Section 01
-    label_01: "01 / What We Do",
-    heading_01: "The Case Method",
-    subheading_01: "Analyze real dilemmas, structure clear data, and pitch directly to executives.",
-    c1_title: "Structured Workshops",
-    c1_text: "Master MECE, issue trees, and financial sanity models.",
-    c2_title: "Company Case Nights",
-    c2_text: "Solve live strategic dilemmas alongside corporate executives.",
-    c3_title: "National Competitions",
-    c3_text: "Represent UiA in championships across Norway and the Nordics.",
-    sec1_banner_tag: "Championship Stage • Real Impact",
-    sec1_banner_caption: "Representing UiA on the national stage with analytical rigor and boardroom presence.",
-    btn_more_about_case_club: "More about Case Club",
+    heading_01: "From theory to the boardroom.",
+    subheading_01: "Solve real business challenges in teams and pitch directly to industry leaders.",
+    c1_title: "Workshops",
+    c1_text: "Master structured problem solving and slide craft. No prior experience needed.",
+    c2_title: "Case Nights",
+    c2_text: "Tackle real challenges from firms like PwC, EY, and BDO alongside their advisors.",
+    c3_title: "Competitions",
+    c3_text: "Compete for a spot on UiA delegations at national and Nordic championships.",
+    sec1_banner_caption: "UiA students on the Nordic Case Challenge stage with sharp analysis and delivery.",
+    btn_more_about_case_club: "What is a Case Club?",
 
     // Section 01 Deep Dive Modal
-    modal_case_tag: "Deep Dive",
     modal_case_title: "What is a Case Club?",
-    modal_case_lead: "An international university tradition bridging academic theory and executive strategic leadership.",
-    modal_case_sec1_title: "The Case Concept",
-    modal_case_sec1_desc: "A Case Club is a student-driven organization focused on solving real-world business challenges using the case method pioneered by top global institutions. Students step into the shoes of CEOs, board members, or strategy consultants to diagnose complex organizational bottlenecks, develop data-backed solutions, and pitch their recommendations directly to industry leaders.",
-    modal_case_sec2_title: "What We Do in Practice",
-    modal_case_sec2_desc: "We run hands-on workshops, mock competitions, and company case nights. Members work in teams under timed conditions to analyze messy data, structure arguments using frameworks like MECE and Issue Trees, build clean executive slide decks, and deliver compelling presentations followed by rigorous Q&A sessions.",
-    modal_case_sec3_title: "Dual Benefits: Learning & Social",
-    modal_case_learn_title: "Learning & Career Growth",
-    modal_case_learn_desc: "Develop practical strategic thinking, quantitative modeling, slide craft, and high-pressure communication. Case solving is one of the single most recognized student activities by top consulting firms, investment banks, and multinational companies.",
-    modal_case_social_title: "Community & Network",
-    modal_case_social_desc: "Connect with ambitious peers across IT, Business, Engineering, Law, and Social Sciences. Enjoy collaborative pizza sessions, social gatherings, and the thrill of representing UiA at national competitions.",
-    modal_case_sec4_title: "UiA Case Club In-Depth",
-    modal_case_sec4_desc: "UiA Case Club is the student-driven case solving hub at the University of Agder. We are 100% open to all students across every study discipline and study year, with no prior experience required. Our mission is to empower UiA students with world-class problem-solving capabilities while representing Agder on the national stage.",
+    modal_case_lead: "An international student tradition bridging academic theory and strategic practice.",
+    modal_case_sec1_title: "The Case Method",
+    modal_case_sec1_desc: "Step into the role of an advisor or executive, analyze a real commercial dilemma, and deliver a data-backed recommendation.",
+    modal_case_sec2_title: "How We Train",
+    modal_case_sec2_desc: "We work in teams across workshops and corporate nights using MECE frameworks, quick quantitative checks, and clear storytelling.",
+    modal_case_sec3_title: "Academic & Social Value",
+    modal_case_learn_title: "Skills & Career",
+    modal_case_learn_desc: "Practice case interviews, executive slide design, and confident pitching, directly relevant for consulting and corporate roles.",
+    modal_case_social_title: "UiA Network",
+    modal_case_social_desc: "Meet peers from every faculty at casual pizza nights, corporate case sessions, and national trips.",
+    modal_case_sec4_title: "Open to All Students",
+    modal_case_sec4_desc: "No prior experience is required, whether you are in your first-year bachelor or finishing a master.",
     modal_case_btn_join: "Join Case Club",
     modal_case_btn_close: "Close",
 
     // Section 02 Pathways (Streamlined)
-    label_02: "02 / Pathways",
-    heading_02: "Explore Your Opportunity",
-    subheading_02: "Connecting ambitious students with top corporate leaders.",
+    heading_02: "For students and industry leaders.",
+    subheading_02: "Choose your perspective, build skills as a student, or spot talent as a partner.",
     tab_students: "For Students",
-    tab_companies: "For Companies & Partners",
-    st_pill_1: "Community & Access",
-    st_title_1: "Interdisciplinary Community",
-    st_text_1: "Open to all active UiA students across Business, IT, Engineering, Law, and Social Sciences.",
-    st_banner_tag: "Campus Kristiansand • Active Workshops",
-    st_banner_caption: "Hands-on collaborative problem solving, live case crackings, and mentorship sessions.",
-    st_pill_2: "Skills & Career",
-    st_title_2: "Accelerate Your Career",
-    st_text_2: "Master executive slide design, quantitative problem deconstruction, and high-pressure boardroom pitching.",
-    btn_join_form: "Join UiA Case Club",
-    st_callout_title: "Ready to join the club?",
-    st_callout_text: "All UiA students are accepted. Fill in the quick registration form to get started.",
-    co_pill_1: "Case Nights",
+    tab_companies: "For Companies",
+    st_title_1: "Open to All",
+    st_text_1: "An interdisciplinary hub across Business, IT, Engineering, and Law, no prerequisites required.",
+    st_banner_caption: "Hands-on team problem solving, case drills, and an active student community.",
+    st_title_2: "Stronger CV & Case Craft",
+    st_text_2: "Train for case interviews, sharp slide decks, and confident delivery under pressure.",
+    btn_join_form: "Join Us",
+    st_callout_title: "Ready to try a case?",
+    st_callout_text: "Sign up in under a minute and receive invites to our next session.",
     co_title_1: "Host a Case Night",
-    co_text_1: "Present a live strategic bottleneck from your organization and receive fresh, data-driven student solutions.",
-    co_banner_tag: "Corporate Case Nights • Executive Solving",
-    co_banner_caption: "Direct engagement with top student talent tackling live commercial challenges.",
-    co_pill_2: "Talent",
-    co_title_2: "Spot Top Talent Early",
-    co_text_2: "Observe analytical rigor, teamwork, and communication in real time before formal interview cycles.",
-    btn_email_co: "Partner With Us",
+    co_text_1: "Present a real challenge and receive fresh, data-driven ideas from interdisciplinary student teams.",
+    co_banner_caption: "Engaged students tackling real commercial bottlenecks for corporate partners.",
+    co_title_2: "Spot Talent Live",
+    co_text_2: "Observe analysis, teamwork, and presentation skills in action, before formal interview rounds.",
+    co_callout_title: "Partner with UiA Case Club",
+    co_callout_text: "We handle venue, marketing, and sign-ups, you bring the case.",
+    co_btn_explore_partners: "Explore For Companies",
+    co_btn_book_night: "Book a Case Night",
     btn_copy_email: "Copy Email",
-    co_callout_title: "Let's discuss a partnership",
-    co_callout_text: "Reach out directly to schedule a brief introductory chat or plan a case evening.",
 
-    // Section 03 Schedule (Streamlined)
-    label_03: "03 / Schedule",
-    heading_03: "Upcoming Sessions",
-    subheading_03: "Regular sessions held at Campus Kristiansand.",
+    // Dual Student Structure (UiA Case Club & UiA Case Teams)
+    struct_eyebrow: "Launching This Spring",
+    struct_title: "The Structure of UiA Case Club",
+    struct_subtitle: "This spring we are taking the club to the next level. Alongside our open events for all students, we are launching UiA Case Teams for those who want to compete.",
+    struct_club_pill: "Open to all students",
+    struct_club_title: "UiA Case Club",
+    struct_club_desc: "UiA Case Club is open to every student at UiA. Get a low-threshold arena focused on community, learning, and hands-on experience.",
+    struct_club_li1: "Monthly case nights",
+    struct_club_li2: "Social member evenings",
+    struct_club_li3: "Summer & Christmas socials",
+    struct_club_li4: "Workshops and networking",
+    struct_club_btn_join: "Join Case Club",
+    struct_club_btn_more: "Read more about UiA Case Club",
+    struct_teams_pill: "Starting this spring",
+    struct_teams_title: "UiA Case Teams",
+    struct_teams_desc: "UiA Case Teams consists of 3 dedicated teams of 4 bachelor students each, selected through a targeted recruitment process.",
+    struct_teams_li1: "Specialized training track",
+    struct_teams_li2: "Close coaching and case training year-round",
+    struct_teams_li3: "National and international competitions",
+    struct_teams_btn_more: "Read more about UiA Case Teams",
+
+    // Full-Page Deep Dives (#case-club & #case-teams)
+    subpage_back_home: "Back to home",
+    club_page_switch_teams: "Also explore: UiA Case Teams",
+    club_page_title: "UiA Case Club",
+    club_page_desc: "UiA's open, low-threshold student organization for case solving, networking, and hands-on learning, open to every study program at the University of Agder.",
+    club_stat1_num: "200+",
+    club_stat1_lbl: "Active members",
+    club_stat2_num: "20+",
+    club_stat2_lbl: "Study programs",
+    club_stat3_num: "All Years",
+    club_stat3_lbl: "No prerequisites",
+    club_sec1_heading: "What you get as a member",
+    club_sec1_sub: "Practical training, industry exposure, and a welcoming social community at Campus Kristiansand.",
+    club_f1_title: "Monthly case nights",
+    club_f1_desc: "Solve real commercial challenges in teams, receive direct feedback, and wrap up with dinner and mingling.",
+    club_f2_title: "Workshops & case craft",
+    club_f2_desc: "Build core skills in MECE structuring, quick quantitative logic, slide design, and confident stage delivery.",
+    club_f3_title: "Social community",
+    club_f3_desc: "Member socials, summer & Christmas gatherings, and new connections across faculties and study years.",
+    club_banner_caption: "Low-threshold learning and community, join regardless of background or study program.",
+    club_s1_title: "No prerequisites required",
+    club_s1_desc: "Whether you are in your first year of a bachelor degree or finishing a master's, UiA Case Club is designed for learning from scratch at your own pace.",
+    club_s2_title: "Pathway to UiA Case Teams",
+    club_s2_desc: "For students aiming to push further into competitive case solving, we are launching UiA Case Teams this spring as our dedicated competition track.",
+    club_cta_title: "Ready to join?",
+    club_cta_desc: "Sign up in under a minute, receive invites to our next session.",
+    club_cta_teams: "Explore UiA Case Teams",
+
+    teams_page_switch_club: "Also explore: UiA Case Club",
+    teams_page_title: "UiA Case Teams",
+    teams_page_desc: "Our new dedicated track for UiA bachelor students seeking specialized training, close coaching, and national and international case competitions.",
+    teams_stat1_num: "3",
+    teams_stat1_lbl: "Dedicated teams",
+    teams_stat2_num: "4",
+    teams_stat2_lbl: "Bachelor students per team",
+    teams_stat3_num: "Spring",
+    teams_stat3_lbl: "Program launch",
+    teams_sec1_heading: "How the program works",
+    teams_sec1_sub: "A structured track built for students ready to take case solving to competition level.",
+    teams_f1_title: "Specialized training track",
+    teams_f1_desc: "Focused sessions in strategy, financial logic, slide architecture, and competition-level pitching.",
+    teams_f2_title: "Close coaching year-round",
+    teams_f2_desc: "Fixed teams train together throughout the year with regular sparring and feedback on real case tasks.",
+    teams_f3_title: "National & international competitions",
+    teams_f3_desc: "Represent the University of Agder in prestigious case competitions across Norway and abroad.",
+    teams_banner_caption: "Dedicated competition teams training together and representing UiA.",
+    teams_s1_title: "Targeted recruitment process",
+    teams_s1_desc: "We look for motivated bachelor students who combine curiosity, teamwork, and analytical drive. Attending regular club sessions is a plus, not a requirement.",
+    teams_s2_title: "More details coming soon",
+    teams_s2_desc: "Application deadlines, selection format, and the full schedule will be published here ahead of the spring launch.",
+    teams_cta_title: "Interested in UiA Case Teams?",
+    teams_cta_desc: "Join UiA Case Club today to train with us and be first to hear when team applications open this spring.",
+    teams_cta_contact: "Ask a question",
+
+    // Partners Page (#partners)
+    partners_eyebrow: "For Corporate Partners",
+    partners_hero_title: "Meet tomorrow's advisors and leaders",
+    partners_hero_desc: "Engage interdisciplinary UiA students with real business challenges. We handle venues, sign-ups, and logistics, you bring the case.",
+    partners_stat1_num: "200+",
+    partners_stat1_lbl: "Active members",
+    partners_stat2_num: "20+",
+    partners_stat2_lbl: "Study programs",
+    partners_stat3_num: "2–3 hrs",
+    partners_stat3_lbl: "Focused case night",
+    partners_trust_label: "Past case nights & collaborations",
+    partners_why_heading: "Why partner with UiA Case Club?",
+    partners_why_sub: "Three reasons consulting firms, finance teams, and industry leaders host sessions with us.",
+    partners_w1_title: "See talent in action",
+    partners_w1_desc: "Evaluate analytical rigor, teamwork, and pitching live, far sharper than a CV alone.",
+    partners_w2_title: "Fresh perspectives",
+    partners_w2_desc: "Get data-driven ideas from mixed teams across Business, IT, Engineering, and Law.",
+    partners_w3_title: "Turnkey execution",
+    partners_w3_desc: "Our board handles campus auditoriums, promotion, registration, and evening timing.",
+    partners_banner_caption: "Packed case evening at Campus Kristiansand, teamwork, jury pitches, and networking.",
+    partners_formats_heading: "Collaboration formats",
+    partners_formats_sub: "Tailor the format to your goals, from informal recruiting to full competitions.",
+    partners_badge_popular: "Most popular",
+    partners_f1_title: "Case Night (2–3 hrs)",
+    partners_f1_desc: "Present a real business dilemma, student teams solve and pitch to your jury, followed by dinner and mingling.",
+    partners_f2_title: "Skill Workshop",
+    partners_f2_desc: "Teach the frameworks, modeling habits, or industry insights your team relies on every day.",
+    partners_f3_title: "Championship & Partner",
+    partners_f3_desc: "Sponsor UiA Case Championship with a flagship case or support our Nordic competition delegations.",
+    partners_steps_heading: "How it works",
+    partners_steps_sub: "Three simple steps from first message to a full room on campus.",
+    partners_s1_title: "15-min intro call",
+    partners_s1_desc: "We align on target audience, preferred dates, and case theme.",
+    partners_s2_title: "We handle setup",
+    partners_s2_desc: "We promote across 200+ students and manage all campus logistics.",
+    partners_s3_title: "Evening at UiA",
+    partners_s3_desc: "Meet motivated candidates, watch sharp pitches, and build lasting ties.",
+    partners_cta_title: "Ready to host a case night at UiA?",
+    partners_cta_text: "Reach out for a quick chat, we reply fast and tailor the evening to your team.",
+    partners_btn_book: "Book a Case Night",
+    partners_btn_pdf: "Download Partner PDF",
+    builder_eyebrow: "Tailor your session",
+    builder_heading: "Configure your corporate event",
+    builder_subheading: "Pick your preferred format and semester, we prepare a tailored draft directly in the contact form.",
+    builder_lbl_format: "Format",
+    builder_opt_casenight: "Case Night (2–3 hrs)",
+    builder_opt_workshop: "Skill Workshop",
+    builder_opt_champ: "Championship & Partner",
+    builder_lbl_semester: "Timing",
+    builder_opt_autumn: "Autumn Semester",
+    builder_opt_spring: "Spring Semester",
+    builder_opt_flex: "Flexible Date",
+    builder_lbl_size: "Group Size",
+    builder_size_small: "20–40 students",
+    builder_size_mid: "40–80 students",
+    builder_size_large: "80+ students",
+    builder_lbl_addons: "Included / Options",
+    builder_addon_food: "Food & networking",
+    builder_addon_jury: "Jury & case materials",
+    builder_addon_recruit: "Recruiting / Stand",
+    builder_preview_label: "Draft preview",
+    builder_btn_apply: "Open contact form with draft",
+
+    // Upcoming Events
+    upcoming_heading: "Upcoming Events",
+    upcoming_subheading: "Next case nights, workshops, and championships at Campus Kristiansand.",
+    upcoming_note: "More dates are posted continuously on Instagram (@uiacaseclub) and in the member portal.",
+    upcoming_badge_featured: "Highlight",
+    upcoming_btn_register: "Register",
+    upcoming_btn_interest: "Ask / Sign Up",
+    upcoming_btn_calendar: "Add to Calendar",
+    upcoming_empty: "New dates for this semester are being finalized, follow us on Instagram or reach out!",
+
+    // Section 03 Schedule
+    heading_03: "What a semester looks like",
+    subheading_03: "From intro workshops to corporate case nights and championships at Campus Kristiansand.",
     sch_b1: "Session 01",
-    sch_t1: "Welcome & Case Foundations",
-    sch_d1: "Structured problem solving and interactive mini-challenge.",
+    sch_t1: "Kickoff & Case Intro",
+    sch_d1: "Low-threshold start with a practical mini-case in teams.",
     sch_b2: "Session 02",
-    sch_t2: "Frameworks & Financial Sanity",
-    sch_d2: "MECE structuring and rapid quantitative analysis.",
+    sch_t2: "Frameworks & Slide Craft",
+    sch_d2: "MECE structuring, quick estimations, and clear slides.",
     sch_b3: "Case Night",
     sch_t3: "Corporate Case Night",
-    sch_d3: "Live corporate challenge, pitch, and networking dinner.",
-    sch_b4: "Session 04",
+    sch_d3: "Live company case, jury pitch, and networking dinner.",
+    sch_b4: "Championship",
     sch_t4: "UiA Case Championship",
-    sch_d4: "Annual internal championship and national qualifiers.",
+    sch_d4: "Annual tournament and qualifiers for national competitions.",
 
     // Section 04 Social
-    label_04: "04 / Social Media",
-    heading_04: "Follow Our Journey",
-    subheading_04: "Session announcements, event recaps, and live competition updates.",
-    ig_desc: "Stories, workshop photos, and live coverage from case championships.",
+    heading_04: "Follow us on campus",
+    subheading_04: "Upcoming case nights, workshops, and highlights from championships.",
+    ig_desc: "Reminders, session snapshots, and live championship updates.",
     btn_follow_ig: "Follow on Instagram",
-    in_desc: "Professional updates, competition results, and partnership announcements.",
+    in_desc: "Corporate nights, competition results, and partnership news.",
     btn_connect_in: "Connect on LinkedIn",
 
-    // Section 05 Corporate Collaborations (NEW)
-    label_05_collab: "05 / Collaborations",
-    heading_05_collab: "Industry Partnerships",
-    subheading_05_collab: "We collaborate with industry leaders to bring live strategic challenges to our campus.",
-    collab_s1_tag: "Advisory",
-    collab_s1_title: "Management Consulting",
-    collab_s1_desc: "Top global and Nordic consultancies hosting interactive framework workshops and market-entry cases.",
-    collab_s2_tag: "Capital Markets",
-    collab_s2_title: "Investment Banking & Finance",
-    collab_s2_desc: "Financial institutions presenting valuation, capital allocation, and M&A dilemma scenarios.",
-    collab_s3_tag: "Industrial Leaders",
-    collab_s3_title: "Energy & Nordic Industry",
-    collab_s3_desc: "Leading Norwegian energy powerhouses and industrial corporations presenting transition cases.",
-    collab_s4_tag: "Tech & Innovation",
-    collab_s4_title: "Technology & Digital Advisory",
-    collab_s4_desc: "Software and digital enterprises challenging student teams to structure scalable tech solutions.",
-    collab_notice_title: "Corporate Partner Directory",
-    collab_notice_text: "Official corporate partner logos and case retrospective spotlights are currently undergoing formal consent and will be featured here shortly.",
-    btn_partner_collab: "Partner With Us",
-
-    // Section 06 FAQ
-    label_06: "06 / FAQ",
+    // Section 05 FAQ
     heading_06: "Frequently Asked Questions",
-    subheading_06: "Quick answers to common questions about joining or collaborating.",
+    subheading_06: "Quick answers about membership, workshops, and company partnerships.",
     faq_q1: "Do I need prior experience to join?",
-    faq_a1: "No. We teach all problem solving and slide structuring fundamentals from scratch during our introductory workshops.",
+    faq_a1: "No. We cover everything from scratch during our introductory sessions.",
     faq_q2: "Which fields of study can join?",
-    faq_a2: "All faculties! Students from Business, Economics, IT, Engineering, Law, and Social Sciences are warmly welcomed.",
+    faq_a2: "All programs at UiA! Business, IT, Engineering, Law, and Social Sciences complement each other.",
     faq_q3: "Who can join UiA Case Club?",
-    faq_a3: "All registered students at the University of Agder are welcome. Simply fill out the join form to be added to our member channels and updates.",
-    faq_q_cost: "Does it cost anything to participate?",
-    faq_a_cost: "No, it is completely free! All you need is to sign up for an activity, come, and enjoy!",
-    faq_q4: "How do companies get in touch for Case Nights?",
-    faq_a4: "Email us at uiacaseclub@gmail.com or use the Contact button in the lower right corner. We will coordinate dates, case topic, and campus logistics.",
+    faq_a3: "All registered students at the University of Agder across any study year.",
+    faq_q_cost: "Does it cost anything to be a member?",
+    faq_a_cost: "No, it costs nothing to be a member or participate in our events for students at UiA.",
+    faq_q4: "How do companies arrange a Case Night?",
+    faq_a4_prefix: "Email us at",
+    faq_a4_suffix: "or use the Contact button in the bottom right, we will coordinate dates and format.",
 
     // Footer
-    footer_join: "Join Club",
+    footer_join: "Join Us",
     footer_contact: "Contact",
-    footer_privacy: "Privacy & Compliance",
+    footer_privacy: "Privacy & Terms",
     footer_compliance_link: "Legal & Privacy Notice",
     footer_rights: "All rights reserved. Student-driven non-profit organization.",
     footer_ai_note: "This website was generated with the use of Vibe coding (AI generated).",
@@ -181,74 +338,74 @@ const I18N = {
     // Contact Widget
     contact_btn_label: "Contact Us",
     contact_modal_title: "Contact UiA Case Club",
-    contact_modal_lead: "Have questions or want to partner with us? Fill in the details below to send an email directly to our team.",
+    contact_modal_lead: "Questions or interested in hosting a case night? Send an email directly to our board.",
     contact_email_label: "Direct Email:",
     btn_copy_short: "Copy",
     label_name: "Your Name",
-    label_topic: "Topic",
+    contact_ph_name: "E.g. Nora Hansen",
+    label_email: "Your Email",
+    contact_ph_email: "E.g. nora@company.com",
+    label_topic: "Subject / Topic",
+    contact_ph_topic: "Write a subject or pick below...",
     opt_1: "Company Case Night / Collaboration",
     opt_2: "Student Question",
     opt_3: "Company Sponsorship",
     opt_4: "General Inquiry",
     label_msg: "Message",
+    contact_ph_msg: "How can we help?",
     btn_send_email: "Send Email",
+    contact_sent_title: "Message sent!",
+    contact_sent_desc: "Thank you for reaching out! Our board has received your message and will reply to your email shortly.",
+    contact_btn_another: "Send another message",
 
     // About Page
-    about_hero_tag: "About The Club",
-    about_hero_title: "Empowering Future Problem Solvers",
-    about_hero_desc: "UiA Case Club is the premier student-driven case organization at the University of Agder. We bridge academic curricula with real-world executive strategy through workshops, company case nights, and national championships.",
-    about_stat1_num: "100%",
-    about_stat1_lbl: "Open to all UiA students",
-    about_stat2_num: "All Faculties",
-    about_stat2_lbl: "Interdisciplinary community",
-    about_stat3_num: "Nordic",
-    about_stat3_lbl: "Championship qualifiers",
-    about_sec1_title: "Our Story & Purpose",
-    about_sec1_text1: "Founded by ambitious students at Campus Kristiansand, UiA Case Club was established to bring the international case solving tradition to the University of Agder. While university courses teach theory, real-world business requires synthesizing messy data under pressure, building convincing arguments, and presenting with boardroom presence.",
-    about_sec1_text2: "We operate as an open, non-profit academic student society. We prepare our members for prestigious case competitions across Norway and the Nordics, connect top talent with industry leaders, and build a lasting culture of excellence in Kristiansand.",
-    about_mission_title: "Our Mission & Vision",
-    about_sec2_title: "The 4-Stage Solving Framework",
-    about_step1_title: "1. Diagnose Bottlenecks",
-    about_step1_desc: "Deconstruct ambiguous corporate dilemmas using MECE and Issue Trees to identify root causes instead of superficial symptoms.",
-    about_step2_title: "2. Quantify & Model",
-    about_step2_desc: "Run rapid sanity estimations, unit economics, and financial feasibility models to ground every strategy in sound data.",
-    about_step3_title: "3. Executive Storytelling",
-    about_step3_desc: "Craft clean, concise slide decks following pyramid logic to make complex strategic roadmaps instantly understandable.",
-    about_step4_title: "4. The Jury Pitch",
-    about_step4_desc: "Pitch recommendations live to C-level executives and corporate juries, followed by rigorous questioning and debate.",
-    about_sec3_title: "Who Can Join?",
-    about_sec3_text: "All registered students at the University of Agder are warmly welcomed. Whether you are studying Business, Economics, IT, Software Engineering, Law, Political Science, or Humanities, your unique background brings vital perspectives to a case team. No prior experience is required.",
-    about_cta_title: "Become a Member Today",
-    about_cta_desc: "Registration is open to all students at UiA. Fill out the quick form to receive session invites and workshop materials.",
+    about_hero_title: "Empowering future problem solvers",
+    about_hero_desc: "UiA Case Club brings students at the University of Agder together to practice real strategy, analysis, and executive pitching with industry partners.",
+    about_stat1_num: "200+",
+    about_stat1_lbl: "Active members",
+    about_stat2_num: "20+",
+    about_stat2_lbl: "Study programs",
+    about_stat3_num: "5",
+    about_stat3_lbl: "International competitions",
+    about_sec1_heading: "Our story & purpose",
+    about_sec1_title: "Why UiA Case Club?",
+    about_sec1_text1: "Founded at Campus Kristiansand to bring the international case tradition to UiA. Where lectures teach theory, we practice solving ambiguous problems under pressure, just like in business.",
+    about_mission_title: "Vision & Community",
+    about_sec1_text2: "We are a student-driven organization preparing members for national competitions while connecting regional talent with top employers.",
+    about_photo1_cap: "School of Business and Law at the University of Agder",
+    about_photo2_cap: "Team UiA and coach on the national stage",
+    about_sec2_title: "The 4-step case method",
+    about_sec2_sub: "The same problem-solving workflow used by leading consultancies and strategy teams.",
+    about_step1_title: "1. Diagnose",
+    about_step1_desc: "Break problems down with MECE and issue trees to pinpoint root causes.",
+    about_step2_title: "2. Quantify",
+    about_step2_desc: "Model unit economics and market impact so every advice rests on solid numbers.",
+    about_step3_title: "3. Structure",
+    about_step3_desc: "Build clean slides using the pyramid principle with clear upfront takeaways.",
+    about_step4_title: "4. Pitch live",
+    about_step4_desc: "Present recommendations to executives and defend your analysis in Q&A.",
+    about_sec3_title: "Who can join?",
+    about_sec3_text: "All UiA students across every discipline and year, no prior experience required.",
 
     // Board Page
-    board_hero_tag: "Leadership & Governance",
     board_hero_title: "The Executive Board",
-    board_hero_desc: "Meet the student team leading UiA Case Club. The board coordinates weekly workshops, corporate partnerships, internal tournaments, and national competition delegations.",
-    board_showcase_tag: "Executive Board • UiA Case Club",
-    board_showcase_caption: "The UiA Case Club board gathered at Campus Kristiansand.",
-    board_roles_label: "2026 / 2027 • Executive Board",
+    board_hero_desc: "Meet the student team running workshops, corporate case nights, and national competition qualifiers.",
     board_roles_heading: "Current Executive Team (2026/2027)",
-    board_roles_subheading: "Student leaders currently advancing case solving excellence at the University of Agder.",
+    board_roles_subheading: "Student leaders advancing UiA Case Club at the University of Agder.",
     board_role_1: "President",
     board_role_2: "Vice President",
     board_role_3: "Head of Finance",
     board_role_4: "Head of Events",
     board_role_5: "Head of Marketing",
     board_role_6: "Head of Marketing",
-    board_role_7: "Board Member",
     board_role_styremedlem: "Board Member",
-    board_role_expansion: "Board Member",
-    board_expansion_name: "Coming Soon",
-    prev_boards_label: "Leadership Archive",
-    prev_boards_heading: "Previous Boards",
-    prev_boards_subheading: "Honoring the student leaders who founded, built, and expanded UiA Case Club through the years.",
+    board_btn_email: "Email",
+    prev_boards_heading: "Previous Boards & Founders",
+    prev_boards_subheading: "Honoring the student leaders who built and expanded UiA Case Club.",
     board_2526_title: "Executive Board 2025 / 2026",
-    board_2526_subtitle: "10 Members • 2nd Generation Board",
+    board_2526_subtitle: "10 Members • 2nd Generation",
     board_2425_title: "Founding Board 2024 / 2025",
-    board_2425_subtitle: "Founders & 1st Generation Board",
-    btn_expand_board: "Show Board",
-    btn_collapse_board: "Hide Board",
+    board_2425_subtitle: "Founders & 1st Generation",
     role_leder: "President",
     role_nestleder: "Vice President",
     role_arrangement: "Head of Events",
@@ -256,57 +413,62 @@ const I18N = {
     role_marked: "Head of Marketing",
     role_sosial: "Head of Social",
     role_styremedlem: "Board Member",
-    board_note_title: "Interested in a Board or Committee Role?",
-    board_note_desc: "Elections for the Executive Board take place annually. We also continuously recruit motivated students for event, case, and marketing committees. Get in touch with us to get involved!",
-    board_btn_contact: "Contact the Board",
 
     // For Members Page
-    members_hero_tag: "Member Portal & Resources",
-    members_hero_title: "UiA Case Club Members",
-    members_hero_desc: "Access workshop schedules, case problem libraries, toolkits, and community updates. Everything you need to excel as a student case solver at the University of Agder.",
-    cert_badge: "Official Verification",
-    cert_title: "Do you want a certificate of membership?",
-    cert_desc: "Active members can request an official Certificate of Membership (diploma) from UiA Case Club to document their case-solving training and extracurricular commitment on their CV and LinkedIn. Send an email with your full name and study program, and our executive board will issue your certificate.",
-    cert_btn_email: "Request Certificate via Email",
+    members_hero_title: "Member Portal",
+    members_hero_desc: "Workshops, frameworks, competitions, and official membership certificates for UiA students.",
+    cert_title: "Need a certificate of membership for your CV?",
+    cert_desc: "Active members can request an official Certificate of Membership for their CV and LinkedIn. Email us your full name and study program.",
+    cert_btn_email: "Request Certificate",
     cert_btn_copy: "Copy uiacaseclub@gmail.com",
-    cert_toast_copied: "Email address copied to clipboard!",
-    members_sec_label: "Member Hub",
-    members_sec_heading: "Resources & Activities",
-    members_sec_subheading: "Everything available to active members of UiA Case Club.",
-    members_c1_title: "Weekly Workshops & Case Sprints",
-    members_c1_desc: "Hands-on problem solving every week. Learn structured hypothesis trees, quantitative sanity checks, and high-impact presentation delivery.",
-    members_c2_title: "Frameworks & Slide Toolkits",
-    members_c2_desc: "Curated consulting frameworks, executive slide decks, financial models, and case archives from previous national championships.",
-    members_c3_title: "Competitions & Delegations",
-    members_c3_desc: "Represent the University of Agder at premier Nordic and national case competitions with travel and registration facilitated by the club.",
-    members_coming_text: "More member features are coming soon, including an internal resource drive, guest speaker recordings, and alumni network events. Stay tuned!",
+    members_sec_heading: "Member benefits & resources",
+    members_sec_subheading: "What you unlock as an active member of UiA Case Club.",
+    members_banner_caption: "Interdisciplinary teams training on real cases at Campus Kristiansand.",
+    members_c1_title: "Weekly Workshops",
+    members_c1_desc: "Hands-on training in structured problem solving, math checks, and pitching, every week on campus.",
+    members_c2_title: "Frameworks & Slide Kits",
+    members_c2_desc: "Curated slide templates, consulting frameworks, and sample decks from past cases.",
+    members_c3_title: "Competitions & Travel",
+    members_c3_desc: "Represent the University of Agder at national and Nordic case championships.",
+    members_coming_text: "Digital resource library with practice cases and alumni network rolling out soon.",
+    members_lib_eyebrow: "Google Drive • Live Sync",
+    members_lib_title: "Member Resource Library",
+    members_lib_desc: "Browse slide templates, MECE guides, estimation drills, and past practice cases synced straight from the board's Google Drive folder.",
+    members_lib_live_badge: "Synced with Google Drive",
+    members_lib_open_drive: "Open folder in Google Drive",
+    members_lib_cat1: "Slide Templates & Keynote",
+    members_lib_cat2: "MECE & Frameworks",
+    members_lib_cat3: "Past Practice Cases",
+    members_lib_ready_note: "The board is connecting the shared Google Drive folder so files appear live here. Need practice material right away?",
+    members_lib_btn_request: "Request resource access",
+    err404_title: "Page Not Found",
+    err404_desc: "The link you followed may be outdated or moved. Let's get you back on track with UiA Case Club.",
+    err404_home: "Back to Home",
 
     // Privacy & Compliance Page
-    priv_hero_tag: "Legal Notice & Transparency",
     priv_hero_title: "Privacy Policy & Compliance",
     priv_hero_desc: "UiA Case Club is committed to user privacy, data protection, and transparency pursuant to EU Regulations (GDPR, EU AI Act, ePrivacy) and Norwegian legislation (Personopplysningsloven, Ekomloven, Åndsverkloven).",
     priv_s1_title: "1. Data Controller Identification",
     priv_s1_text: "UiA Case Club operates as an independent student-driven non-profit association affiliated with the University of Agder (Universitetet i Agder). The controller responsible for data processing on this website is UiA Case Club, Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand, Norway. For inquiries, email uiacaseclub@gmail.com.",
     priv_s2_title: "2. Personal Data Processing (GDPR & Personopplysningsloven)",
-    priv_s2_text: "We collect only minimal personal data strictly necessary to communicate with you and manage club membership. When you submit a contact inquiry, we receive your name, email, and message. When registering via our Google Forms membership form, data collected includes your name, student email, study program, and study year.",
+    priv_s2_text: "We collect only minimal personal data strictly necessary to communicate with you and manage club membership. When you submit a contact inquiry, your name, email address, topic, and message are delivered directly to our board inbox (uiacaseclub@gmail.com) via FormSubmit solely so we can respond to you. When registering via Google Forms, data collected includes your name, student email, study program, and study year.",
     priv_s2_legal_title: "Legal Basis (Rettslig Grunnlag):",
     priv_s2_legal_desc: "Data processing is based on explicit consent (GDPR Art. 6(1)(a)) provided upon submitting contact or registration forms, and our legitimate interest (GDPR Art. 6(1)(f)) in organizing university club activities.",
     priv_s2_rights_title: "Your Rights as a Data Subject:",
     priv_s2_rights_desc: "You have the right to request access to, rectification of, or erasure of your personal data at any time. You may withdraw your consent by emailing uiacaseclub@gmail.com. You also have the right to lodge a complaint with Datatilsynet (the Norwegian Data Protection Authority at datatilsynet.no).",
     priv_s3_title: "3. Cookie & Tracking Policy (Ekomloven § 3-15 Exemption)",
-    priv_s3_text: "This website operates with strict privacy-by-design. We do NOT use tracking cookies, commercial marketing beacons, or third-party behavioral analytics. We only store technical browser preferences (specifically, your chosen language in localStorage), which is strictly necessary for service delivery and fully exempt from cookie consent walls pursuant to Norwegian Ekomloven § 3-15 and the ePrivacy Directive.",
+    priv_s3_text: "This website operates with strict privacy-by-design. We do NOT use tracking cookies, commercial marketing beacons, or third-party behavioral analytics. We only store strictly necessary technical preferences locally (language, theme, and a short read-only cache of public event schedules from Google Sheets / Google Drive in localStorage), which is exempt from cookie consent walls pursuant to Norwegian Ekomloven § 3-15 and the ePrivacy Directive.",
     priv_s4_title: "4. AI Transparency & Vibe Coding Disclosure (EU AI Act Art. 50)",
     priv_s4_text: "Pursuant to Article 50 of the European Union Artificial Intelligence Act (Regulation (EU) 2024/1689), we openly disclose that this website's technical source code, structural layout, and initial digital assets were crafted using artificial intelligence assistance ('Vibe coding'). All content, organizational statements, and student resources are curated, edited, and published under human editorial responsibility by the board of UiA Case Club.",
     priv_s5_title: "5. Intellectual Property & External Links (Åndsverkloven)",
     priv_s5_text: "All original content, texts, and graphics on this website are protected under the Norwegian Copyright Act (Åndsverkloven). The University of Agder name and logo remain the property of Universitetet i Agder. This site contains links to external services (Google Forms, Instagram, LinkedIn); UiA Case Club assumes no responsibility for third-party privacy practices or external content.",
 
     // Join Us Modal
-    join_modal_badge: "UiA Case Club • Registration",
     join_modal_title: "Join UiA Case Club",
-    join_modal_lead: "Open to all students across every study discipline. Complete the details below to join.",
+    join_modal_lead: "Open to all UiA students. Complete the fields below to join.",
     join_label_name: "Full Name",
     join_ph_name: "E.g. Sara Johansen",
-    join_label_email: "E-mail (the one you want to receive information on)",
+    join_label_email: "E-mail (where you want to receive info)",
     join_ph_email: "E.g. student@uia.no",
     join_label_study: "Study Program & Year",
     join_ph_study: "E.g. Business Administration, 2nd year",
@@ -319,153 +481,277 @@ const I18N = {
     join_btn_submit: "Submit Registration",
     join_btn_submitting: "Submitting...",
     join_success_title: "Welcome to the Team!",
-    join_success_lead: "Your registration has been submitted. We are thrilled to welcome you to UiA Case Club!",
+    join_success_lead: "Your registration is saved. We look forward to seeing you at our next session!",
     join_success_badge: "Campus Kristiansand • Active Workshops",
     join_btn_done: "Done",
-    toast_delivery_success: "✓ Delivery successful! Welcome to UiA Case Club"
+    toast_delivery_success: "✓ Registration submitted! Welcome to UiA Case Club"
   },
 
   no: {
+    skip_to_content: "Hopp til hovedinnhold",
+
     // Navigation
     nav_home: "Hjem",
+    nav_case_club: "UiA Case Club",
+    nav_case_teams: "UiA Case Teams",
+    nav_partners: "Næringsliv",
     nav_about: "Om oss",
-    nav_board: "Styre",
-    nav_members: "For medlemmer",
+    nav_board: "Styret",
+    nav_members: "Medlemmer",
     btn_join_nav: "Bli med",
     btn_join_mobile: "Bli med i UiA Case Club",
 
     // Frontpage Hero
-    hero_title_1: "Ekte Strategi.",
-    hero_title_2: "Ekte Påvirkning.",
-    hero_desc: "Den studentdrevne caseløsningsorganisasjonen ved Universitetet i Agder. Vi bygger bro mellom akademisk teori og forretningsstrategi gjennom workshops, bedriftskvelder og nasjonale konkurranser.",
-    btn_join_hero: "Bli med i UiA Case Club",
-    btn_partner_hero: "Samarbeid med oss",
-    hero_meta_1: "Åpent for alle UiA-studenter",
-    hero_meta_2: "Alle studieretninger & trinn",
-    hero_meta_3: "Campus Kristiansand",
+    hero_title_1: "Ekte strategi.",
+    hero_title_2: "Ekte erfaring.",
+    hero_desc: "UiAs studentforening for caseløsning, strategi og næringslivskontakt, på tvers av alle studier.",
+    btn_join_hero: "Bli medlem",
+    btn_partner_hero: "For næringslivet",
+    hero_reassurance: "Ingen forkunnskaper eller oppmøteplikt, kom når det passer.",
+    hero_meta_1: "200+ medlemmer",
+    hero_meta_2: "20+ studieretninger",
+    hero_meta_3: "Åpent for alle trinn",
+    hero_meta_4: "Campus Kristiansand",
 
     // Section 01
-    label_01: "01 / Hva vi gjør",
-    heading_01: "Casemetoden",
-    subheading_01: "Analyser reelle problemer, strukturer data og presenter direkte for toppledere.",
-    c1_title: "Strukturerte Workshops",
-    c1_text: "Lær MECE, problemtrær og finansielle rimelighetsmodeller.",
-    c2_title: "Bedriftskvelder",
-    c2_text: "Løs reelle bedriftsutfordringer sammen med toppledere.",
-    c3_title: "Nasjonale Konkurranser",
-    c3_text: "Representer UiA i mesterskap i Norge og Norden.",
-    sec1_banner_tag: "Mesterskapsarena • Reell Innsikt",
-    sec1_banner_caption: "UiA-studenter på den nasjonale scenen med analytisk styrke og formidlingsevne.",
-    btn_more_about_case_club: "Mer om Case Club",
+    heading_01: "Fra teori til styrerom.",
+    subheading_01: "Løs reelle problemstillinger i team og presenter for ledere fra næringslivet.",
+    c1_title: "Workshops",
+    c1_text: "Lær strukturert problemløsning og presentasjonsteknikk. Ingen forkunnskaper kreves.",
+    c2_title: "Casekvelder",
+    c2_text: "Bryt ned ekte utfordringer fra selskaper som PwC, EY og BDO, direkte med deres rådgivere.",
+    c3_title: "Konkurranser",
+    c3_text: "Konkurrer om plass på UiAs delegasjoner til nasjonale og nordiske casemesterskap.",
+    sec1_banner_caption: "UiA-studenter på Nordic Case Challenge med skarp analyse og sterk formidling.",
+    btn_more_about_case_club: "Hva er en Case Club?",
 
     // Section 01 Deep Dive Modal
-    modal_case_tag: "Dypdykk",
     modal_case_title: "Hva er en Case Club?",
-    modal_case_lead: "En internasjonal universitetstradisjon som bygger bro mellom akademisk teori og strategisk næringslivsledelse.",
-    modal_case_sec1_title: "Casemetoden & Konseptet",
-    modal_case_sec1_desc: "En Case Club er en studentdrevet organisasjon som fokuserer på å løse reelle forretningsutfordringer ved hjelp av casemetoden. Som caseløser trer du inn i rollen som toppleder eller strategikonsulent for å diagnostisere komplekse problemer, utvikle databaserte løsninger og presentere anbefalingene direkte for en lederjury.",
-    modal_case_sec2_title: "Hva vi gjør i praksis",
-    modal_case_sec2_desc: "Vi arrangerer praktiske workshops, treningscaser og bedriftskvelder. Medlemmer jobber i team under tidspress for å analysere komplekse problemstillinger, strukturere argumenter med anerkjente rammeverk (MECE, problemtrær), designe profesjonelle presentasjoner og levere overbevisende pitcher med påfølgende spørsmålsrunde.",
-    modal_case_sec3_title: "Doble fordeler: Læring & Fellesskap",
-    modal_case_learn_title: "Ferdigheter & Karrierevekst",
-    modal_case_learn_desc: "Utvikle strategisk tankesett, kvantitativ analyse, presentasjonsdesign og trygg formidling under press. Caseløsning er en av de mest ettertraktede studentaktivitetene blant ledende konsulentselskaper, banker og teknologiselskaper.",
-    modal_case_social_title: "Sosialt & Tverrfaglig Nettverk",
-    modal_case_social_desc: "Bli kjent med engasjerte medstudenter på tvers av økonomi, IT, ingeniørfag, juss og samfunnsfag. Nyt uformelle pizzasamliger, sosiale kvelder og lagfølelsen ved å representere UiA i nasjonale konkurranser.",
-    modal_case_sec4_title: "UiA Case Club i dybden",
-    modal_case_sec4_desc: "UiA Case Club er den studentdrevne caseorganisasjonen ved Universitetet i Agder. Vi er 100 % åpne for alle studenter på tvers av alle studieretninger og trinn, helt uten krav til forkunnskaper. Målet vårt er å gi alle UiA-studenter verktøy for problemløsning på toppnivå og sette UiA på det nasjonale casekartet.",
+    modal_case_lead: "En internasjonal studenttradisjon som bygger bro mellom teori og strategisk praksis.",
+    modal_case_sec1_title: "Casemetoden",
+    modal_case_sec1_desc: "Du trer inn i rollen som rådgiver eller leder, analyserer en reell forretningsutfordring og legger frem en anbefaling støttet av data.",
+    modal_case_sec2_title: "Slik trener vi",
+    modal_case_sec2_desc: "Vi jobber i team på workshops og bedriftskvelder med MECE-rammeverk, raske regnestykker og tydelig historiefortelling.",
+    modal_case_sec3_title: "Faglig og sosialt utbytte",
+    modal_case_learn_title: "Ferdigheter & Karriere",
+    modal_case_learn_desc: "Tren på caseintervjuer, slide-design og trygg formidling, høyaktuelt for både konsulenthus og næringsliv.",
+    modal_case_social_title: "Nettverk på UiA",
+    modal_case_social_desc: "Møt studenter fra alle fakulteter på uformelle pizzasamlinger, bedriftskvelder og turer.",
+    modal_case_sec4_title: "Åpent for alle studenter",
+    modal_case_sec4_desc: "Medlemskapet krever ingen forkunnskaper, enten du går 1. år bachelor eller siste år master.",
     modal_case_btn_join: "Bli med i Case Club",
     modal_case_btn_close: "Lukk",
 
     // Section 02 Pathways (Streamlined)
-    label_02: "02 / Muligheter",
-    heading_02: "Utforsk dine muligheter",
-    subheading_02: "Kobler ambisiøse studenter med ledende næringslivsmiljøer.",
-    tab_students: "For Studenter",
-    tab_companies: "For Bedrifter & Partnere",
-    st_pill_1: "Fellesskap & Tilgang",
-    st_title_1: "Tverrfaglig Fellesskap",
-    st_text_1: "Åpent for alle aktive studenter på tvers av økonomi, IT, ingeniørfag, juss og samfunnsfag.",
-    st_banner_tag: "Campus Kristiansand • Faglige Samlinger",
-    st_banner_caption: "Praktisk problemløsning, reelle case-analyser og presentasjonstrening.",
-    st_pill_2: "Ferdigheter & Karriere",
-    st_title_2: "Akselerer karrieren din",
-    st_text_2: "Mestre profesjonelt presentasjonsdesign, kvantitativ problemløsning og trygg formidling under press.",
-    btn_join_form: "Bli med i UiA Case Club",
-    st_callout_title: "Klar til å bli med i foreningen?",
-    st_callout_text: "Åpent for alle studenter ved UiA. Fyll ut det raske påmeldingsskjemaet for å komme i gang.",
-    co_pill_1: "Casekvelder",
-    co_title_1: "Arranger en Bedriftskveld",
-    co_text_1: "Presenter en reell strategisk utfordring fra selskapet og motta datadrevne løsninger fra studentene.",
-    co_banner_tag: "Bedriftskvelder • Strategisk Samarbeid",
-    co_banner_caption: "Møt engasjerte studenter som løser reelle kommersielle utfordringer.",
-    co_pill_2: "Talenter",
-    co_title_2: "Møt Topptalenter Tidlig",
-    co_text_2: "Observer kandidatenes analyse, samarbeid og kommunikasjonsevner i praksis før formelle intervjuer.",
-    btn_email_co: "Samarbeid med oss",
+    heading_02: "For studenter og næringsliv.",
+    subheading_02: "Velg ditt perspektiv, bygg ferdigheter som student, eller møt talenter som partner.",
+    tab_students: "For studenter",
+    tab_companies: "For næringslivet",
+    st_title_1: "Åpent for alle",
+    st_text_1: "Tverrfaglig miljø på tvers av økonomi, IT, ingeniør og juss, uten opptakskrav.",
+    st_banner_caption: "Praktisk problemløsning i team, casetrening og sosialt fellesskap.",
+    st_title_2: "Sterkere CV & caseteknikk",
+    st_text_2: "Tren på caseintervju, sylskarpe slides og trygg formidling under press.",
+    btn_join_form: "Bli medlem",
+    st_callout_title: "Klar til å prøve case?",
+    st_callout_text: "Registrer deg på under ett minutt og få invitasjon til neste samling.",
+    co_title_1: "Arranger casekveld",
+    co_text_1: "Presenter en reell utfordring og motta datadrevne ideer fra tverrfaglige studentteam.",
+    co_banner_caption: "Engasjerte studenter som løser reelle problemstillinger for næringslivet.",
+    co_title_2: "Se talenter i aksjon",
+    co_text_2: "Vurder analyse, samarbeid og formidlingsevne i praksis, før formelle intervjurunder.",
+    co_callout_title: "Samarbeid med UiA Case Club",
+    co_callout_text: "Vi tar oss av lokaler, markedsføring og påmelding, dere stiller med casen.",
+    co_btn_explore_partners: "Se alt for næringslivet",
+    co_btn_book_night: "Book casekveld",
     btn_copy_email: "Kopier e-post",
-    co_callout_title: "La oss diskutere et samarbeid",
-    co_callout_text: "Ta direkte kontakt for en uforpliktende prat eller for å planlegge en casekveld.",
 
-    // Section 03 Schedule (Streamlined)
-    label_03: "03 / Program",
-    heading_03: "Kommende Samlinger",
-    subheading_03: "Faste samlinger finner sted på Campus Kristiansand.",
+    // Dual Student Structure (UiA Case Club & UiA Case Teams)
+    struct_eyebrow: "Nyhet til våren",
+    struct_title: "Strukturen i UiA Case Club",
+    struct_subtitle: "Til våren tar vi klubben til neste nivå. Ved siden av våre åpne arrangementer for alle studenter, lanserer vi UiA Case Teams for deg som vil satse ekstra.",
+    struct_club_pill: "Åpent for alle studenter",
+    struct_club_title: "UiA Case Club",
+    struct_club_desc: "UiA Case Club er åpen for alle studenter ved UiA. Her får du et lavterskeltilbud med fokus på fellesskap, læring og praktisk erfaring.",
+    struct_club_li1: "Månedlige casekvelder",
+    struct_club_li2: "Sosiale medlemskvelder",
+    struct_club_li3: "Sommer- og juleavslutninger",
+    struct_club_li4: "Workshops og nettverksbygging",
+    struct_club_btn_join: "Bli med i Case Club",
+    struct_club_btn_more: "Les mer om UiA Case Club",
+    struct_teams_pill: "Starter til våren",
+    struct_teams_title: "UiA Case Teams",
+    struct_teams_desc: "UiA Case Teams består av 3 faste lag med 4 bachelorstudenter på hvert lag, som tas ut gjennom en målrettet rekrutteringsprosess.",
+    struct_teams_li1: "Spesialisert opplæringsløp",
+    struct_teams_li2: "Tett oppfølging og casetrening gjennom året",
+    struct_teams_li3: "Deltakelse i nasjonale og internasjonale konkurranser",
+    struct_teams_btn_more: "Les mer om UiA Case Teams",
+
+    // Full-Page Deep Dives (#case-club & #case-teams)
+    subpage_back_home: "Tilbake til forsiden",
+    club_page_switch_teams: "Se også: UiA Case Teams",
+    club_page_title: "UiA Case Club",
+    club_page_desc: "UiAs åpne lavterskelforening for caseløsning, nettverk og praktisk læring, åpen for alle studieretninger ved Universitetet i Agder.",
+    club_stat1_num: "200+",
+    club_stat1_lbl: "Aktive medlemmer",
+    club_stat2_num: "20+",
+    club_stat2_lbl: "Studieretninger",
+    club_stat3_num: "Alle trinn",
+    club_stat3_lbl: "Ingen forkunnskaper",
+    club_sec1_heading: "Hva du får som medlem",
+    club_sec1_sub: "Faglig påfyll, praktisk trening og et sterkt sosialt miljø på Campus Kristiansand.",
+    club_f1_title: "Månedlige casekvelder",
+    club_f1_desc: "Løs ekte utfordringer fra næringslivet i team, få direkte tilbakemelding og avslutt kvelden med mat og mingling.",
+    club_f2_title: "Workshops & caseteknikk",
+    club_f2_desc: "Bygg ferdigheter innen MECE-strukturering, raske beregninger, slide-design og trygg formidling på scenen.",
+    club_f3_title: "Sosialt fellesskap",
+    club_f3_desc: "Medlemskvelder, sommer- og juleavslutninger og nye bekjentskaper på tvers av studier og årstrinn.",
+    club_banner_caption: "Lavterskel læring og fellesskap, bli med uansett bakgrunn eller studieretning.",
+    club_s1_title: "Ingen forkunnskaper kreves",
+    club_s1_desc: "Enten du går første året på bachelor eller avslutter masteren, er UiA Case Club bygget for at du kan lære fra bunnen av i ditt eget tempo.",
+    club_s2_title: "Veien videre til UiA Case Teams",
+    club_s2_desc: "For deg som ønsker å ta caseløsning et steg videre mot konkurranser, lanserer vi UiA Case Teams til våren som klubbens satsingsprogram.",
+    club_cta_title: "Klar til å bli med?",
+    club_cta_desc: "Registrer deg på under ett minutt, få invitasjon til neste samling.",
+    club_cta_teams: "Utforsk UiA Case Teams",
+
+    teams_page_switch_club: "Se også: UiA Case Club",
+    teams_page_title: "UiA Case Teams",
+    teams_page_desc: "Vårt nye satsingsprogram for bachelorstudenter ved UiA som ønsker spesialisert trening, tett coaching og deltakelse i nasjonale og internasjonale casekonkurranser.",
+    teams_stat1_num: "3",
+    teams_stat1_lbl: "Faste lag",
+    teams_stat2_num: "4",
+    teams_stat2_lbl: "Bachelorstudenter per lag",
+    teams_stat3_num: "Våren",
+    teams_stat3_lbl: "Oppstart",
+    teams_sec1_heading: "Slik fungerer programmet",
+    teams_sec1_sub: "Et strukturert opplegg bygget for deg som vil ta caseløsning til konkurransenivå.",
+    teams_f1_title: "Spesialisert opplæringsløp",
+    teams_f1_desc: "Målrettede økter innen strategi, finansiell logikk, slide-arkitektur og formidling tilpasset konkurranser.",
+    teams_f2_title: "Tett oppfølging gjennom året",
+    teams_f2_desc: "Faste lag trener sammen gjennom året med jevnlig sparring og coaching på konkrete caseoppgaver.",
+    teams_f3_title: "Nasjonale & internasjonale konkurranser",
+    teams_f3_desc: "Representer Universitetet i Agder på prestisjetunge casekonkurranser i Norge og internasjonalt.",
+    teams_banner_caption: "Faste konkurranselag som trener sammen og representerer UiA.",
+    teams_s1_title: "Målrettet rekrutteringsprosess",
+    teams_s1_desc: "Vi ser etter motiverte bachelorstudenter som kombinerer nysgjerrighet, lagånd og analytisk drivkraft. Erfaring fra klubbens vanlige samlinger er et pluss, men ikke et krav.",
+    teams_s2_title: "Mer informasjon kommer snart",
+    teams_s2_desc: "Detaljert søknadsfrist, uttaksformat og programplan publiseres her før oppstart til våren. Denne siden fylles fortløpende med mer informasjon.",
+    teams_cta_title: "Interessert i UiA Case Teams?",
+    teams_cta_desc: "Bli med i UiA Case Club nå for å trene med oss og få første beskjed når søknaden åpner til våren.",
+    teams_cta_contact: "Still et spørsmål",
+
+    // Partners Page (#partners)
+    partners_eyebrow: "For næringsliv & partnere",
+    partners_hero_title: "Møt morgendagens rådgivere og ledere",
+    partners_hero_desc: "Engasjer tverrfaglige UiA-studenter i reelle forretningsutfordringer. Vi ordner lokaler, påmelding og gjennomføring, dere stiller med casen.",
+    partners_stat1_num: "200+",
+    partners_stat1_lbl: "Aktive medlemmer",
+    partners_stat2_num: "20+",
+    partners_stat2_lbl: "Studieretninger",
+    partners_stat3_num: "2–3 t",
+    partners_stat3_lbl: "Effektiv casekveld",
+    partners_trust_label: "Tidligere casekvelder og samarbeid",
+    partners_why_heading: "Hvorfor samarbeide med UiA Case Club?",
+    partners_why_sub: "Tre grunner til at rådgivningsselskaper, finansmiljøer og industribedrifter velger casekveld hos oss.",
+    partners_w1_title: "Se talenter i praksis",
+    partners_w1_desc: "Observer analyse, lagspill og presentasjon live, langt bedre enn en CV alene.",
+    partners_w2_title: "Friske perspektiver",
+    partners_w2_desc: "Få datadrevne ideer fra tverrfaglige team innen økonomi, IT, ingeniør og juss.",
+    partners_w3_title: "Nøkkelferdig opplegg",
+    partners_w3_desc: "Styret fikser auditorium, markedsføring, påmelding og tidsplan på Campus Kristiansand.",
+    partners_banner_caption: "Fullsatt casekveld på Campus Kristiansand, problemløsning, jury-pitch og nettverksbygging.",
+    partners_formats_heading: "Samarbeidsformater",
+    partners_formats_sub: "Tilpass kvelden etter deres mål, fra uformell rekruttering til faglige konkurranser.",
+    partners_badge_popular: "Mest populær",
+    partners_f1_title: "Casekveld (2–3 t)",
+    partners_f1_desc: "Dere presenterer en reell utfordring, studentene løser i team og pitcher for deres jury, avsluttet med mat og mingling.",
+    partners_f2_title: "Faglig Workshop",
+    partners_f2_desc: "Lær bort verktøy, metodikk eller bransjeinnsikt dere bruker i hverdagen gjennom en praktisk kveld.",
+    partners_f3_title: "Konkurranse & Partner",
+    partners_f3_desc: "Bli casegiver til UiA Case Mesterskap eller støtt UiAs delegasjoner i nordiske konkurranser.",
+    partners_steps_heading: "Slik kommer dere i gang",
+    partners_steps_sub: "Tre enkle steg fra første e-post til gjennomført kveld på campus.",
+    partners_s1_title: "Kort prat (15 min)",
+    partners_s1_desc: "Vi avklarer ønsket dato, tema og målgruppe.",
+    partners_s2_title: "Vi pakker kvelden",
+    partners_s2_desc: "Vi markedsfører mot 200+ studenter og ordner all logistikk på UiA.",
+    partners_s3_title: "Casekveld på campus",
+    partners_s3_desc: "Dere møter motiverte studenter, ser skarpe pitcher og bygger relasjoner.",
+    partners_cta_title: "Klar for en casekveld på UiA?",
+    partners_cta_text: "Ta uforpliktende kontakt, vi svarer raskt og skreddersyr et opplegg som passer dere.",
+    partners_btn_book: "Book en casekveld",
+    partners_btn_pdf: "Last ned partner-PDF",
+    builder_eyebrow: "Skreddersy opplegget",
+    builder_heading: "Sett sammen deres casekveld",
+    builder_subheading: "Velg ønsket format og tidspunkt, vi klargjør et ferdig utkast rett inn i kontaktskjemaet.",
+    builder_lbl_format: "Format",
+    builder_opt_casenight: "Casekveld (2–3 t)",
+    builder_opt_workshop: "Faglig Workshop",
+    builder_opt_champ: "Mesterskap & Partner",
+    builder_lbl_semester: "Tidspunkt",
+    builder_opt_autumn: "Høstsemesteret",
+    builder_opt_spring: "Vårsemesteret",
+    builder_opt_flex: "Fleksibel dato",
+    builder_lbl_size: "Studentantall",
+    builder_size_small: "20–40 studenter",
+    builder_size_mid: "40–80 studenter",
+    builder_size_large: "80+ studenter",
+    builder_lbl_addons: "Inkludert / Tillegg",
+    builder_addon_food: "Servering & mingling",
+    builder_addon_jury: "Jury & casemateriale",
+    builder_addon_recruit: "Rekruttering / Stands",
+    builder_preview_label: "Forhåndsvisning av forespørsel",
+    builder_btn_apply: "Åpne med dette forslaget",
+
+    // Upcoming Events
+    upcoming_heading: "Kommende arrangementer",
+    upcoming_subheading: "Neste casekvelder, workshops og mesterskap på Campus Kristiansand.",
+    upcoming_note: "Flere datoer publiseres fortløpende på Instagram (@uiacaseclub) og i medlemsportalen.",
+    upcoming_badge_featured: "Høydepunkt",
+    upcoming_btn_register: "Meld deg på",
+    upcoming_btn_interest: "Spør / Meld interesse",
+    upcoming_btn_calendar: "Legg til i kalender",
+    upcoming_empty: "Nye datoer for semesteret er rett rundt hjørnet, følg med eller ta kontakt!",
+
+    // Section 03 Schedule
+    heading_03: "Slik ser et semester ut",
+    subheading_03: "Fra introkurs til bedriftskvelder og mesterskap på Campus Kristiansand.",
     sch_b1: "Samling 01",
-    sch_t1: "Velkomstmøte & Grunnleggende Case",
-    sch_d1: "Strukturert problemløsning og interaktiv mini-case.",
+    sch_t1: "Kickoff & Intro til Case",
+    sch_d1: "Lavterskel oppstart med praktisk mini-case i team.",
     sch_b2: "Samling 02",
-    sch_t2: "Rammeverk & Finansiell Analyse",
-    sch_d2: "MECE-prinsipper og hurtig kvantitativ analyse.",
+    sch_t2: "Metode & Presentasjonsdesign",
+    sch_d2: "Strukturering med MECE, tallestimering og tydelige slides.",
     sch_b3: "Bedriftskveld",
-    sch_t3: "Bedriftskveld med Næringslivet",
-    sch_d3: "Reell bedriftsutfordring, jurypresentasjon og middag.",
-    sch_b4: "Samling 04",
-    sch_t4: "UiA Case Mesterskap",
-    sch_d4: "Årlig internt mesterskap og nasjonale kvalifiseringer.",
+    sch_t3: "Casekveld med Næringslivet",
+    sch_d3: "Reell bedriftscase, jury-pitch og felles middag.",
+    sch_b4: "Mesterskap",
+    sch_t4: "UiA Case Championship",
+    sch_d4: "Årlig mesterskap og uttak til nasjonale konkurranser.",
 
     // Section 04 Social
-    label_04: "04 / Sosiale Medier",
-    heading_04: "Følg reisen vår",
-    subheading_04: "Samlingspåminnelser, glimt fra workshops og live-oppdateringer fra mesterskap.",
-    ig_desc: "Stories, workshopbilder og live-dekning fra mesterskap.",
+    heading_04: "Følg oss på campus",
+    subheading_04: "Se kommende casekvelder, workshops og høydepunkter fra mesterskap.",
+    ig_desc: "Påminnelser, glimt fra samlinger og oppdateringer i sanntid.",
     btn_follow_ig: "Følg på Instagram",
-    in_desc: "Faglige oppdateringer, resultater og partnerskapsnyheter.",
+    in_desc: "Bedriftskvelder, konkurranseresultater og samarbeidsnyheter.",
     btn_connect_in: "Koble til på LinkedIn",
 
-    // Section 05 Corporate Collaborations (NEW)
-    label_05_collab: "05 / Samarbeid",
-    heading_05_collab: "Samarbeid med Næringslivet",
-    subheading_05_collab: "Vi samarbeider med næringslivsledere for å bringe reelle strategiske utfordringer til campus.",
-    collab_s1_tag: "Rådgivning",
-    collab_s1_title: "Strategisk Rådgivning",
-    collab_s1_desc: "Ledende globale og nordiske konsulentselskaper som holder metodeworkshops og reelle strategicaser.",
-    collab_s2_tag: "Kapitalmarkeder",
-    collab_s2_title: "Finans & Investering",
-    collab_s2_desc: "Finansinstitusjoner som presenterer selskapsvurdering, kapitalallokering og M&A-dilemmaer.",
-    collab_s3_tag: "Industriledere",
-    collab_s3_title: "Energi & Norsk Industri",
-    collab_s3_desc: "Regionale energiselskaper og industrielle lokomotiver som presenterer omstillings- og strategicaser.",
-    collab_s4_tag: "Teknologi",
-    collab_s4_title: "Teknologi & Digital Rådgivning",
-    collab_s4_desc: "Programvare- og teknologiselskaper som utfordrer studentene til å strukturere skalerbare digitale løsninger.",
-    collab_notice_title: "Bedriftspartneroversikt",
-    collab_notice_text: "Offisielle bedriftslogoer og referanser innhentes for tiden etter formell avtale og vil publiseres her fortløpende.",
-    btn_partner_collab: "Samarbeid med oss",
-
-    // Section 06 FAQ
-    label_06: "06 / FAQ",
+    // Section 05 FAQ
     heading_06: "Ofte stilte spørsmål",
-    subheading_06: "Raske svar på vanlige spørsmål om deltakelse og samarbeid.",
+    subheading_06: "Korte svar om medlemskap, workshops og bedriftskvelder.",
     faq_q1: "Trenger jeg forkunnskaper for å bli med?",
-    faq_a1: "Nei. Vi lærer bort all metodikk, analyse og presentasjonsteknikk fra bunnen av på våre introduksjonssamlinger.",
+    faq_a1: "Nei. Vi går gjennom alt fra bunnen av på introduksjonssamlingene våre.",
     faq_q2: "Hvilke studieretninger kan delta?",
-    faq_a2: "Alle fakulteter! Studenter fra økonomi, IT, ingeniørfag, juss, samfunnsfag og humaniora er hjertelig velkomne.",
+    faq_a2: "Alle studier ved UiA! Økonomi, IT, ingeniør, juss og samfunnsfag utfyller hverandre i caseløsning.",
     faq_q3: "Hvem kan bli medlem i UiA Case Club?",
-    faq_a3: "Alle registrerte studenter ved Universitetet i Agder kan bli med. Fyll ut skjemaet for å motta informasjon og invitasjoner.",
-    faq_q_cost: "Koster det noe å delta?",
-    faq_a_cost: "Nei, det er helt gratis! Alt du trenger er å melde deg på en aktivitet, komme og nyte opplegget!",
+    faq_a3: "Alle registrerte studenter ved Universitetet i Agder, uansett årstrinn.",
+    faq_q_cost: "Koster det noe å være medlem?",
+    faq_a_cost: "Nei, det koster ingenting å være medlem eller delta på arrangementene våre for studenter ved UiA.",
     faq_q4: "Hvordan kan bedrifter arrangere en casekveld?",
-    faq_a4: "Send en e-post til uiacaseclub@gmail.com eller bruk Kontakt-knappen nede til høyre. Vi avtaler dato, tema og praktiske detaljer.",
+    faq_a4_prefix: "Send en e-post til",
+    faq_a4_suffix: "eller bruk Kontakt-knappen nederst til høyre, vi avtaler dato og opplegg.",
 
     // Footer
     footer_join: "Bli med",
@@ -478,136 +764,141 @@ const I18N = {
     // Contact Widget
     contact_btn_label: "Kontakt oss",
     contact_modal_title: "Kontakt UiA Case Club",
-    contact_modal_lead: "Har du spørsmål eller ønsker et samarbeid? Fyll ut feltene for å sende en e-post til oss.",
+    contact_modal_lead: "Spørsmål eller ønske om casekveld? Send en e-post direkte til styret.",
     contact_email_label: "Direkte e-post:",
     btn_copy_short: "Kopier",
     label_name: "Ditt navn",
-    label_topic: "Tema",
+    contact_ph_name: "F.eks. Nora Hansen",
+    label_email: "Din e-post",
+    contact_ph_email: "F.eks. nora@bedrift.no",
+    label_topic: "Emne / Tema",
+    contact_ph_topic: "Skriv eget emne eller velg under...",
     opt_1: "Bedriftskveld / Samarbeid",
     opt_2: "Spørsmål fra student",
     opt_3: "Sponsorat fra bedrift",
     opt_4: "Generell henvendelse",
     label_msg: "Melding",
+    contact_ph_msg: "Hva kan vi hjelpe med?",
     btn_send_email: "Send e-post",
+    contact_sent_title: "Melding sendt!",
+    contact_sent_desc: "Takk for henvendelsen! Styret har mottatt meldingen din og svarer til oppgitt e-post så raskt som mulig.",
+    contact_btn_another: "Send ny melding",
 
     // About Page
-    about_hero_tag: "Om Foreningen",
-    about_hero_title: "Forme Fremtidens Problemløsere",
-    about_hero_desc: "UiA Case Club er den ledende studentdrevne caseforeningen ved Universitetet i Agder. Vi bygger bro mellom akademia og reell strategisk ledelse gjennom workshops, bedriftskvelder og nasjonale mesterskap.",
-    about_stat1_num: "100%",
-    about_stat1_lbl: "Åpent for alle UiA-studenter",
-    about_stat2_num: "Alle Fakulteter",
-    about_stat2_lbl: "Tverrfaglig fellesskap",
-    about_stat3_num: "Nordisk",
-    about_stat3_lbl: "Kvalifisering til mesterskap",
-    about_sec1_title: "Vår Historie & Formål",
-    about_sec1_text1: "UiA Case Club ble startet av engasjerte studenter på Campus Kristiansand for å etablere den internasjonale casetradisjonen ved Universitetet i Agder. Mens forelesninger lærer teori, krever næringslivet evnen til å strukturere komplekse problemer under tidspress, bygge overbevisende argumenter og presentere med trygghet i styrerommet.",
-    about_sec1_text2: "Vi drives som en åpen, ideell studentorganisasjon. Vi trener våre medlemmer for prestisjefylte casemesterskap i Norge og Norden, kobler topptalenter med næringslivet, og bygger en varig kultur for problemløsning i Kristiansand.",
-    about_mission_title: "Vår Visjon & Formål",
-    about_sec2_title: "Casemetoden i 4 Steg",
-    about_step1_title: "1. Diagnose & Analyse",
-    about_step1_desc: "Bryt ned komplekse selskapsutfordringer med MECE og problemtrær for å avdekke rotårsaker fremfor overfladiske symptomer.",
-    about_step2_title: "2. Kvantifisering & Modellering",
-    about_step2_desc: "Gjør raske rimelighetsestimater, enhetsøkonomi og finansielle modeller for å forankre enhver strategi i solide tall.",
-    about_step3_title: "3. Visuell Formidling",
-    about_step3_desc: "Bygg overbevisende presentasjonsdekk etter pyramideprinsippet som gjør strategiske anbefalinger umiddelbart forståelige.",
-    about_step4_title: "4. Jurypresentasjon",
-    about_step4_desc: "Presenter strategien direkte for næringslivsledere og forsvar analysen under en krevende spørsmålsrunde.",
-    about_sec3_title: "Hvem Kan Bli Med?",
-    about_sec3_text: "Alle registrerte studenter ved Universitetet i Agder ønskes hjertelig velkommen. Enten du studerer økonomi, IT, ingeniørfag, juss, statsvitenskap eller samfunnsfag, er din unike bakgrunn verdifull i et caseteam. Det stilles ingen krav til forkunnskaper.",
-    about_cta_title: "Bli Medlem i Dag",
-    about_cta_desc: "Registreringen er åpen for alle studenter ved UiA. Fyll ut det enkle skjemaet for å motta invitasjoner og fagressurser.",
+    about_hero_title: "Forme fremtidens problemløsere",
+    about_hero_desc: "UiA Case Club samler engasjerte studenter ved Universitetet i Agder for å trene på reell strategi, analyse og presentasjon i tett samspill med næringslivet.",
+    about_stat1_num: "200+",
+    about_stat1_lbl: "Aktive medlemmer",
+    about_stat2_num: "20+",
+    about_stat2_lbl: "Studieretninger",
+    about_stat3_num: "5",
+    about_stat3_lbl: "Internasjonale konkurranser",
+    about_sec1_heading: "Vår historie & formål",
+    about_sec1_title: "Hvorfor UiA Case Club?",
+    about_sec1_text1: "Startet på Campus Kristiansand for å bringe internasjonal caseløsning til UiA. Der pensum gir teori, trener vi på ustrukturerte utfordringer under tidspress, slik næringslivet faktisk fungerer.",
+    about_mission_title: "Visjon & miljø",
+    about_sec1_text2: "Vi er en studentdrevet forening som ruster studenter til nasjonale konkurranser og kobler regionens beste talenter med ledende arbeidsgivere.",
+    about_photo1_cap: "Handelshøyskolen ved Universitetet i Agder",
+    about_photo2_cap: "Team UiA og coach på den nasjonale scenen",
+    about_sec2_title: "Casemetoden i 4 steg",
+    about_sec2_sub: "Samme arbeidsmetode som brukes i ledende rådgivningsselskaper og strategimiljøer.",
+    about_step1_title: "1. Diagnostiser",
+    about_step1_desc: "Bryt ned problemet med MECE og problemtrær for å finne rotårsaken.",
+    about_step2_title: "2. Kvantifiser",
+    about_step2_desc: "Regn på lønnsomhet og markedspotensial så hvert råd står støtt i tall.",
+    about_step3_title: "3. Strukturer",
+    about_step3_desc: "Bygg tydelige slides etter pyramideprinsippet der konklusjonen kommer først.",
+    about_step4_title: "4. Pitch for jury",
+    about_step4_desc: "Presenter løsningen live og forsvar analysen i møte med toppledere.",
+    about_sec3_title: "Hvem kan bli med?",
+    about_sec3_text: "Alle UiA-studenter på tvers av studier og trinn, ingen forkunnskaper kreves.",
 
     // Board Page
-    board_hero_tag: "Ledelse & Organisasjon",
     board_hero_title: "Hovedstyret",
-    board_hero_desc: "Møt studentene som leder UiA Case Club. Styret koordinerer ukentlige workshops, bedriftssamarbeid, interne mesterskap og delegasjoner til nasjonale konkurranser.",
-    board_showcase_tag: "Hovedstyret • UiA Case Club",
-    board_showcase_caption: "Styret i UiA Case Club samlet på Campus Kristiansand.",
-    board_roles_label: "2026 / 2027 • Hovedstyret",
-    board_roles_heading: "Nåværende Hovedstyre (2026/2027)",
-    board_roles_subheading: "Studentlederne som for tiden leder og utvikler UiA Case Club ved Universitetet i Agder.",
+    board_hero_desc: "Studentteamet bak UiA Case Club, som drifter workshops, bedriftskvelder og nasjonale uttak.",
+    board_roles_heading: "Gjeldende Hovedstyre (2026/2027)",
+    board_roles_subheading: "Studentledere som driver casemiljøet fremover ved Universitetet i Agder.",
     board_role_1: "Leder",
     board_role_2: "Nestleder",
     board_role_3: "Økonomiansvarlig",
     board_role_4: "Arrangementsansvarlig",
     board_role_5: "Markedsføringsansvarlig",
     board_role_6: "Markedsføringsansvarlig",
-    board_role_7: "Styremedlem",
     board_role_styremedlem: "Styremedlem",
-    board_role_expansion: "Styremedlem",
-    board_expansion_name: "Kommer snart",
-    prev_boards_label: "Historikk & Alumnus",
-    prev_boards_heading: "Tidligere Styrer",
-    prev_boards_subheading: "En heder til studentlederne som har grunnlagt, bygget og ledet UiA Case Club gjennom årene.",
+    board_btn_email: "E-post",
+    prev_boards_heading: "Tidligere Styrer & Grunnleggere",
+    prev_boards_subheading: "Vi hedrer studentlederne som grunnla, bygget og utviklet UiA Case Club gjennom årene.",
     board_2526_title: "Hovedstyret 2025 / 2026",
-    board_2526_subtitle: "10 Medlemmer • 2. Generasjon",
-    board_2425_title: "Stiftelsesstyret 2024 / 2025",
-    board_2425_subtitle: "Stiftere & 1. Generasjon",
-    btn_expand_board: "Vis styre",
-    btn_collapse_board: "Skjul",
+    board_2526_subtitle: "10 Medlemmer • 2. Generasjons Styre",
+    board_2425_title: "Grunnleggerstyret 2024 / 2025",
+    board_2425_subtitle: "Grunnleggere & 1. Generasjons Styre",
     role_leder: "Leder",
     role_nestleder: "Nestleder",
-    role_arrangement: "Arrangementsansvarlig",
+    role_arrangement: "Arrangementansvarlig",
     role_okonomi: "Økonomiansvarlig",
     role_marked: "Markedsføringsansvarlig",
     role_sosial: "Sosialansvarlig",
     role_styremedlem: "Styremedlem",
-    board_note_title: "Ønsker du et styre- eller komitéverv?",
-    board_note_desc: "Valg til Hovedstyret avholdes årlig. Vi rekrutterer også fortløpende motiverte studenter til arrangement-, case- og markedsutvalg. Ta kontakt for å bli med!",
-    board_btn_contact: "Kontakt styret",
 
     // For Members Page
-    members_hero_tag: "Medlemsportal & Ressurser",
-    members_hero_title: "UiA Case Club Medlemmer",
-    members_hero_desc: "Få tilgang til samlingsplaner, casearkiv, metodikk-verktøy og fellesskap. Alt du trenger for å utvikle deg som caseløser ved Universitetet i Agder.",
-    cert_badge: "Offisiell Bekreftelse",
-    cert_title: "Ønsker du medlemsbevis eller diplom?",
-    cert_desc: "Aktive medlemmer kan be om et offisielt diplom og bekreftelse på medlemskap fra UiA Case Club til bruk på CV og LinkedIn. Send oss en e-post med ditt navn og studieprogram, så utsteder styret ditt personlige medlemsbevis.",
-    cert_btn_email: "Be om medlemsbevis via e-post",
+    members_hero_title: "Medlemsportal",
+    members_hero_desc: "Workshops, rammeverk, konkurranser og offisielt medlemsbevis for UiA-studenter.",
+    cert_title: "Trenger du medlemsbevis til CV-en?",
+    cert_desc: "Aktive medlemmer kan få utstedt offisielt medlemsbevis til bruk på CV og LinkedIn. Send oss navn og studieprogram på e-post.",
+    cert_btn_email: "Be om medlemsbevis",
     cert_btn_copy: "Kopier uiacaseclub@gmail.com",
-    cert_toast_copied: "E-postadresse kopiert til utklippstavlen!",
-    members_sec_label: "Medlemshub",
-    members_sec_heading: "Ressurser & Aktiviteter",
-    members_sec_subheading: "Hva du får tilgang til som aktivt medlem i UiA Case Club.",
-    members_c1_title: "Ukentlige Workshops & Caseløsning",
-    members_c1_desc: "Praktiske treningsøkter hver uke. Lær strukturerte hypotesetrær, kvantitative rimelighetsvurderinger og overbevisende formidling.",
-    members_c2_title: "Rammeverk & Presentasjonsmaler",
-    members_c2_desc: "Utvalgte konsulentrammeverk, slide-maler, modeller og caser fra tidligere nasjonale mesterskap.",
-    members_c3_title: "Konkurranser & Delegasjoner",
-    members_c3_desc: "Representer Universitetet i Agder i nasjonale og nordiske casekonkurranser, med tilrettelegging fra foreningen.",
-    members_coming_text: "Flere medlemsressurser lanseres fortløpende, inkludert en intern ressursbank, foredragsopptak og alumni-nettverk. Følg med!",
+    members_sec_heading: "Medlemsfordeler & ressurser",
+    members_sec_subheading: "Dette får du tilgang til som aktivt medlem i UiA Case Club.",
+    members_banner_caption: "Tverrfaglige team i gang med casetrening på Campus Kristiansand.",
+    members_c1_title: "Ukentlige Workshops",
+    members_c1_desc: "Praktisk trening i problemløsning, tallanalyse og presentasjon, hver uke på campus.",
+    members_c2_title: "Rammeverk & Slide-maler",
+    members_c2_desc: "Ferdige slide-maler, konsulentrammeverk og eksempler fra tidligere caser.",
+    members_c3_title: "Konkurranser & Reiser",
+    members_c3_desc: "Sjansen til å representere UiA i nasjonale og nordiske casemesterskap.",
+    members_coming_text: "Digital ressursbank med øvingsoppgaver og alumni-nettverk rulles ut fortløpende.",
+    members_lib_eyebrow: "Google Disk • Live synkronisering",
+    members_lib_title: "Ressursbibliotek for medlemmer",
+    members_lib_desc: "Her finner du slide-maler, MECE-guider, finansielle estimeringsverktøy og tidligere øvingscaser rett fra styrets Google Disk-mappe.",
+    members_lib_live_badge: "Synkronisert med Google Disk",
+    members_lib_open_drive: "Åpne mappe i Google Disk",
+    members_lib_cat1: "Slide-maler & Keynote",
+    members_lib_cat2: "MECE & Rammeverk",
+    members_lib_cat3: "Tidligere Case-oppgaver",
+    members_lib_ready_note: "Styret kobler straks på den felles Google Disk-mappen slik at alle filer vises live her. Trenger du øvingsmateriell allerede i dag?",
+    members_lib_btn_request: "Be om tilgang til ressurser",
+    err404_title: "Siden ble ikke funnet",
+    err404_desc: "Lenken du fulgte kan være utdatert eller flyttet. Kom deg raskt tilbake på sporet med UiA Case Club.",
+    err404_home: "Tilbake til forsiden",
 
     // Privacy & Compliance Page
-    priv_hero_tag: "Juridisk Informasjon & Åpenhet",
     priv_hero_title: "Personvern, Etterlevelse & Vilkår",
     priv_hero_desc: "UiA Case Club er forpliktet til å beskytte brukernes personvern og etterleve alle gjeldende EU-forordninger (GDPR, EU AI Act, ePrivacy) og norsk lovverk (Personopplysningsloven, Ekomloven, Åndsverkloven).",
     priv_s1_title: "1. Behandlingsansvarlig",
     priv_s1_text: "UiA Case Club er en uavhengig studentdrevet ideell forening tilknyttet Universitetet i Agder. Behandlingsansvarlig for personopplysninger behandlet via denne nettsiden er UiA Case Club, Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand. Henvendelser kan rettes til uiacaseclub@gmail.com.",
     priv_s2_title: "2. Behandling av Personopplysninger (GDPR & Personopplysningsloven)",
-    priv_s2_text: "Vi samler kun inn minimale personopplysninger som er strengt nødvendige for å besvare henvendelser og administrere medlemskap. Ved kontakthenvendelser mottar vi ditt navn, e-post og melding. Ved medlemsregistrering via Google Forms samles navn, student-e-post, studieretning og kull inn.",
+    priv_s2_text: "Vi samler kun inn minimale personopplysninger som er strengt nødvendige for å besvare henvendelser og administrere medlemskap. Når du bruker «Kontakt oss»-skjemaet, sendes navn, e-postadresse, emne og melding direkte til styrets e-post (uiacaseclub@gmail.com) via FormSubmit utelukkende for å kunne svare deg. Ved medlemsregistrering via Google Forms samles navn, student-e-post, studieretning og kull inn.",
     priv_s2_legal_title: "Rettslig Grunnlag:",
     priv_s2_legal_desc: "Behandlingen er basert på eksplisitt samtykke (GDPR art. 6 nr. 1 bokstav a) avgitt ved innsending, samt berettiget interesse (GDPR art. 6 nr. 1 bokstav f) for å administrere foreningens studentaktiviteter.",
     priv_s2_rights_title: "Dine Rettigheter:",
     priv_s2_rights_desc: "Du har rett til innsyn, retting eller sletting av dine personopplysninger når som helst. Samtykke kan trekkes tilbake ved å kontakte uiacaseclub@gmail.com. Du har også rett til å klage til Datatilsynet (datatilsynet.no).",
     priv_s3_title: "3. Informasjonskapsler & Sporing (Ekomloven § 3-15)",
-    priv_s3_text: "Dette nettstedet er bygget etter prinsippet om innebygd personvern. Vi benytter INGEN sporings-cookies, ingen tredjeparts annonsesporere og ingen atferdsanalyse. Vi lagrer kun tekniske brukerinnstillinger (spesifikt foretrukket språk i localStorage), som er strengt nødvendig for å levere tjenesten og fullt unntatt fra krav om samtykkebanner i henhold til Ekomloven § 3-15 og ePrivacy-direktivet.",
+    priv_s3_text: "Dette nettstedet benytter ikke sporings-cookies, kommersielle piksler eller tredjeparts atferdsanalyse. Vi lagrer utelukkende tekniske preferanser lokalt (valgt språk, tema og lesebuffer for offentlige arrangementslister fra Google Sheets/Google Disk i localStorage), som er strengt nødvendig for nettsidens funksjon og unntatt fra samtykkekrav etter ekomloven § 3-15 og ePrivacy-direktivet.",
     priv_s4_title: "4. AI-Åpenhet & Vibe Coding-Erklæring (EU AI Act art. 50)",
     priv_s4_text: "I henhold til artikkel 50 i EUs forordning om kunstig intelligens (EU AI Act - Forordning (EU) 2024/1689), opplyser vi åpent om at nettstedets tekniske kildekode, strukturelle oppbygning og grafiske designelementer er generert med bistand av kunstig intelligens ('Vibe coding'). Alt innhold, organisatorisk informasjon og ressurser er kvalitetssikret og publisert under menneskelig redaksjonelt ansvar av styret i UiA Case Club.",
     priv_s5_title: "5. Opphavsrett & Eksterne Lenker (Åndsverkloven)",
     priv_s5_text: "Alt originalt innhold, tekster og grafikk er beskyttet i henhold til åndsverkloven. Navnet og logoen til Universitetet i Agder tilhører Universitetet i Agder. Nettstedet inneholder lenker til eksterne tjenester (Google Forms, Instagram, LinkedIn); UiA Case Club har ikke ansvar for tredjeparters personvernpraksis eller eksternt innhold.",
 
     // Join Us Modal
-    join_modal_badge: "UiA Case Club • Innmelding",
     join_modal_title: "Bli med i UiA Case Club",
-    join_modal_lead: "Åpent for alle studenter på tvers av alle studieretninger. Fyll ut feltene under for å bli med.",
+    join_modal_lead: "Åpent for alle studenter ved UiA. Fyll ut feltene under for å bli med.",
     join_label_name: "Fullt navn",
     join_ph_name: "F.eks. Sara Johansen",
     join_label_email: "E-post (den du ønsker å motta informasjon på)",
     join_ph_email: "F.eks. student@uia.no",
     join_label_study: "Studieprogram og årstrinn",
     join_ph_study: "F.eks. Økonomi og administrasjon, 2. år",
-    join_label_studentid: "Student-ID nummer",
+    join_label_studentid: "Studentnummer",
     join_ph_studentid: "F.eks. 123456",
     join_optional_tag: "(Valgfritt)",
     join_label_phone: "Telefonnummer",
@@ -616,7 +907,7 @@ const I18N = {
     join_btn_submit: "Send innmelding",
     join_btn_submitting: "Sender innmelding...",
     join_success_title: "Velkommen til teamet!",
-    join_success_lead: "Din påmelding er registrert. Vi gleder oss stort til å se deg på neste case-samling!",
+    join_success_lead: "Din påmelding er registrert. Vi gleder oss til å se deg på neste samling!",
     join_success_badge: "Campus Kristiansand • Aktive samlinger",
     join_btn_done: "Ferdig",
     toast_delivery_success: "✓ Påmelding levert! Velkommen til UiA Case Club"
@@ -666,6 +957,18 @@ function initLanguageSwitcher() {
       }
     });
 
+    if (window.__syncContactTopicPlaceholder) {
+      window.__syncContactTopicPlaceholder();
+    }
+
+    if (window.__renderUpcomingEvents) {
+      window.__renderUpcomingEvents();
+    }
+
+    if (window.__updateCaseNightBuilderPreview) {
+      window.__updateCaseNightBuilderPreview();
+    }
+
     document.querySelectorAll('.prev-board-item').forEach(item => {
       const toggleText = item.querySelector('.prev-board-toggle-text');
       if (toggleText) {
@@ -676,42 +979,13 @@ function initLanguageSwitcher() {
       }
     });
 
-    // Dynamically update document tab title based on current page and language
-    const pagePath = window.location.pathname.toLowerCase();
-    const pageTitleMap = {
-      en: {
-        home: "UiA Case Club | Home",
-        about: "UiA Case Club | About",
-        board: "UiA Case Club | Board",
-        members: "UiA Case Club | For Members",
-        privacy: "UiA Case Club | Privacy & Terms",
-        notFound: "UiA Case Club | Page Not Found"
-      },
-      no: {
-        home: "UiA Case Club | Hjem",
-        about: "UiA Case Club | Om oss",
-        board: "UiA Case Club | Styret",
-        members: "UiA Case Club | For medlemmer",
-        privacy: "UiA Case Club | Personvern & Vilkår",
-        notFound: "UiA Case Club | Side ikke funnet"
-      }
-    };
-    const titles = pageTitleMap[lang] || pageTitleMap.no;
-    if (pagePath.includes('about.html') || pagePath.endsWith('/about')) {
-      document.title = titles.about;
-    } else if (pagePath.includes('board.html') || pagePath.endsWith('/board')) {
-      document.title = titles.board;
-    } else if (pagePath.includes('members.html') || pagePath.endsWith('/members')) {
-      document.title = titles.members;
-    } else if (pagePath.includes('privacy.html') || pagePath.endsWith('/privacy')) {
-      document.title = titles.privacy;
-    } else if (pagePath.includes('404.html') || pagePath.endsWith('/404')) {
-      document.title = titles.notFound;
-    } else {
-      document.title = titles.home;
-    }
+    // Dynamically update document tab title based on active view and language
+    updatePageTitle(currentSpaView, lang);
 
     setTimeout(updateAudienceGlider, 50);
+    setTimeout(() => {
+      if (window.__updateNavActiveGlider) window.__updateNavActiveGlider(false);
+    }, 60);
   }
 
   // Set initial language from storage
@@ -722,36 +996,311 @@ function initLanguageSwitcher() {
 }
 
 /* ==========================================================================
-   2. Active Nav Link Detection
+   2. Single Page Application (SPA) Router & Seamless Transitions
    ========================================================================== */
-function initActiveNavLink() {
-  const path = window.location.pathname.toLowerCase();
-  let currentKey = 'home';
+let currentSpaView = 'home';
+let isSpaTransitioning = false;
 
-  if (path.includes('about.html') || path.endsWith('/about')) {
-    currentKey = 'about';
-  } else if (path.includes('board.html') || path.endsWith('/board')) {
-    currentKey = 'board';
-  } else if (path.includes('members.html') || path.endsWith('/members')) {
-    currentKey = 'members';
-  } else if (path.includes('privacy.html') || path.endsWith('/privacy')) {
-    currentKey = 'privacy';
+const PAGE_TITLE_MAP = {
+  en: {
+    home: "UiA Case Club | Home",
+    partners: "UiA Case Club | For Companies",
+    "case-club": "UiA Case Club | UiA Case Club",
+    "case-teams": "UiA Case Teams | UiA Case Club",
+    about: "UiA Case Club | About",
+    board: "UiA Case Club | Board",
+    members: "UiA Case Club | For Members",
+    privacy: "UiA Case Club | Privacy & Terms"
+  },
+  no: {
+    home: "UiA Case Club | Hjem",
+    partners: "UiA Case Club | Næringsliv",
+    "case-club": "UiA Case Club | UiA Case Club",
+    "case-teams": "UiA Case Teams | UiA Case Club",
+    about: "UiA Case Club | Om oss",
+    board: "UiA Case Club | Styret",
+    members: "UiA Case Club | Medlemmer",
+    privacy: "UiA Case Club | Personvern & Vilkår"
   }
+};
 
+function updatePageTitle(viewKey, lang) {
+  const titles = PAGE_TITLE_MAP[lang] || PAGE_TITLE_MAP.no;
+  document.title = titles[viewKey] || titles.home;
+}
+
+function resolveViewName(rawHash) {
+  if (!rawHash) return 'home';
+  const clean = rawHash.replace(/^#\/?/, '').toLowerCase().trim();
+  if (['home', 'hjem'].includes(clean)) return 'home';
+  if (['partners', 'naeringsliv', 'bedrift', 'bedrifter', 'companies'].includes(clean)) return 'partners';
+  if (['case-club', 'caseclub', 'uia-case-club'].includes(clean)) return 'case-club';
+  if (['case-teams', 'caseteams', 'teams', 'uia-case-teams'].includes(clean)) return 'case-teams';
+  if (['about', 'om-oss', 'om', 'omoss'].includes(clean)) return 'about';
+  if (['board', 'styret', 'styre'].includes(clean)) return 'board';
+  if (['members', 'for-medlemmer', 'medlemmer', 'medlem'].includes(clean)) return 'members';
+  if (['privacy', 'personvern', 'vilkar', 'legal', 'compliance'].includes(clean)) return 'privacy';
+  // Check if it's an anchor within the home view
+  if (['what-we-do', 'schedule', 'audiences', 'faq', 'social', 'hero'].includes(clean)) {
+    return { type: 'anchor', id: clean };
+  }
+  return 'home';
+}
+
+function updateNavActiveState(viewKey) {
   document.querySelectorAll('.nav-item, .mobile-item').forEach(link => {
-    const linkHref = (link.getAttribute('href') || '').toLowerCase();
+    const target = (link.getAttribute('data-target') || (link.getAttribute('href') || '').replace(/^#\/?/, '')).toLowerCase();
     link.classList.remove('active');
-
-    if (currentKey === 'home' && (linkHref === 'index.html' || linkHref === '/' || linkHref === '#')) {
-      link.classList.add('active');
-    } else if (currentKey === 'about' && linkHref.includes('about.html')) {
-      link.classList.add('active');
-    } else if (currentKey === 'board' && linkHref.includes('board.html')) {
-      link.classList.add('active');
-    } else if (currentKey === 'members' && linkHref.includes('members.html')) {
+    if (target === viewKey || (viewKey === 'home' && (target === '' || target === 'home'))) {
       link.classList.add('active');
     }
   });
+
+  if (window.__updateNavActiveGlider) {
+    window.__updateNavActiveGlider(true);
+  }
+}
+
+function triggerViewReveals(viewEl) {
+  if (!viewEl) return;
+  const reveals = viewEl.querySelectorAll('.reveal');
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 80) {
+      el.classList.add('is-visible');
+    }
+  });
+  initSlowLoadScroll();
+}
+
+function switchToSpaView(targetKey, pushToHistory = true) {
+  const resolved = resolveViewName(targetKey);
+
+  // Handle intra-page anchor (e.g., #schedule or #faq)
+  if (typeof resolved === 'object' && resolved.type === 'anchor') {
+    if (currentSpaView !== 'home') {
+      switchToSpaView('home', false);
+      setTimeout(() => {
+        const anchorEl = document.getElementById(resolved.id);
+        if (anchorEl) anchorEl.scrollIntoView({ behavior: 'smooth' });
+      }, 220);
+    } else {
+      const anchorEl = document.getElementById(resolved.id);
+      if (anchorEl) anchorEl.scrollIntoView({ behavior: 'smooth' });
+    }
+    return;
+  }
+
+  const viewKey = resolved;
+  const currentViewEl = document.getElementById(`view-${currentSpaView}`);
+  const nextViewEl = document.getElementById(`view-${viewKey}`);
+
+  if (!nextViewEl) return;
+
+  if (viewKey === currentSpaView && nextViewEl.classList.contains('is-active')) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (isSpaTransitioning) return;
+  isSpaTransitioning = true;
+
+  // Immediate visual feedback in navigation
+  updateNavActiveState(viewKey);
+  updatePageTitle(viewKey, currentLang);
+
+  if (pushToHistory) {
+    const nextUrl = viewKey === 'home' ? (window.location.pathname || '#home') : `#${viewKey}`;
+    history.pushState({ view: viewKey }, '', nextUrl);
+  }
+
+  // Gracefully transition out current view
+  if (currentViewEl) {
+    currentViewEl.classList.remove('is-active');
+    currentViewEl.classList.add('is-exiting');
+  }
+
+  // Smooth switch midpoint
+  setTimeout(() => {
+    if (currentViewEl) {
+      currentViewEl.classList.remove('is-exiting');
+      currentViewEl.hidden = true;
+      currentViewEl.style.display = 'none';
+    }
+
+    nextViewEl.hidden = false;
+    nextViewEl.style.display = 'block';
+    void nextViewEl.offsetWidth; // Force layout reflow
+    nextViewEl.classList.add('is-active');
+
+    currentSpaView = viewKey;
+    isSpaTransitioning = false;
+
+    // Instant top position so new view starts at top
+    window.scrollTo(0, 0);
+
+    // Make elements in view visible
+    triggerViewReveals(nextViewEl);
+
+    // Refresh audience glider if switching to home
+    if (viewKey === 'home') {
+      setTimeout(updateAudienceGlider, 60);
+    }
+  }, 140);
+}
+
+function initSpaRouter() {
+  // Global click delegator for SPA links
+  document.addEventListener('click', (e) => {
+    const targetLink = e.target.closest('a[href^="#"], a[data-target], button[data-target]');
+    if (!targetLink) return;
+
+    const href = targetLink.getAttribute('href') || '';
+    const dataTarget = targetLink.getAttribute('data-target');
+
+    // Allow in-page skip link to move focus directly to main landmark
+    if (targetLink.classList.contains('skip-link')) return;
+
+    // Skip links that double as modal triggers or empty anchors without data-target
+    if (targetLink.classList.contains('btn-join-trigger')) return;
+    if (href === '#' && !dataTarget) return;
+
+    const targetKey = dataTarget || href.replace(/^#\/?/, '');
+    if (!targetKey) return;
+
+    // Smoothly close mobile navigation if open
+    const mobileWrapper = document.getElementById('main-nav-wrapper');
+    const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+    const mobilePane = document.getElementById('mobile-expanded-pane');
+    const mobileBtn = document.getElementById('mobile-nav-btn');
+    if (mobileWrapper && mobileWrapper.classList.contains('is-expanded')) {
+      mobileWrapper.classList.remove('is-expanded');
+      if (mobileBackdrop) mobileBackdrop.classList.remove('is-open');
+      if (mobilePane) mobilePane.setAttribute('aria-hidden', 'true');
+      if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    e.preventDefault();
+    switchToSpaView(targetKey, true);
+  });
+
+  // Browser Back / Forward buttons
+  window.addEventListener('popstate', (e) => {
+    const viewKey = (e.state && e.state.view) || resolveViewName(window.location.hash);
+    switchToSpaView(viewKey, false);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const viewKey = resolveViewName(window.location.hash);
+    if (viewKey !== currentSpaView) {
+      switchToSpaView(viewKey, false);
+    }
+  });
+
+  // Initial load routing
+  const initialResolved = resolveViewName(window.location.hash);
+  if (typeof initialResolved === 'string' && initialResolved !== 'home') {
+    const homeView = document.getElementById('view-home');
+    const initialViewEl = document.getElementById(`view-${initialResolved}`);
+    if (homeView && initialViewEl) {
+      homeView.classList.remove('is-active');
+      homeView.hidden = true;
+      homeView.style.display = 'none';
+      initialViewEl.hidden = false;
+      initialViewEl.style.display = 'block';
+      initialViewEl.classList.add('is-active');
+      currentSpaView = initialResolved;
+      updateNavActiveState(initialResolved);
+      updatePageTitle(initialResolved, currentLang);
+      triggerViewReveals(initialViewEl);
+    }
+  } else {
+    updateNavActiveState('home');
+    updatePageTitle('home', currentLang);
+    if (typeof initialResolved === 'object' && initialResolved.type === 'anchor') {
+      setTimeout(() => {
+        const anchorEl = document.getElementById(initialResolved.id);
+        if (anchorEl) anchorEl.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+  }
+}
+
+/* ==========================================================================
+   2b. Liquid Active Glider & Mouse-Tracking Hover Capsule
+   ========================================================================== */
+function initNavbarGliders() {
+  const navMenu = document.getElementById('nav-menu');
+  const activePill = document.getElementById('nav-active-pill');
+  const hoverPill = document.getElementById('nav-hover-pill');
+  if (!navMenu || !activePill || !hoverPill) return;
+
+  const navItems = navMenu.querySelectorAll('.nav-item');
+  const getInset = (el) => Math.max(5, Math.round(parseFloat(getComputedStyle(el).paddingLeft) || 10) - 1);
+  let lastActiveX = 0;
+  let hasInitialized = false;
+
+  function updateActiveGlider(animate = true) {
+    const activeItem = navMenu.querySelector('.nav-item.active');
+    if (!activeItem) {
+      activePill.style.opacity = '0';
+      return;
+    }
+
+    const inset = getInset(activeItem);
+    const menuRect = navMenu.getBoundingClientRect();
+    const itemRect = activeItem.getBoundingClientRect();
+    const targetX = (itemRect.left - menuRect.left) + inset;
+    const targetWidth = Math.max(16, itemRect.width - inset * 2);
+
+    if (!hasInitialized || !animate) {
+      hasInitialized = true;
+      activePill.style.transition = 'none';
+      activePill.style.transform = `translateX(${targetX}px)`;
+      activePill.style.width = `${targetWidth}px`;
+      activePill.style.opacity = '1';
+      void activePill.offsetWidth; // flush styles
+      activePill.style.transition = '';
+      lastActiveX = targetX;
+      return;
+    }
+
+    lastActiveX = targetX;
+
+    activePill.style.opacity = '1';
+    activePill.style.transform = `translateX(${targetX}px)`;
+    activePill.style.width = `${targetWidth}px`;
+  }
+
+  // Smooth mouse-following underline
+  navItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const inset = getInset(item);
+      const menuRect = navMenu.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      const targetX = (itemRect.left - menuRect.left) + inset;
+      const targetWidth = Math.max(16, itemRect.width - inset * 2);
+
+      hoverPill.style.transform = `translateX(${targetX}px)`;
+      hoverPill.style.width = `${targetWidth}px`;
+      hoverPill.style.opacity = item.classList.contains('active') ? '0' : '1';
+    });
+  });
+
+  navMenu.addEventListener('mouseleave', () => {
+    hoverPill.style.opacity = '0';
+  });
+
+  // Initial placement after layout is computed
+  requestAnimationFrame(() => {
+    updateActiveGlider(false);
+  });
+
+  window.addEventListener('resize', () => {
+    updateActiveGlider(false);
+  });
+
+  window.__updateNavActiveGlider = updateActiveGlider;
 }
 
 /* ==========================================================================
@@ -762,9 +1311,39 @@ function initAudienceEdgeSlideToggle() {
   const btnCompanies = document.getElementById('btn-toggle-companies');
   const viewStudents = document.getElementById('view-students');
   const viewCompanies = document.getElementById('view-companies');
+  const stage = document.getElementById('audience-content-stage');
   const heroPartnerBtn = document.getElementById('hero-partner-btn');
 
   if (!btnStudents || !btnCompanies || !viewStudents || !viewCompanies) return;
+
+  let heightTimer = null;
+
+  function animateStageHeight(nextView, applyClasses) {
+    if (!stage) {
+      applyClasses();
+      return;
+    }
+
+    if (heightTimer) {
+      clearTimeout(heightTimer);
+      heightTimer = null;
+    }
+
+    stage.style.height = `${stage.getBoundingClientRect().height}px`;
+    void stage.offsetHeight;
+
+    applyClasses();
+
+    nextView.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+
+    const targetHeight = nextView.scrollHeight;
+    stage.style.height = `${targetHeight}px`;
+
+    heightTimer = setTimeout(() => {
+      stage.style.height = '';
+      heightTimer = null;
+    }, 520);
+  }
 
   updateAudienceGlider();
   window.addEventListener('resize', updateAudienceGlider);
@@ -772,39 +1351,43 @@ function initAudienceEdgeSlideToggle() {
   function switchToStudents() {
     if (btnStudents.classList.contains('active')) return;
 
-    btnStudents.classList.add('active');
-    btnStudents.setAttribute('aria-selected', 'true');
-    btnCompanies.classList.remove('active');
-    btnCompanies.setAttribute('aria-selected', 'false');
-    updateAudienceGlider();
+    animateStageHeight(viewStudents, () => {
+      btnStudents.classList.add('active');
+      btnStudents.setAttribute('aria-selected', 'true');
+      btnCompanies.classList.remove('active');
+      btnCompanies.setAttribute('aria-selected', 'false');
+      updateAudienceGlider();
 
-    viewCompanies.classList.remove('is-active', 'is-off-left');
-    viewCompanies.classList.add('is-off-right');
+      viewCompanies.classList.remove('is-active', 'is-off-left');
+      viewCompanies.classList.add('is-off-right');
 
-    viewStudents.classList.remove('is-off-left', 'is-off-right');
-    viewStudents.classList.add('is-active');
+      viewStudents.classList.remove('is-off-left', 'is-off-right');
+      viewStudents.classList.add('is-active');
+    });
   }
 
   function switchToCompanies() {
     if (btnCompanies.classList.contains('active')) return;
 
-    btnCompanies.classList.add('active');
-    btnCompanies.setAttribute('aria-selected', 'true');
-    btnStudents.classList.remove('active');
-    btnStudents.setAttribute('aria-selected', 'false');
-    updateAudienceGlider();
+    animateStageHeight(viewCompanies, () => {
+      btnCompanies.classList.add('active');
+      btnCompanies.setAttribute('aria-selected', 'true');
+      btnStudents.classList.remove('active');
+      btnStudents.setAttribute('aria-selected', 'false');
+      updateAudienceGlider();
 
-    viewStudents.classList.remove('is-active', 'is-off-right');
-    viewStudents.classList.add('is-off-left');
+      viewStudents.classList.remove('is-active', 'is-off-right');
+      viewStudents.classList.add('is-off-left');
 
-    viewCompanies.classList.remove('is-off-left', 'is-off-right');
-    viewCompanies.classList.add('is-active');
+      viewCompanies.classList.remove('is-off-left', 'is-off-right');
+      viewCompanies.classList.add('is-active');
+    });
   }
 
   btnStudents.addEventListener('click', switchToStudents);
   btnCompanies.addEventListener('click', switchToCompanies);
 
-  if (heroPartnerBtn) {
+  if (heroPartnerBtn && heroPartnerBtn.getAttribute('href') === '#audiences') {
     heroPartnerBtn.addEventListener('click', () => {
       switchToCompanies();
     });
@@ -969,28 +1552,253 @@ function initPreviousBoardsAccordion() {
 /* ==========================================================================
    6. Morphing Contact Us Widget
    ========================================================================== */
+function setModalBackgroundInert(isInert) {
+  const selectors = [
+    '#main-nav-wrapper',
+    '#settings-widget',
+    '#spa-views-wrapper',
+    '.site-footer',
+    '#contact-widget'
+  ];
+  selectors.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (el && 'inert' in el) {
+      el.inert = isInert;
+    }
+  });
+}
+
 function initMorphingContactWidget() {
   const widget = document.getElementById('contact-widget');
   const triggerBtn = document.getElementById('contact-trigger-btn');
   const closeBtn = document.getElementById('contact-close-btn');
   const form = document.getElementById('contact-quick-form');
-  const modalCopyBtn = document.getElementById('modal-copy-email-btn');
+  const successState = document.getElementById('contact-success-state');
+  const sendAnotherBtn = document.getElementById('contact-send-another-btn');
+  const doneCloseBtn = document.getElementById('contact-done-close-btn');
+  const topicInput = document.getElementById('contact-topic');
+  const topicChips = Array.from(document.querySelectorAll('#contact-topic-chips .topic-chip'));
+  const nameInput = document.getElementById('contact-name');
+  const emailInput = document.getElementById('contact-email');
+  const emailStatus = document.getElementById('contact-email-status');
+  const emailIcon = document.getElementById('contact-email-icon');
+  const msgInput = document.getElementById('contact-msg');
 
   if (!widget || !triggerBtn) return;
 
-  const expand = () => {
+  let activeTopicChip = null;
+
+  const showFormState = () => {
+    if (form) form.hidden = false;
+    if (successState) successState.hidden = true;
+  };
+
+  const showSuccessState = () => {
+    if (form) form.hidden = true;
+    if (successState) successState.hidden = false;
+  };
+
+  const isEmailFormatValid = (raw) => {
+    const val = raw.trim();
+    if (!val || val.includes('..')) return false;
+    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/.test(val)) return false;
+    const [localPart, domainPart] = val.split('@');
+    if (localPart.startsWith('.') || localPart.endsWith('.')) return false;
+    const tld = domainPart.split('.').pop();
+    return /^[a-zA-Z]{2,}$/.test(tld);
+  };
+
+  const hasIllegalEmailChars = (raw) => /[^a-zA-Z0-9._%+\-@]/.test(raw);
+
+  const validateEmailInput = (showInvalid = false) => {
+    if (!emailInput || !emailStatus || !emailIcon) return true;
+    const raw = emailInput.value;
+    const trimmed = raw.trim();
+
+    emailInput.classList.remove('is-valid', 'is-invalid');
+    emailStatus.classList.remove('is-valid', 'is-invalid');
+    emailIcon.classList.remove('is-valid', 'is-invalid');
+
+    if (!trimmed) {
+      emailStatus.textContent = '';
+      emailIcon.innerHTML = '';
+      return false;
+    }
+
+    if (isEmailFormatValid(trimmed) && !hasIllegalEmailChars(trimmed)) {
+      emailInput.classList.add('is-valid');
+      emailStatus.classList.add('is-valid');
+      emailIcon.classList.add('is-valid');
+      emailStatus.textContent = currentLang === 'no' ? '✓ Gyldig e-post' : '✓ Valid email';
+      emailIcon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      return true;
+    }
+
+    if (hasIllegalEmailChars(raw) || showInvalid) {
+      emailInput.classList.add('is-invalid');
+      emailStatus.classList.add('is-invalid');
+      emailIcon.classList.add('is-invalid');
+      emailStatus.textContent = hasIllegalEmailChars(raw)
+        ? (currentLang === 'no' ? 'Ugyldige tegn' : 'Invalid characters')
+        : (currentLang === 'no' ? 'Ugyldig e-post' : 'Invalid email');
+      emailIcon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+    } else {
+      emailStatus.textContent = '';
+      emailIcon.innerHTML = '';
+    }
+    return false;
+  };
+
+  const syncTopicPlaceholder = () => {
+    const dict = I18N[currentLang] || I18N.en;
+    if (topicInput) {
+      if (activeTopicChip && !topicInput.value.trim()) {
+        topicInput.setAttribute('placeholder', activeTopicChip.textContent.trim());
+      } else {
+        topicInput.setAttribute('placeholder', dict.contact_ph_topic || '');
+      }
+    }
+    if (emailInput && emailInput.value.trim()) {
+      validateEmailInput(emailInput.classList.contains('is-invalid'));
+    }
+  };
+
+  window.__syncContactTopicPlaceholder = syncTopicPlaceholder;
+
+  const selectTopicChip = (chip) => {
+    const dict = I18N[currentLang] || I18N.en;
+    const wasActive = chip && chip === activeTopicChip;
+
+    topicChips.forEach(c => {
+      c.classList.remove('is-active');
+      c.setAttribute('aria-pressed', 'false');
+    });
+
+    if (!chip || wasActive) {
+      activeTopicChip = null;
+      if (topicInput) {
+        topicInput.setAttribute('placeholder', dict.contact_ph_topic || '');
+      }
+      return;
+    }
+
+    activeTopicChip = chip;
+    chip.classList.add('is-active');
+    chip.setAttribute('aria-pressed', 'true');
+    if (topicInput) {
+      topicInput.value = '';
+      topicInput.setAttribute('placeholder', chip.textContent.trim());
+    }
+  };
+
+  topicChips.forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      selectTopicChip(chip);
+    });
+  });
+
+  if (topicInput) {
+    topicInput.addEventListener('input', () => {
+      if (topicInput.value.length > 0 && activeTopicChip) {
+        const dict = I18N[currentLang] || I18N.en;
+        topicChips.forEach(c => {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        activeTopicChip = null;
+        topicInput.setAttribute('placeholder', dict.contact_ph_topic || '');
+      }
+    });
+  }
+
+  if (emailInput) {
+    emailInput.addEventListener('input', () => validateEmailInput(false));
+    emailInput.addEventListener('blur', () => {
+      if (emailInput.value.trim()) validateEmailInput(true);
+    });
+  }
+
+  const autoResizeMessage = () => {
+    if (!msgInput) return;
+    msgInput.style.height = 'auto';
+    const maxHeight = 220;
+    if (msgInput.scrollHeight <= maxHeight) {
+      msgInput.style.height = `${msgInput.scrollHeight}px`;
+      msgInput.style.overflowY = 'hidden';
+    } else {
+      msgInput.style.height = `${maxHeight}px`;
+      msgInput.style.overflowY = 'auto';
+    }
+  };
+
+  if (msgInput) {
+    msgInput.addEventListener('input', autoResizeMessage);
+  }
+
+  const expand = (topicValue, prefillMessage = '') => {
+    showFormState();
     widget.classList.add('is-expanded');
     triggerBtn.setAttribute('aria-expanded', 'true');
     const formCard = document.getElementById('contact-form-card');
     if (formCard) formCard.setAttribute('aria-hidden', 'false');
+
+    if (topicValue && topicChips.length) {
+      const matchingChip = topicChips.find(c => c.getAttribute('data-topic-value') === topicValue);
+      if (matchingChip) {
+        if (matchingChip !== activeTopicChip) {
+          selectTopicChip(matchingChip);
+        }
+      } else if (topicInput) {
+        selectTopicChip(null);
+        topicInput.value = topicValue;
+      }
+    }
+
+    if (prefillMessage && msgInput) {
+      msgInput.value = prefillMessage;
+    }
+
+    autoResizeMessage();
+
+    if (nameInput) {
+      setTimeout(() => nameInput.focus(), 140);
+    }
   };
 
-  const collapse = () => {
+  const collapse = (restoreFocus = false) => {
     widget.classList.remove('is-expanded');
     triggerBtn.setAttribute('aria-expanded', 'false');
     const formCard = document.getElementById('contact-form-card');
     if (formCard) formCard.setAttribute('aria-hidden', 'true');
+    if (restoreFocus) {
+      triggerBtn.focus();
+    }
   };
+
+  window.__openContactWidget = expand;
+
+  document.addEventListener('click', (e) => {
+    const bookTrigger = e.target.closest('[data-open-contact-topic]');
+    if (bookTrigger) {
+      e.preventDefault();
+      e.stopPropagation();
+      expand(bookTrigger.getAttribute('data-open-contact-topic'));
+      return;
+    }
+
+    if (widget.classList.contains('is-expanded') && !widget.contains(e.target)) {
+      collapse(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && widget.classList.contains('is-expanded')) {
+      e.stopPropagation();
+      collapse(true);
+    }
+  });
 
   triggerBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1000,37 +1808,131 @@ function initMorphingContactWidget() {
   if (closeBtn) {
     closeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      collapse();
+      collapse(true);
     });
   }
 
-  document.addEventListener('click', (e) => {
-    if (widget.classList.contains('is-expanded') && !widget.contains(e.target)) {
-      collapse();
-    }
-  });
+  if (sendAnotherBtn) {
+    sendAnotherBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showFormState();
+      autoResizeMessage();
+      if (nameInput) nameInput.focus();
+    });
+  }
+
+  if (doneCloseBtn) {
+    doneCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      collapse(true);
+      setTimeout(showFormState, 260);
+    });
+  }
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const openMailtoFallback = (name, email, topic, message) => {
+      const targetEmail = CONTACT_FORM_CONFIG.fallbackEmail || 'uiacaseclub@gmail.com';
+      const subject = encodeURIComponent(`UiA Case Club, [${topic}] from ${name}`);
+      const body = encodeURIComponent(`Hi UiA Case Club team,\n\n${message}\n\nBest regards,\n${name}\nReply-to Email: ${email}`);
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      showToast(currentLang === 'no' ? 'Åpner e-postprogram som reserve...' : 'Opening your email client as fallback...');
+      collapse(false);
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const topic = document.getElementById('contact-topic').value;
-      const message = document.getElementById('contact-msg').value.trim();
+      const honeyInput = form.querySelector('input[name="_honey"]');
+      if (honeyInput && honeyInput.value) {
+        return;
+      }
 
-      const subject = encodeURIComponent(`UiA Case Club — [${topic}] from ${name}`);
-      const body = encodeURIComponent(`Hi UiA Case Club team,\n\n${message}\n\nBest regards,\n${name}`);
+      if (emailInput && !validateEmailInput(true)) {
+        emailInput.focus();
+        return;
+      }
 
-      window.location.href = `mailto:uiacaseclub@gmail.com?subject=${subject}&body=${body}`;
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const customTopic = topicInput ? topicInput.value.trim() : '';
+      const topic = customTopic
+        || (activeTopicChip ? activeTopicChip.textContent.trim() : '')
+        || (currentLang === 'no' ? 'Generell henvendelse' : 'General Inquiry');
+      const message = msgInput ? msgInput.value.trim() : '';
 
-      showToast(currentLang === 'no' ? 'Åpner e-postprogram...' : 'Opening your email client...');
-      collapse();
-    });
-  }
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg class="btn-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25"></circle>
+            <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-linecap="round"></path>
+          </svg>
+          <span>${currentLang === 'no' ? 'Sender melding...' : 'Sending message...'}</span>
+        `;
+      }
 
-  if (modalCopyBtn) {
-    modalCopyBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      copyToClipboard('uiacaseclub@gmail.com');
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
+
+      try {
+        const res = await fetch(CONTACT_FORM_CONFIG.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            topic,
+            _subject: `UiA Case Club, [${topic}] fra ${name}`,
+            message,
+            _template: 'table',
+            _captcha: 'false'
+          }),
+          signal: controller ? controller.signal : undefined
+        });
+
+        if (timeoutId) clearTimeout(timeoutId);
+
+        let payload = null;
+        try {
+          payload = await res.json();
+        } catch (parseErr) {}
+
+        const isOk = res.ok && (!payload || (payload.success !== 'false' && payload.success !== false));
+        if (!isOk) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        form.reset();
+        selectTopicChip(null);
+        if (emailInput) emailInput.classList.remove('is-valid', 'is-invalid');
+        if (emailStatus) {
+          emailStatus.classList.remove('is-valid', 'is-invalid');
+          emailStatus.textContent = '';
+        }
+        if (emailIcon) {
+          emailIcon.classList.remove('is-valid', 'is-invalid');
+          emailIcon.innerHTML = '';
+        }
+        autoResizeMessage();
+        showSuccessState();
+        showToast(currentLang === 'no' ? '✓ Melding sendt til styret!' : '✓ Message sent to the board!');
+        if (doneCloseBtn) {
+          setTimeout(() => doneCloseBtn.focus(), 60);
+        }
+      } catch (err) {
+        if (timeoutId) clearTimeout(timeoutId);
+        openMailtoFallback(name, email, topic, message);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+      }
     });
   }
 }
@@ -1039,42 +1941,64 @@ function initMorphingContactWidget() {
    7. What is a Case Club Deep Dive Modal
    ========================================================================== */
 function initWhatIsCaseModal() {
-  const openBtn = document.getElementById('btn-open-case-modal');
+  const openBtns = document.querySelectorAll('#btn-open-case-modal, [data-open-case-modal]');
   const modal = document.getElementById('case-modal');
   const backdrop = document.getElementById('case-modal-backdrop');
   const closeBtn = document.getElementById('case-modal-close-btn');
   const bottomCloseBtn = document.getElementById('case-modal-bottom-close-btn');
 
-  if (!openBtn || !modal || !backdrop) return;
+  if (!openBtns.length || !modal || !backdrop) return;
 
-  const openModal = () => {
+  let lastFocusedElement = null;
+
+  const openModal = (triggerEl) => {
+    lastFocusedElement = triggerEl || document.activeElement;
     backdrop.classList.add('is-open');
     modal.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     modal.setAttribute('aria-hidden', 'false');
+    setModalBackgroundInert(true);
     document.body.style.overflow = 'hidden';
+
+    if (closeBtn) {
+      setTimeout(() => closeBtn.focus(), 80);
+    }
   };
 
-  const closeModal = () => {
+  const closeModal = (restoreFocus = true) => {
     backdrop.classList.remove('is-open');
     modal.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if (restoreFocus) {
+      setModalBackgroundInert(false);
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    }
   };
 
-  openBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openModal();
+  window.__closeWhatIsCaseModal = closeModal;
+
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(btn);
+    });
   });
 
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (bottomCloseBtn) bottomCloseBtn.addEventListener('click', closeModal);
-  backdrop.addEventListener('click', closeModal);
+  if (closeBtn) closeBtn.addEventListener('click', () => closeModal(true));
+  if (bottomCloseBtn) bottomCloseBtn.addEventListener('click', () => closeModal(true));
+  backdrop.addEventListener('click', () => closeModal(true));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeModal();
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      closeModal(true);
+    } else if (e.key === 'Tab') {
+      trapFocus(modal, e);
     }
   });
 }
@@ -1086,12 +2010,13 @@ function initEmailCopyUtility() {
   document.querySelectorAll('#copy-email-btn, #modal-copy-email-btn, #cert-copy-email-btn, .btn-copy-email').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      copyToClipboard('uiacaseclub@gmail.com');
+      e.stopPropagation();
+      copyToClipboard(CONTACT_FORM_CONFIG.fallbackEmail || 'uiacaseclub@gmail.com', btn);
     });
   });
 }
 
-async function copyToClipboard(text) {
+async function copyToClipboard(text, triggerBtn) {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
@@ -1106,7 +2031,18 @@ async function copyToClipboard(text) {
       document.execCommand('copy');
       document.body.removeChild(temp);
     }
-    showToast(currentLang === 'no' ? '✓ Kopiert: ' + text : '✓ Copied: ' + text);
+
+    if (triggerBtn && !triggerBtn.classList.contains('is-copied')) {
+      triggerBtn.classList.add('is-copied');
+      const originalText = triggerBtn.textContent;
+      triggerBtn.textContent = currentLang === 'no' ? '✓ Kopiert!' : '✓ Copied!';
+      setTimeout(() => {
+        triggerBtn.classList.remove('is-copied');
+        triggerBtn.textContent = originalText;
+      }, 1600);
+    }
+
+    showToast(currentLang === 'no' ? '✓ E-postadresse kopiert: ' + text : '✓ Email copied to clipboard: ' + text);
   } catch (e) {
     showToast('Email: ' + text);
   }
@@ -1131,13 +2067,22 @@ function showToast(msg, duration = 2600) {
 }
 
 /* ==========================================================================
-   9. Snappy Slowload Scroll Appear Animations
+   9. Snappy Slowload Scroll Appear Animations (Single Shared Observer)
    ========================================================================== */
-function initSlowLoadScroll() {
-  const elements = document.querySelectorAll('.reveal');
+let sharedRevealObserver = null;
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
+function initSlowLoadScroll() {
+  const elements = document.querySelectorAll('.reveal:not(.is-visible)');
+  if (!elements.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    elements.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  if (!sharedRevealObserver) {
+    sharedRevealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
@@ -1148,11 +2093,9 @@ function initSlowLoadScroll() {
       threshold: 0.05,
       rootMargin: '0px 0px -30px 0px'
     });
-
-    elements.forEach(el => observer.observe(el));
-  } else {
-    elements.forEach(el => el.classList.add('is-visible'));
   }
+
+  elements.forEach(el => sharedRevealObserver.observe(el));
 }
 
 /* ==========================================================================
@@ -1312,6 +2255,7 @@ function initSettingsWidget() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && widget.classList.contains('is-open')) {
       closeToolbar();
+      wheelBtn.focus();
     }
   });
 }
@@ -1332,7 +2276,17 @@ function initJoinModal() {
 
   if (!modal || !backdrop) return;
 
+  let lastFocusedElement = null;
+
   const openModal = () => {
+    lastFocusedElement = document.activeElement;
+
+    // Close deep-dive modal first if open without prematurely lifting inert
+    const caseModal = document.getElementById('case-modal');
+    if (caseModal && caseModal.classList.contains('is-open') && window.__closeWhatIsCaseModal) {
+      window.__closeWhatIsCaseModal(false);
+    }
+
     // Smoothly collapse mobile menu if open
     const navWrapper = document.getElementById('main-nav-wrapper');
     const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
@@ -1352,12 +2306,15 @@ function initJoinModal() {
     modal.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     modal.setAttribute('aria-hidden', 'false');
+    setModalBackgroundInert(true);
     document.body.style.overflow = 'hidden';
 
     setTimeout(() => {
       const firstInput = document.getElementById('join-name');
       if (firstInput && paneForm && paneForm.style.display !== 'none') {
         firstInput.focus();
+      } else if (closeBtn) {
+        closeBtn.focus();
       }
     }, 120);
   };
@@ -1367,7 +2324,16 @@ function initJoinModal() {
     modal.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
     modal.setAttribute('aria-hidden', 'true');
+    setModalBackgroundInert(false);
     document.body.style.overflow = '';
+
+    if (lastFocusedElement && lastFocusedElement.closest && lastFocusedElement.closest('#case-modal')) {
+      const caseOpenBtn = document.getElementById('btn-open-case-modal');
+      if (caseOpenBtn) caseOpenBtn.focus();
+    } else if (lastFocusedElement && document.contains(lastFocusedElement) && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
 
     // Reset views after closing transition completes
     setTimeout(() => {
@@ -1398,8 +2364,11 @@ function initJoinModal() {
   backdrop.addEventListener('click', closeModal);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
       closeModal();
+    } else if (e.key === 'Tab') {
+      trapFocus(modal, e);
     }
   });
 
@@ -1409,7 +2378,15 @@ function initJoinModal() {
       if (submitBtn) {
         submitBtn.disabled = true;
         const btnText = submitBtn.querySelector('.btn-text');
-        if (btnText) btnText.textContent = dict.join_btn_submitting;
+        if (btnText) {
+          btnText.innerHTML = `
+            <svg class="btn-spinner" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 6px;">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-linecap="round"></path>
+            </svg>
+            <span>${dict.join_btn_submitting || (currentLang === 'no' ? 'Sender innmelding...' : 'Submitting...')}</span>
+          `;
+        }
       }
 
       // Extra insurance background fetch to ensure Google Forms gets the response
@@ -1447,3 +2424,713 @@ function initJoinModal() {
   }
 }
 
+
+
+/* ==========================================================================
+   15. Board Google Sheet Sync (Upcoming Events & Dynamic Links)
+   ========================================================================== */
+const FALLBACK_UPCOMING_EVENTS = [
+  {
+    active: true,
+    date: '',
+    dateLabelNo: 'Kommer snart',
+    dateLabelEn: 'Coming soon',
+    time: '17:15',
+    titleNo: 'Casekveld med Næringslivspartner',
+    titleEn: 'Corporate Case Night',
+    type: 'Bedriftskveld',
+    partner: 'PwC / EY / BDO',
+    location: 'UiA Kristiansand',
+    descNo: 'Løs en reell forretningscase i team sammen med konsulenter fra næringslivet, etterfulgt av pizza og mingling.',
+    descEn: 'Solve a real business challenge in teams alongside industry consultants, followed by pizza and networking.',
+    registerUrl: '',
+    featured: true
+  },
+  {
+    active: true,
+    date: '',
+    dateLabelNo: 'Kommer snart',
+    dateLabelEn: 'Coming soon',
+    time: '16:15',
+    titleNo: 'Intro-workshop i caseløsning',
+    titleEn: 'Introductory Case Workshop',
+    type: 'Workshop',
+    partner: 'UiA Case Club',
+    location: 'Campus Kristiansand',
+    descNo: 'Lavterskel introduksjon til MECE-strukturering, tallestimering og slide-pitch for nye og nysgjerrige studenter.',
+    descEn: 'Low-threshold introduction to MECE structuring, estimation, and pitching for new and curious students.',
+    registerUrl: '',
+    featured: false
+  },
+  {
+    active: true,
+    date: '',
+    dateLabelNo: 'Semesterhøydepunkt',
+    dateLabelEn: 'Semester Highlight',
+    time: '',
+    titleNo: 'UiA Case Championship & Uttak',
+    titleEn: 'UiA Case Championship & Qualifiers',
+    type: 'Mesterskap',
+    partner: 'UiA Case Club',
+    location: 'UiA Kristiansand',
+    descNo: 'Årlig mesterskap på campus og muligheten til å representere UiA i nasjonale og nordiske konkurranser.',
+    descEn: 'Annual campus championship and the pathway to represent UiA at national and Nordic competitions.',
+    registerUrl: '',
+    featured: false
+  }
+];
+
+function initBoardSheetSync() {
+  const grid = document.getElementById('upcoming-events-grid');
+  const partnerPdfBtn = document.getElementById('btn-partner-pdf');
+  const driveLiveBox = document.getElementById('resource-drive-live');
+  const drivePlaceholderBox = document.getElementById('resource-drive-placeholder');
+  const driveIframe = document.getElementById('resource-drive-iframe');
+  const driveOpenBtn = document.getElementById('btn-open-drive-folder');
+  let currentEvents = FALLBACK_UPCOMING_EVENTS.slice();
+
+  const extractDriveFolderId = (input) => {
+    const s = String(input || '').trim();
+    if (!s) return '';
+    const match = s.match(/\/folders\/([a-zA-Z0-9_-]{10,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+    if (match) return match[1];
+    if (/^[a-zA-Z0-9_-]{10,}$/.test(s)) return s;
+    return '';
+  };
+
+  const activateDriveLibrary = (folderIdOrUrl) => {
+    const id = extractDriveFolderId(folderIdOrUrl);
+    if (!id || !driveLiveBox || !driveIframe) return;
+    driveIframe.src = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(id)}#list`;
+    if (driveOpenBtn) {
+      driveOpenBtn.href = `https://drive.google.com/drive/folders/${encodeURIComponent(id)}`;
+    }
+    driveLiveBox.hidden = false;
+    if (drivePlaceholderBox) drivePlaceholderBox.hidden = true;
+  };
+
+  const escapeIcsText = (txt) => String(txt || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/,/g, '\\,')
+    .replace(/;/g, '\\;');
+
+  const downloadEventIcs = (ev) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) return;
+    const dateDigits = ev.date.replace(/-/g, '');
+    const timeMatch = String(ev.time || '').match(/^(\d{1,2}):(\d{2})/);
+    const startH = timeMatch ? Math.min(23, Math.max(0, parseInt(timeMatch[1], 10))) : 17;
+    const startM = timeMatch ? Math.min(59, Math.max(0, parseInt(timeMatch[2], 10))) : 15;
+    const endH = (startH + 2) % 24;
+    const endDateDigits = (startH + 2) >= 24
+      ? (() => {
+          const [y, m, d] = ev.date.split('-').map(Number);
+          const next = new Date(y, m - 1, d + 1);
+          return `${next.getFullYear()}${String(next.getMonth() + 1).padStart(2, '0')}${String(next.getDate()).padStart(2, '0')}`;
+        })()
+      : dateDigits;
+    const hhmm = (h, m) => `${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}00`;
+    const dtStart = `${dateDigits}T${hhmm(startH, startM)}`;
+    const dtEnd = `${endDateDigits}T${hhmm(endH, startM)}`;
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const summary = currentLang === 'no' ? (ev.titleNo || ev.titleEn || 'UiA Case Club') : (ev.titleEn || ev.titleNo || 'UiA Case Club');
+    const desc = currentLang === 'no' ? (ev.descNo || ev.descEn || '') : (ev.descEn || ev.descNo || '');
+    const uidSlug = summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event';
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//UiA Case Club//Website//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${dateDigits}-${uidSlug}@uiacaseclub.no`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
+      `SUMMARY:${escapeIcsText(summary)}`,
+      desc ? `DESCRIPTION:${escapeIcsText(desc)}` : '',
+      ev.location ? `LOCATION:${escapeIcsText(ev.location)}` : '',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].filter(Boolean);
+
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `uiacaseclub-${uidSlug}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(currentLang === 'no' ? '✓ Kalenderfil (.ics) lastet ned' : '✓ Calendar file (.ics) downloaded');
+  };
+
+  const isSafeHttpsUrl = (url) => {
+    if (!url || typeof url !== 'string') return false;
+    try {
+      const parsed = new URL(url.trim());
+      return parsed.protocol === 'https:';
+    } catch (e) {
+      return false;
+    }
+  };
+
+  const isTruthyCell = (val) => {
+    const s = String(val == null ? '' : val).trim().toUpperCase();
+    return s === 'JA' || s === 'YES' || s === 'TRUE' || s === '1' || s === 'X';
+  };
+
+  const isExplicitlyFalseCell = (val) => {
+    const s = String(val == null ? '' : val).trim().toUpperCase();
+    return s === 'NEI' || s === 'NO' || s === 'FALSE' || s === '0' || s === 'AV' || s === 'OFF';
+  };
+
+  const formatEventDate = (rawDate, fallbackLabelNo, fallbackLabelEn, lang) => {
+    const str = String(rawDate || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      const [y, m, d] = str.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (!Number.isNaN(dt.getTime())) {
+        try {
+          return new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-US', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          }).format(dt);
+        } catch (err) {
+          return str;
+        }
+      }
+    }
+    if (lang === 'no') return str || fallbackLabelNo || 'Kommer snart';
+    return str || fallbackLabelEn || 'Coming soon';
+  };
+
+  const parseGvizResponse = (rawText) => {
+    const start = rawText.indexOf('{');
+    const end = rawText.lastIndexOf('}');
+    if (start === -1 || end === -1 || end <= start) {
+      throw new Error('Invalid gviz payload');
+    }
+    const json = JSON.parse(rawText.slice(start, end + 1));
+    const table = json && json.table;
+    if (!table || !Array.isArray(table.cols) || !Array.isArray(table.rows)) {
+      return [];
+    }
+
+    const headers = table.cols.map((col, idx) => {
+      const label = (col && (col.label || col.id) ? String(col.label || col.id) : `col_${idx}`).trim();
+      return label;
+    });
+
+    return table.rows.map(row => {
+      const obj = {};
+      const cells = Array.isArray(row && row.c) ? row.c : [];
+      headers.forEach((key, idx) => {
+        const cell = cells[idx];
+        let val = '';
+        if (cell) {
+          if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
+            val = String(cell.f).trim();
+          } else if (cell.v !== undefined && cell.v !== null) {
+            // Handle gviz Date(y,m,d) values cleanly
+            const match = typeof cell.v === 'string' && cell.v.match(/^Date\((\d+),(\d+),(\d+)\)/);
+            if (match) {
+              const yyyy = match[1];
+              const mm = String(Number(match[2]) + 1).padStart(2, '0');
+              const dd = String(Number(match[3])).padStart(2, '0');
+              val = `${yyyy}-${mm}-${dd}`;
+            } else {
+              val = String(cell.v).trim();
+            }
+          }
+        }
+        obj[key.toLowerCase()] = val;
+      });
+      return obj;
+    });
+  };
+
+  const fetchSheetTab = async (sheetId, options = {}) => {
+    const params = ['tqx=out:json'];
+    if (options.gid !== undefined && options.gid !== '') {
+      params.push(`gid=${encodeURIComponent(options.gid)}`);
+    } else if (options.tabName) {
+      params.push(`sheet=${encodeURIComponent(options.tabName)}`);
+    }
+    if (options.range) {
+      params.push(`range=${encodeURIComponent(options.range)}`);
+    }
+    if (options.headers !== undefined) {
+      params.push(`headers=${encodeURIComponent(options.headers)}`);
+    }
+    const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?${params.join('&')}`;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 7000) : null;
+    try {
+      const res = await fetch(url, { method: 'GET', cache: 'no-cache', signal: controller ? controller.signal : undefined });
+      if (timeoutId) clearTimeout(timeoutId);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const txt = await res.text();
+      return parseGvizResponse(txt);
+    } catch (err) {
+      if (timeoutId) clearTimeout(timeoutId);
+      throw err;
+    }
+  };
+
+  const renderEvents = () => {
+    if (!grid) return;
+    const dict = I18N[currentLang] || I18N.en;
+    const todayIso = new Date().toISOString().slice(0, 10);
+
+    const visibleEvents = currentEvents
+      .filter(ev => ev.active !== false)
+      .filter(ev => !(/^\d{4}-\d{2}-\d{2}$/.test(ev.date)) || ev.date >= todayIso)
+      .sort((a, b) => {
+        if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
+        const aIso = /^\d{4}-\d{2}-\d{2}$/.test(a.date);
+        const bIso = /^\d{4}-\d{2}-\d{2}$/.test(b.date);
+        if (aIso && bIso) return a.date.localeCompare(b.date);
+        if (aIso !== bIso) return aIso ? -1 : 1;
+        return 0;
+      });
+
+    grid.classList.toggle('is-single', visibleEvents.length === 1);
+    grid.classList.toggle('is-pair', visibleEvents.length === 2);
+    grid.replaceChildren();
+
+    if (!visibleEvents.length) {
+      const empty = document.createElement('p');
+      empty.className = 'upcoming-empty-state';
+      empty.textContent = dict.upcoming_empty || 'No upcoming events scheduled yet.';
+      grid.appendChild(empty);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    visibleEvents.forEach(ev => {
+      const card = document.createElement('article');
+      card.className = ev.featured ? 'ios-card upcoming-event-card is-featured' : 'ios-card upcoming-event-card';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'upcoming-event-top';
+
+      const datePill = document.createElement('span');
+      datePill.className = 'upcoming-date-pill';
+      const dateStr = formatEventDate(ev.date, ev.dateLabelNo, ev.dateLabelEn, currentLang);
+      datePill.textContent = ev.time ? `${dateStr} • ${ev.time}` : dateStr;
+      topRow.appendChild(datePill);
+
+      const typeLabel = ev.featured
+        ? (ev.type || dict.upcoming_badge_featured || 'Highlight')
+        : (ev.type || '');
+      if (typeLabel) {
+        const badge = document.createElement('span');
+        badge.className = ev.featured ? 'upcoming-type-badge is-featured' : 'upcoming-type-badge';
+        badge.textContent = typeLabel;
+        topRow.appendChild(badge);
+      }
+
+      const title = document.createElement('h3');
+      title.className = 'upcoming-event-title';
+      title.textContent = currentLang === 'no'
+        ? (ev.titleNo || ev.titleEn || 'Arrangement')
+        : (ev.titleEn || ev.titleNo || 'Event');
+
+      const desc = document.createElement('p');
+      desc.className = 'upcoming-event-desc';
+      desc.textContent = currentLang === 'no'
+        ? (ev.descNo || ev.descEn || '')
+        : (ev.descEn || ev.descNo || '');
+
+      const meta = document.createElement('div');
+      meta.className = 'upcoming-event-meta';
+      const metaParts = [];
+      if (ev.partner) metaParts.push(ev.partner);
+      if (ev.location) metaParts.push(ev.location);
+      meta.textContent = metaParts.join(' • ');
+
+      const actions = document.createElement('div');
+      actions.className = 'upcoming-event-actions';
+
+      if (isSafeHttpsUrl(ev.registerUrl)) {
+        const link = document.createElement('a');
+        link.className = ev.featured ? 'btn btn-primary upcoming-event-btn' : 'btn btn-secondary upcoming-event-btn';
+        link.href = ev.registerUrl.trim();
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = dict.upcoming_btn_register || 'Register';
+        actions.appendChild(link);
+      } else {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = ev.featured ? 'btn btn-primary upcoming-event-btn' : 'btn btn-secondary upcoming-event-btn';
+        const topicName = currentLang === 'no' ? (ev.titleNo || ev.titleEn) : (ev.titleEn || ev.titleNo);
+        btn.setAttribute('data-open-contact-topic', topicName || 'Event');
+        btn.textContent = dict.upcoming_btn_interest || 'Ask / Sign Up';
+        actions.appendChild(btn);
+      }
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) {
+        const calBtn = document.createElement('button');
+        calBtn.type = 'button';
+        calBtn.className = 'btn btn-secondary upcoming-cal-btn';
+        const calIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        calIcon.setAttribute('width', '14');
+        calIcon.setAttribute('height', '14');
+        calIcon.setAttribute('viewBox', '0 0 24 24');
+        calIcon.setAttribute('fill', 'none');
+        calIcon.setAttribute('stroke', 'currentColor');
+        calIcon.setAttribute('stroke-width', '2.1');
+        calIcon.setAttribute('stroke-linecap', 'round');
+        calIcon.setAttribute('stroke-linejoin', 'round');
+        calIcon.setAttribute('aria-hidden', 'true');
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', '3');
+        rect.setAttribute('y', '4');
+        rect.setAttribute('width', '18');
+        rect.setAttribute('height', '18');
+        rect.setAttribute('rx', '2');
+        const l1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l1.setAttribute('x1', '16'); l1.setAttribute('y1', '2'); l1.setAttribute('x2', '16'); l1.setAttribute('y2', '6');
+        const l2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l2.setAttribute('x1', '8'); l2.setAttribute('y1', '2'); l2.setAttribute('x2', '8'); l2.setAttribute('y2', '6');
+        const l3 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        l3.setAttribute('x1', '3'); l3.setAttribute('y1', '10'); l3.setAttribute('x2', '21'); l3.setAttribute('y2', '10');
+        calIcon.append(rect, l1, l2, l3);
+        const calLabel = document.createElement('span');
+        calLabel.textContent = dict.upcoming_btn_calendar || 'Add to Calendar';
+        calBtn.append(calIcon, calLabel);
+        calBtn.addEventListener('click', () => downloadEventIcs(ev));
+        actions.appendChild(calBtn);
+      }
+
+      card.append(topRow, title, desc);
+      if (metaParts.length) card.appendChild(meta);
+      card.appendChild(actions);
+      fragment.appendChild(card);
+    });
+
+    grid.appendChild(fragment);
+  };
+
+  window.__renderUpcomingEvents = renderEvents;
+
+  const applySettings = (settingsRows) => {
+    if (!Array.isArray(settingsRows)) return;
+    const map = {};
+    settingsRows.forEach(r => {
+      const k = (r.nokkel || r['nøkkel'] || r.key || '').trim().toLowerCase();
+      const v = (r.verdi || r.value || '').trim();
+      if (k) map[k] = v;
+    });
+    if (!Object.keys(map).length) return;
+
+    if (partnerPdfBtn && isSafeHttpsUrl(map.partner_pdf_url)) {
+      partnerPdfBtn.href = map.partner_pdf_url;
+      partnerPdfBtn.target = '_blank';
+      partnerPdfBtn.rel = 'noopener noreferrer';
+      partnerPdfBtn.dataset.pdfReady = 'true';
+    }
+
+    if (map.ressurs_mappe_url) {
+      activateDriveLibrary(map.ressurs_mappe_url);
+    }
+
+    if (isSafeHttpsUrl(map.medlem_skjema_url)) {
+      const joinForm = document.getElementById('join-form');
+      if (joinForm) joinForm.action = map.medlem_skjema_url;
+    }
+
+    if (map.kontakt_epost && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(map.kontakt_epost)) {
+      CONTACT_FORM_CONFIG.fallbackEmail = map.kontakt_epost;
+      document.querySelectorAll('.direct-email-link').forEach(link => {
+        link.href = `mailto:${map.kontakt_epost}`;
+        const span = link.querySelector('span');
+        if (span) span.textContent = map.kontakt_epost;
+      });
+    }
+  };
+
+  if (partnerPdfBtn) {
+    partnerPdfBtn.addEventListener('click', (e) => {
+      if (partnerPdfBtn.dataset.pdfReady === 'true' && isSafeHttpsUrl(partnerPdfBtn.href)) {
+        return; // Let native target="_blank" link open the PDF
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.__openContactWidget) {
+        window.__openContactWidget(currentLang === 'no' ? 'Partnerpresentasjon (PDF)' : 'Partner Presentation (PDF)');
+      }
+      showToast(
+        currentLang === 'no'
+          ? 'Send forespørsel så sender vi fersk bedriftspresentasjon!'
+          : 'Send a quick request and we will share our latest Partner PDF!'
+      );
+    });
+  }
+
+  // Activate Google Drive library immediately if configured in BOARD_DATA_CONFIG
+  if (BOARD_DATA_CONFIG.driveFolderId) {
+    activateDriveLibrary(BOARD_DATA_CONFIG.driveFolderId);
+  }
+
+  // Render initial fallback immediately (zero blank layout shift)
+  renderEvents();
+
+  if (!BOARD_DATA_CONFIG.sheetId) {
+    return;
+  }
+
+  // Check local cache first
+  try {
+    const cachedRaw = localStorage.getItem(BOARD_DATA_CONFIG.cacheKey);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && cached.sheetId === BOARD_DATA_CONFIG.sheetId && (Date.now() - cached.ts) < BOARD_DATA_CONFIG.cacheTtlMs) {
+        if (Array.isArray(cached.events)) {
+          currentEvents = cached.events;
+          renderEvents();
+        }
+        if (Array.isArray(cached.settings)) {
+          applySettings(cached.settings);
+        }
+        return;
+      }
+    }
+  } catch (cacheErr) {}
+
+  Promise.allSettled([
+    fetchSheetTab(BOARD_DATA_CONFIG.sheetId, {
+      gid: BOARD_DATA_CONFIG.eventsGid,
+      range: BOARD_DATA_CONFIG.eventsRange,
+      headers: BOARD_DATA_CONFIG.eventsHeaderRows
+    }),
+    fetchSheetTab(BOARD_DATA_CONFIG.sheetId, {
+      tabName: BOARD_DATA_CONFIG.settingsTab
+    })
+  ]).then(([eventsRes, settingsRes]) => {
+    let parsedEvents = null;
+    let parsedSettings = null;
+
+    if (eventsRes.status === 'fulfilled' && Array.isArray(eventsRes.value)) {
+      const normalized = eventsRes.value
+        .filter(r => !isExplicitlyFalseCell(r.aktiv || r.active))
+        .filter(r => Boolean((r.tittel_no || r.title_no || r.tittel_en || r.title_en || '').trim()))
+        .map(r => ({
+          active: true,
+          date: r.dato || r.date || '',
+          time: r.klokkeslett || r.time || '',
+          titleNo: r.tittel_no || r.title_no || '',
+          titleEn: r.tittel_en || r.title_en || '',
+          type: r.type || '',
+          partner: r.partner || '',
+          location: r.sted || r.location || '',
+          descNo: r.beskrivelse_no || r.description_no || '',
+          descEn: r.beskrivelse_en || r.description_en || '',
+          registerUrl: r.paameldingslenke || r.påmeldingslenke || r.register_url || '',
+          featured: isTruthyCell(r.fremhevet || r.featured)
+        }));
+      parsedEvents = normalized;
+      currentEvents = normalized;
+      renderEvents();
+    }
+
+    if (settingsRes.status === 'fulfilled' && Array.isArray(settingsRes.value)) {
+      parsedSettings = settingsRes.value;
+      applySettings(parsedSettings);
+    }
+
+    try {
+      localStorage.setItem(BOARD_DATA_CONFIG.cacheKey, JSON.stringify({
+        sheetId: BOARD_DATA_CONFIG.sheetId,
+        ts: Date.now(),
+        events: parsedEvents,
+        settings: parsedSettings
+      }));
+    } catch (storageErr) {}
+  });
+}
+
+
+/* ==========================================================================
+   16. Interactive Case Night Configurator (#case-night-builder)
+   ========================================================================== */
+function initCaseNightBuilder() {
+  const builder = document.getElementById('case-night-builder');
+  const previewEl = document.getElementById('builder-preview-text');
+  const applyBtn = document.getElementById('builder-open-contact-btn');
+  if (!builder || !previewEl || !applyBtn) return;
+
+  const state = {
+    format: 'case_night',
+    semester: 'autumn',
+    size: '40–80',
+    addons: new Set(['food', 'jury'])
+  };
+
+  const singleBtns = Array.from(builder.querySelectorAll('.builder-chip[data-builder-group]'));
+  const addonBtns = Array.from(builder.querySelectorAll('.builder-chip[data-builder-addon]'));
+
+  const buildTemplate = () => {
+    const isNo = currentLang === 'no';
+    const labels = isNo
+      ? {
+          format: {
+            case_night: 'Casekveld (2–3 t)',
+            workshop: 'Faglig Workshop',
+            championship: 'Konkurranse & Mesterskapspartner'
+          },
+          semester: {
+            autumn: 'høstsemesteret',
+            spring: 'vårsemesteret',
+            flexible: 'fleksibelt tidspunkt'
+          },
+          addons: {
+            food: 'servering & mingling',
+            jury: 'jury & casemateriale',
+            recruiting: 'rekruttering / stand på campus'
+          }
+        }
+      : {
+          format: {
+            case_night: 'Case Night (2–3 hrs)',
+            workshop: 'Skill Workshop',
+            championship: 'Championship & Competition Partner'
+          },
+          semester: {
+            autumn: 'the Autumn semester',
+            spring: 'the Spring semester',
+            flexible: 'a flexible date'
+          },
+          addons: {
+            food: 'food & networking',
+            jury: 'jury & case materials',
+            recruiting: 'campus recruiting / stand'
+          }
+        };
+
+    const chosenFormat = labels.format[state.format] || labels.format.case_night;
+    const chosenSemester = labels.semester[state.semester] || labels.semester.autumn;
+    const chosenAddons = Array.from(state.addons).map(k => labels.addons[k]).filter(Boolean);
+
+    if (isNo) {
+      const addonLine = chosenAddons.length ? `Ønskede elementer: ${chosenAddons.join(', ')}.\n` : '';
+      return `Hei! Vi ønsker å diskutere en ${chosenFormat} med UiA Case Club i ${chosenSemester} for ca. ${state.size} studenter.\n${addonLine}Ta gjerne kontakt for en kort 15-minutters prat om aktuelle datoer og opplegg.`;
+    }
+    const addonLine = chosenAddons.length ? `Included elements: ${chosenAddons.join(', ')}.\n` : '';
+    return `Hi! We would love to discuss hosting a ${chosenFormat} with UiA Case Club during ${chosenSemester} for approx. ${state.size} students.\n${addonLine}Let us know a few slots for a quick 15-minute intro call to align on dates and setup.`;
+  };
+
+  const updatePreview = () => {
+    previewEl.textContent = buildTemplate();
+  };
+
+  window.__updateCaseNightBuilderPreview = updatePreview;
+
+  singleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.getAttribute('data-builder-group');
+      const val = btn.getAttribute('data-builder-value');
+      if (!group || !val) return;
+      state[group] = val;
+      singleBtns
+        .filter(b => b.getAttribute('data-builder-group') === group)
+        .forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      updatePreview();
+    });
+  });
+
+  addonBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const addon = btn.getAttribute('data-builder-addon');
+      if (!addon) return;
+      if (state.addons.has(addon)) {
+        state.addons.delete(addon);
+        btn.classList.remove('is-selected');
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        state.addons.add(addon);
+        btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+      updatePreview();
+    });
+  });
+
+  applyBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const draft = buildTemplate();
+    if (window.__openContactWidget) {
+      window.__openContactWidget('Company Case Night / Collaboration', draft);
+    }
+    showToast(
+      currentLang === 'no'
+        ? '✓ Utkast klart i kontaktskjemaet'
+        : '✓ Draft prepared in the contact form'
+    );
+  });
+
+  updatePreview();
+}
+
+
+/* ==========================================================================
+   17. Ultra-Lightweight Frontpage Branded Intro Loader
+   ========================================================================== */
+function initFrontpageIntro() {
+  const loader = document.getElementById('site-intro-loader');
+  if (!loader) return;
+
+  if (document.documentElement.classList.contains('skip-intro')) {
+    loader.remove();
+    return;
+  }
+
+  let hasExited = false;
+  let exitTimer = null;
+  let cleanupTimer = null;
+  let failsafeTimer = null;
+
+  const removeListeners = () => {
+    window.removeEventListener('wheel', triggerExit);
+    window.removeEventListener('touchstart', triggerExit);
+    window.removeEventListener('keydown', onKeySkip);
+    loader.removeEventListener('click', triggerExit);
+  };
+
+  const triggerExit = () => {
+    if (hasExited) return;
+    hasExited = true;
+    clearTimeout(exitTimer);
+    clearTimeout(failsafeTimer);
+    removeListeners();
+    loader.classList.add('is-exiting');
+    cleanupTimer = setTimeout(() => {
+      if (loader.parentNode) loader.remove();
+    }, 520);
+  };
+
+  const onKeySkip = (e) => {
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+      triggerExit();
+    }
+  };
+
+  loader.addEventListener('click', triggerExit, { passive: true });
+  window.addEventListener('wheel', triggerExit, { passive: true, once: true });
+  window.addEventListener('touchstart', triggerExit, { passive: true, once: true });
+  window.addEventListener('keydown', onKeySkip);
+
+  exitTimer = setTimeout(triggerExit, 1620);
+  failsafeTimer = setTimeout(triggerExit, 2600);
+}
