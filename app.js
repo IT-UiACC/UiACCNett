@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbarGliders();
   initAudienceEdgeSlideToggle();
   initMobileNavigation();
+  initCaseClubCarousel();
   initFaqAccordion();
   initMorphingContactWidget();
   initWhatIsCaseModal();
@@ -98,6 +99,7 @@ const I18N = {
     c3_text: "Compete for a spot on UiA delegations at national and Nordic championships.",
     sec1_banner_caption: "UiA students on the Nordic Case Challenge stage with sharp analysis and delivery.",
     btn_more_about_case_club: "What is a Case Club?",
+    carousel_swipe_hint: "Swipe or use arrows to explore",
 
     // Section 01 Deep Dive Modal
     modal_case_title: "What is a Case Club?",
@@ -167,7 +169,7 @@ const I18N = {
     club_page_title: "UiA Case Club",
     club_page_desc: "UiA's open, low-threshold student organization for case solving, networking, and hands-on learning, open to every study program at the University of Agder.",
     club_stat1_num: "200+",
-    club_stat1_lbl: "Active members",
+    club_stat1_lbl: "Members",
     club_stat2_num: "20+",
     club_stat2_lbl: "Study programs",
     club_stat3_num: "All Years",
@@ -220,7 +222,7 @@ const I18N = {
     partners_hero_title: "Meet tomorrow's advisors and leaders",
     partners_hero_desc: "Engage interdisciplinary UiA students with real business challenges. We handle venues, sign-ups, and logistics, you bring the case.",
     partners_stat1_num: "200+",
-    partners_stat1_lbl: "Active members",
+    partners_stat1_lbl: "Members",
     partners_stat2_num: "20+",
     partners_stat2_lbl: "Study programs",
     partners_stat3_num: "2–3 hrs",
@@ -362,7 +364,7 @@ const I18N = {
     about_hero_title: "Empowering future problem solvers",
     about_hero_desc: "UiA Case Club brings students at the University of Agder together to practice real strategy, analysis, and executive pitching with industry partners.",
     about_stat1_num: "200+",
-    about_stat1_lbl: "Active members",
+    about_stat1_lbl: "Members",
     about_stat2_num: "20+",
     about_stat2_lbl: "Study programs",
     about_stat3_num: "5",
@@ -388,9 +390,9 @@ const I18N = {
     about_sec3_text: "All UiA students across every discipline and year, no prior experience required.",
 
     // Board Page
-    board_hero_title: "The Executive Board",
+    board_hero_title: "The Board",
     board_hero_desc: "Meet the student team running workshops, corporate case nights, and national competition qualifiers.",
-    board_roles_heading: "Current Executive Team (2026/2027)",
+    board_roles_heading: "The Board (2026/2027)",
     board_roles_subheading: "Student leaders advancing UiA Case Club at the University of Agder.",
     board_role_1: "President",
     board_role_2: "Vice President",
@@ -400,11 +402,11 @@ const I18N = {
     board_role_6: "Head of Marketing",
     board_role_styremedlem: "Board Member",
     board_btn_email: "Email",
-    prev_boards_heading: "Previous Boards & Founders",
+    prev_boards_heading: "Previous Boards",
     prev_boards_subheading: "Honoring the student leaders who built and expanded UiA Case Club.",
-    board_2526_title: "Executive Board 2025 / 2026",
+    board_2526_title: "Board 2025 / 2026",
     board_2526_subtitle: "10 Members • 2nd Generation",
-    board_2425_title: "Founding Board 2024 / 2025",
+    board_2425_title: "Board 2024 / 2025",
     board_2425_subtitle: "Founders & 1st Generation",
     role_leder: "President",
     role_nestleder: "Vice President",
@@ -418,7 +420,7 @@ const I18N = {
     members_hero_title: "Member Portal",
     members_hero_desc: "Workshops, frameworks, competitions, and official membership certificates for UiA students.",
     cert_title: "Need a certificate of membership for your CV?",
-    cert_desc: "Active members can request an official Certificate of Membership for their CV and LinkedIn. Email us your full name and study program.",
+    cert_desc: "Members can request an official Certificate of Membership for their CV and LinkedIn. Email us your full name and study program.",
     cert_btn_email: "Request Certificate",
     cert_btn_copy: "Copy uiacaseclub@gmail.com",
     members_sec_heading: "Member benefits & resources",
@@ -524,6 +526,7 @@ const I18N = {
     c3_text: "Konkurrer om plass på UiAs delegasjoner til nasjonale og nordiske casemesterskap.",
     sec1_banner_caption: "UiA-studenter på Nordic Case Challenge med skarp analyse og sterk formidling.",
     btn_more_about_case_club: "Hva er en Case Club?",
+    carousel_swipe_hint: "Sveip eller bruk pilene for å utforske",
 
     // Section 01 Deep Dive Modal
     modal_case_title: "Hva er en Case Club?",
@@ -593,7 +596,7 @@ const I18N = {
     club_page_title: "UiA Case Club",
     club_page_desc: "UiAs åpne lavterskelforening for caseløsning, nettverk og praktisk læring, åpen for alle studieretninger ved Universitetet i Agder.",
     club_stat1_num: "200+",
-    club_stat1_lbl: "Aktive medlemmer",
+    club_stat1_lbl: "Medlemmer",
     club_stat2_num: "20+",
     club_stat2_lbl: "Studieretninger",
     club_stat3_num: "Alle trinn",
@@ -646,7 +649,7 @@ const I18N = {
     partners_hero_title: "Møt morgendagens rådgivere og ledere",
     partners_hero_desc: "Engasjer tverrfaglige UiA-studenter i reelle forretningsutfordringer. Vi ordner lokaler, påmelding og gjennomføring, dere stiller med casen.",
     partners_stat1_num: "200+",
-    partners_stat1_lbl: "Aktive medlemmer",
+    partners_stat1_lbl: "Medlemmer",
     partners_stat2_num: "20+",
     partners_stat2_lbl: "Studieretninger",
     partners_stat3_num: "2–3 t",
@@ -788,7 +791,7 @@ const I18N = {
     about_hero_title: "Forme fremtidens problemløsere",
     about_hero_desc: "UiA Case Club samler engasjerte studenter ved Universitetet i Agder for å trene på reell strategi, analyse og presentasjon i tett samspill med næringslivet.",
     about_stat1_num: "200+",
-    about_stat1_lbl: "Aktive medlemmer",
+    about_stat1_lbl: "Medlemmer",
     about_stat2_num: "20+",
     about_stat2_lbl: "Studieretninger",
     about_stat3_num: "5",
@@ -814,9 +817,9 @@ const I18N = {
     about_sec3_text: "Alle UiA-studenter på tvers av studier og trinn, ingen forkunnskaper kreves.",
 
     // Board Page
-    board_hero_title: "Hovedstyret",
+    board_hero_title: "Styret",
     board_hero_desc: "Studentteamet bak UiA Case Club, som drifter workshops, bedriftskvelder og nasjonale uttak.",
-    board_roles_heading: "Gjeldende Hovedstyre (2026/2027)",
+    board_roles_heading: "Styret (2026/2027)",
     board_roles_subheading: "Studentledere som driver casemiljøet fremover ved Universitetet i Agder.",
     board_role_1: "Leder",
     board_role_2: "Nestleder",
@@ -826,11 +829,11 @@ const I18N = {
     board_role_6: "Markedsføringsansvarlig",
     board_role_styremedlem: "Styremedlem",
     board_btn_email: "E-post",
-    prev_boards_heading: "Tidligere Styrer & Grunnleggere",
+    prev_boards_heading: "Tidligere styrer",
     prev_boards_subheading: "Vi hedrer studentlederne som grunnla, bygget og utviklet UiA Case Club gjennom årene.",
-    board_2526_title: "Hovedstyret 2025 / 2026",
+    board_2526_title: "Styret 2025 / 2026",
     board_2526_subtitle: "10 Medlemmer • 2. Generasjons Styre",
-    board_2425_title: "Grunnleggerstyret 2024 / 2025",
+    board_2425_title: "Styret 2024 / 2025",
     board_2425_subtitle: "Grunnleggere & 1. Generasjons Styre",
     role_leder: "Leder",
     role_nestleder: "Nestleder",
@@ -844,7 +847,7 @@ const I18N = {
     members_hero_title: "Medlemsportal",
     members_hero_desc: "Workshops, rammeverk, konkurranser og offisielt medlemsbevis for UiA-studenter.",
     cert_title: "Trenger du medlemsbevis til CV-en?",
-    cert_desc: "Aktive medlemmer kan få utstedt offisielt medlemsbevis til bruk på CV og LinkedIn. Send oss navn og studieprogram på e-post.",
+    cert_desc: "Medlemmer kan få utstedt offisielt medlemsbevis til bruk på CV og LinkedIn. Send oss navn og studieprogram på e-post.",
     cert_btn_email: "Be om medlemsbevis",
     cert_btn_copy: "Kopier uiacaseclub@gmail.com",
     members_sec_heading: "Medlemsfordeler & ressurser",
@@ -1416,12 +1419,16 @@ function updateAudienceGlider() {
    ========================================================================== */
 function initMobileNavigation() {
   const wrapper = document.getElementById('main-nav-wrapper');
+  const navGlass = document.getElementById('nav-glass');
   const toggleBtn = document.getElementById('mobile-nav-btn');
   const backdrop = document.getElementById('mobile-nav-backdrop');
   const expandedPane = document.getElementById('mobile-expanded-pane');
+  const brandLink = navGlass ? navGlass.querySelector('.brand-link') : null;
   const mobileItems = document.querySelectorAll('.mobile-expanded-pane .mobile-item, .mobile-expanded-pane .btn-mobile-cta');
 
   if (!toggleBtn || !wrapper) return;
+
+  const isMobileViewport = () => window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
 
   const expand = () => {
     wrapper.classList.add('is-expanded');
@@ -1443,14 +1450,37 @@ function initMobileNavigation() {
     toggleBtn.setAttribute('aria-expanded', 'false');
   };
 
-  toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
+  const toggleMenu = () => {
     if (wrapper.classList.contains('is-expanded')) {
       collapse();
     } else {
       expand();
     }
+  };
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
   });
+
+  if (brandLink) {
+    brandLink.addEventListener('click', () => {
+      if (wrapper.classList.contains('is-expanded')) {
+        collapse();
+      }
+    });
+  }
+
+  if (navGlass) {
+    navGlass.addEventListener('click', (e) => {
+      if (!isMobileViewport()) return;
+      if (e.target.closest('.brand-link') || e.target.closest('#mobile-nav-btn') || e.target.closest('.mobile-expanded-pane')) {
+        return;
+      }
+      e.stopPropagation();
+      toggleMenu();
+    });
+  }
 
   if (backdrop) {
     backdrop.addEventListener('click', collapse);
@@ -3133,4 +3163,125 @@ function initFrontpageIntro() {
 
   exitTimer = setTimeout(triggerExit, 1620);
   failsafeTimer = setTimeout(triggerExit, 2600);
+}
+
+/* ==========================================================================
+   Inline Sliding Case Club Info Carousel
+   ========================================================================== */
+function initCaseClubCarousel() {
+  const track = document.getElementById('case-carousel-track');
+  const prevBtn = document.getElementById('carousel-prev-btn');
+  const nextBtn = document.getElementById('carousel-next-btn');
+  const dotsWrap = document.getElementById('case-carousel-dots');
+
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll('.case-carousel-slide'));
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.case-carousel-dot')) : [];
+  if (!slides.length) return;
+
+  let activeIdx = 0;
+  let scrollRaf = null;
+
+  const updateControls = (idx) => {
+    activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    dots.forEach((dot, i) => {
+      const isAct = i === activeIdx;
+      dot.classList.toggle('is-active', isAct);
+      dot.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+
+    if (prevBtn) {
+      prevBtn.disabled = track.scrollLeft <= 6;
+    }
+    if (nextBtn) {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      nextBtn.disabled = track.scrollLeft >= maxScroll - 6;
+    }
+  };
+
+  const scrollToSlide = (idx) => {
+    const targetIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    const slide = slides[targetIdx];
+    if (!slide) return;
+    const targetLeft = slide.offsetLeft - track.offsetLeft;
+    track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    updateControls(targetIdx);
+  };
+
+  const syncFromScroll = () => {
+    scrollRaf = null;
+    const trackLeft = track.scrollLeft + 24;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    slides.forEach((slide, i) => {
+      const diff = Math.abs((slide.offsetLeft - track.offsetLeft) - trackLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = i;
+      }
+    });
+    updateControls(closestIdx);
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const step = slides[0] ? slides[0].offsetWidth + 16 : 360;
+      const targetScroll = Math.max(0, track.scrollLeft - step);
+      track.scrollTo({ left: targetScroll, behavior: 'smooth' });
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const step = slides[0] ? slides[0].offsetWidth + 16 : 360;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const targetScroll = Math.min(maxScroll, track.scrollLeft + step);
+      track.scrollTo({ left: targetScroll, behavior: 'smooth' });
+    });
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => scrollToSlide(i));
+  });
+
+  track.addEventListener('scroll', () => {
+    if (!scrollRaf) {
+      scrollRaf = window.requestAnimationFrame(syncFromScroll);
+    }
+  }, { passive: true });
+
+  // Desktop mouse drag-to-slide support
+  let isPointerDown = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let moved = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('a, button')) return;
+    isPointerDown = true;
+    moved = false;
+    startX = e.clientX;
+    startScrollLeft = track.scrollLeft;
+    track.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isPointerDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    track.scrollLeft = startScrollLeft - dx;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    track.classList.remove('is-dragging');
+    if (moved) {
+      syncFromScroll();
+    }
+  });
+
+  window.addEventListener('resize', () => updateControls(activeIdx), { passive: true });
+  updateControls(0);
 }

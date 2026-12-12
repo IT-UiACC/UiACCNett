@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=31.0">
+  <link rel="stylesheet" href="style.css?v=41.0">
   <script>
     (function(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('uiacc_theme')||'light');d.setAttribute('data-text-size',localStorage.getItem('uiacc_text_size')||'normal');d.setAttribute('lang',localStorage.getItem('uiacc_lang_v2')||'no');var h=window.location.hash;if((h&&/^#(partners|about|board|members|privacy|case-club|case-teams)$/i.test(h))||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('skip-intro');}})();
   </script>
@@ -273,8 +273,9 @@
   <main class="page-main-flow spa-views-wrapper" id="spa-views-wrapper" tabindex="-1">
     <!-- ==================== VIEW 1: HOME ==================== -->
     <div class="spa-view is-active" id="view-home">
-    <!-- Hero Section (Centered, Seamless 3-Row Infinite Picture Cloud) -->
+    <!-- Hero Section (Rolling Photo Marquee Stage + Clean Actions Below) -->
     <section class="hero-section" id="hero">
+      <div class="hero-banner-stage">
       <!-- 3-Row Infinite Seamless Picture Cloud Marquee (Left to Right) -->
       <div class="hero-picture-cloud" id="hero-picture-cloud" aria-hidden="true">
         <!-- Row 1 -->
@@ -328,7 +329,11 @@
           <span data-i18n="hero_title_1">Ekte strategi.</span><br>
           <span class="hero-gradient-text" data-i18n="hero_title_2">Ekte erfaring.</span>
         </h1>
+      </div>
+      </div>
 
+      <div class="hero-below-stage">
+        <div class="page-container center-col">
         <p class="hero-subtext reveal delay-1" data-i18n="hero_desc">
           UiAs studentforening for caseløsning, strategi og næringslivskontakt, på tvers av alle studier.
         </p>
@@ -352,6 +357,7 @@
           <span class="hero-meta-pill" data-i18n="hero_meta_2">20+ studieretninger</span>
           <span class="hero-meta-pill" data-i18n="hero_meta_3">Åpent for alle trinn</span>
           <span class="hero-meta-pill" data-i18n="hero_meta_4">Campus Kristiansand</span>
+        </div>
         </div>
       </div>
     </section>
@@ -421,16 +427,119 @@
           </div>
         </div>
 
-        <!-- Section 01 Learn More Button -->
-        <div class="about-action-wrap reveal delay-3">
-          <button type="button" class="btn btn-primary btn-about-modal" id="btn-open-case-modal">
-            <span data-i18n="btn_more_about_case_club">Hva er en Case Club?</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-          </button>
+        <!-- Section 01 Inline Sliding Info Carousel -->
+        <div class="case-carousel-shell reveal delay-3" id="case-club-carousel" role="region" aria-label="Hva er en Case Club?">
+          <div class="case-carousel-header">
+            <div class="case-carousel-header-text">
+              <span class="case-carousel-eyebrow" data-i18n="btn_more_about_case_club">Hva er en Case Club?</span>
+              <span class="case-carousel-hint" data-i18n="carousel_swipe_hint">Sveip eller bruk pilene for å utforske</span>
+            </div>
+            <div class="case-carousel-controls">
+              <button type="button" class="case-carousel-nav-btn" id="carousel-prev-btn" aria-label="Forrige">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="case-carousel-nav-btn" id="carousel-next-btn" aria-label="Neste">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="case-carousel-track" id="case-carousel-track" tabindex="0">
+            <article class="case-carousel-slide">
+              <div class="case-slide-top">
+                <span class="case-slide-index">01 / 05</span>
+                <div class="case-slide-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="case-slide-title" data-i18n="modal_case_title">Hva er en Case Club?</h3>
+              <p class="case-slide-desc" data-i18n="modal_case_lead">
+                UiA Case Club er en åpen studentforening hvor du får prøve deg på ekte strategiske og forretningsmessige utfordringer, i trygge rammer sammen med andre studenter.
+              </p>
+            </article>
+
+            <article class="case-carousel-slide">
+              <div class="case-slide-top">
+                <span class="case-slide-index">02 / 05</span>
+                <div class="case-slide-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="case-slide-title" data-i18n="modal_case_sec1_title">Fra klasserommet til styrerommet</h3>
+              <p class="case-slide-desc" data-i18n="modal_case_sec1_desc">
+                På universitetet lærer man ofte modeller og rammeverk i teorien. En Case Club handler om å sette denne kunnskapen ut i praksis på reelle problemstillinger fra ledende bedrifter, alt fra vekststrategi til bærekraft.
+              </p>
+            </article>
+
+            <article class="case-carousel-slide">
+              <div class="case-slide-top">
+                <span class="case-slide-index">03 / 05</span>
+                <div class="case-slide-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="case-slide-title" data-i18n="modal_case_sec2_title">Hva skjer på en casekveld?</h3>
+              <p class="case-slide-desc" data-i18n="modal_case_sec2_desc">
+                Bedriften presenterer en virkelig utfordring. Dere deles inn i tverrfaglige team, får tid til å strukturere løsningen, og presenterer for juryen, etterfulgt av pizza, tilbakemeldinger og uformell mingling.
+              </p>
+            </article>
+
+            <article class="case-carousel-slide">
+              <div class="case-slide-top">
+                <span class="case-slide-index">04 / 05</span>
+                <div class="case-slide-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="case-slide-title" data-i18n="modal_case_learn_title">Lær strukturert problemløsning</h3>
+              <p class="case-slide-desc" data-i18n="modal_case_learn_desc">
+                Mestre konsulentteknikker som MECE, kommersiell analyse og overbevisende pitch. Du møter også ambisiøse medstudenter på tvers av studieretninger.
+              </p>
+            </article>
+
+            <article class="case-carousel-slide">
+              <div class="case-slide-top">
+                <span class="case-slide-index">05 / 05</span>
+                <div class="case-slide-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="case-slide-title" data-i18n="modal_case_sec4_title">Hvem kan delta?</h3>
+              <p class="case-slide-desc" data-i18n="modal_case_sec4_desc">
+                Absolutt alle studenter ved Universitetet i Agder, uansett studieretning eller årstrinn! Ingen forkunnskaper er nødvendig, vi stiller med alt du trenger for å komme i gang.
+              </p>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJ9Ol_Li7k5ljvVv1ecCOG3ly1c0FMGzlRXK3NAT-8b0hvaA/viewform?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-slide-join btn-join-trigger" data-i18n="modal_case_btn_join">Bli med i UiA Case Club</a>
+            </article>
+          </div>
+
+          <div class="case-carousel-dots" id="case-carousel-dots" role="tablist" aria-label="Lysbilder">
+            <button type="button" class="case-carousel-dot is-active" data-slide="0" aria-label="Lysbilde 1" aria-selected="true"></button>
+            <button type="button" class="case-carousel-dot" data-slide="1" aria-label="Lysbilde 2" aria-selected="false"></button>
+            <button type="button" class="case-carousel-dot" data-slide="2" aria-label="Lysbilde 3" aria-selected="false"></button>
+            <button type="button" class="case-carousel-dot" data-slide="3" aria-label="Lysbilde 4" aria-selected="false"></button>
+            <button type="button" class="case-carousel-dot" data-slide="4" aria-label="Lysbilde 5" aria-selected="false"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -802,7 +911,7 @@
           <div class="subpage-stats-row reveal delay-2">
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="partners_stat1_num">200+</div>
-              <div class="subpage-stat-lbl" data-i18n="partners_stat1_lbl">Aktive medlemmer</div>
+              <div class="subpage-stat-lbl" data-i18n="partners_stat1_lbl">Medlemmer</div>
             </div>
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="partners_stat2_num">20+</div>
@@ -1052,20 +1161,18 @@
 
     <!-- ==================== VIEW 1C: UIA CASE CLUB DEEP DIVE ==================== -->
     <div class="spa-view" id="view-case-club" hidden>
-      <section class="subpage-hero">
+      <section class="program-photo-hero is-club-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/casetraining-team.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
+        </div>
+        <div class="page-container center-col program-hero-foreground">
+          <h1 class="program-hero-title reveal" data-i18n="club_page_title">UiA Case Club</h1>
+        </div>
+      </section>
+
+      <section class="program-intro-band">
         <div class="page-container center-col">
-          <div class="subpage-back-row">
-            <a href="#home" data-target="home" class="btn btn-back-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-              <span data-i18n="subpage_back_home">Tilbake til forsiden</span>
-            </a>
-            <a href="#case-teams" data-target="case-teams" class="btn btn-back-pill is-accent">
-              <span data-i18n="club_page_switch_teams">Se også: UiA Case Teams</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-          </div>
-          <span class="structure-eyebrow" data-i18n="struct_club_pill">Åpent for alle studenter</span>
-          <h1 class="subpage-title reveal" data-i18n="club_page_title">UiA Case Club</h1>
           <p class="subpage-desc reveal delay-1" data-i18n="club_page_desc">
             UiAs åpne lavterskelforening for caseløsning, nettverk og praktisk læring, åpen for alle studieretninger ved Universitetet i Agder.
           </p>
@@ -1073,7 +1180,7 @@
           <div class="subpage-stats-row reveal delay-2">
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="club_stat1_num">200+</div>
-              <div class="subpage-stat-lbl" data-i18n="club_stat1_lbl">Aktive medlemmer</div>
+              <div class="subpage-stat-lbl" data-i18n="club_stat1_lbl">Medlemmer</div>
             </div>
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="club_stat2_num">20+</div>
@@ -1186,20 +1293,18 @@
 
     <!-- ==================== VIEW 1D: UIA CASE TEAMS DEEP DIVE ==================== -->
     <div class="spa-view" id="view-case-teams" hidden>
-      <section class="subpage-hero">
+      <section class="program-photo-hero is-teams-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/ncc-2026-team-coach.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
+        </div>
+        <div class="page-container center-col program-hero-foreground">
+          <h1 class="program-hero-title reveal" data-i18n="teams_page_title">UiA Case Teams</h1>
+        </div>
+      </section>
+
+      <section class="program-intro-band">
         <div class="page-container center-col">
-          <div class="subpage-back-row">
-            <a href="#home" data-target="home" class="btn btn-back-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-              <span data-i18n="subpage_back_home">Tilbake til forsiden</span>
-            </a>
-            <a href="#case-club" data-target="case-club" class="btn btn-back-pill is-accent">
-              <span data-i18n="teams_page_switch_club">Se også: UiA Case Club</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-          </div>
-          <span class="structure-eyebrow" data-i18n="struct_teams_pill">Starter til våren</span>
-          <h1 class="subpage-title reveal" data-i18n="teams_page_title">UiA Case Teams</h1>
           <p class="subpage-desc reveal delay-1" data-i18n="teams_page_desc">
             Vårt nye satsingsprogram for bachelorstudenter ved UiA som ønsker spesialisert trening, tett coaching og deltakelse i nasjonale og internasjonale casekonkurranser.
           </p>
@@ -1322,10 +1427,19 @@
 
     <!-- ==================== VIEW 2: ABOUT (OM OSS) ==================== -->
     <div class="spa-view" id="view-about" hidden>
-      <!-- Subpage Hero -->
-      <section class="subpage-hero">
+      <!-- Photo Hero -->
+      <section class="program-photo-hero is-about-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/ncc-2026-delegates.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
+        </div>
+        <div class="page-container center-col program-hero-foreground">
+          <h1 class="program-hero-title reveal" data-i18n="about_hero_title">Forme fremtidens problemløsere</h1>
+        </div>
+      </section>
+
+      <section class="program-intro-band">
         <div class="page-container center-col">
-          <h1 class="subpage-title reveal" data-i18n="about_hero_title">Forme fremtidens problemløsere</h1>
           <p class="subpage-desc reveal delay-1" data-i18n="about_hero_desc">
             UiA Case Club samler engasjerte studenter ved Universitetet i Agder for å trene på reell strategi, analyse og presentasjon i tett samspill med næringslivet.
           </p>
@@ -1334,7 +1448,7 @@
           <div class="subpage-stats-row reveal delay-2">
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="about_stat1_num">200+</div>
-              <div class="subpage-stat-lbl" data-i18n="about_stat1_lbl">Aktive medlemmer</div>
+              <div class="subpage-stat-lbl" data-i18n="about_stat1_lbl">Medlemmer</div>
             </div>
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="about_stat2_num">20+</div>
@@ -1471,29 +1585,21 @@
 
     <!-- ==================== VIEW 3: BOARD (STYRET) ==================== -->
     <div class="spa-view" id="view-board" hidden>
-      <!-- Subpage Hero -->
-      <section class="subpage-hero">
-        <div class="page-container center-col">
-          <h1 class="subpage-title reveal" data-i18n="board_hero_title">Hovedstyret</h1>
-          <p class="subpage-desc reveal delay-1" data-i18n="board_hero_desc">
-            Studentteamet bak UiA Case Club, som drifter workshops, bedriftskvelder og nasjonale uttak.
-          </p>
+      <!-- Photo Hero -->
+      <section class="program-photo-hero is-board-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/campus-uia-business-school.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
         </div>
-      </section>
-
-      <!-- Board Group Showcase Photo -->
-      <section class="section-container board-showcase-section">
-        <div class="page-container center-col">
-          <div class="board-showcase-card reveal">
-            <img src="assets/UiACC-Styrebilde.webp" alt="UiA Case Club Executive Board / Hovedstyret" class="board-showcase-img" width="520" height="347" loading="lazy" decoding="async">
-          </div>
+        <div class="page-container center-col program-hero-foreground">
+          <h1 class="program-hero-title reveal" data-i18n="board_hero_title">Styret</h1>
         </div>
       </section>
 
       <!-- Board Member Roles Grid (10 members) -->
       <section class="section-container">
         <div class="page-container center-col">
-          <h2 class="section-heading reveal" data-i18n="board_roles_heading">Gjeldende Hovedstyre (2026/2027)</h2>
+          <h2 class="section-heading reveal" data-i18n="board_roles_heading">Styret (2026/2027)</h2>
           <p class="section-subheading reveal" data-i18n="board_roles_subheading">
             Studentledere som driver casemiljøet fremover ved Universitetet i Agder.
           </p>
@@ -1502,9 +1608,7 @@
             <!-- Member 1: Andreas Skimmeland Kirkeng -->
             <div class="board-card reveal">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">AK</span>
-                </div>
+                <img src="assets/board/andreas_kirkeng.png" alt="Andreas Skimmeland Kirkeng" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_1">Leder</span>
@@ -1525,9 +1629,7 @@
             <!-- Member 2: Benjamin Bækkelund Hope -->
             <div class="board-card reveal delay-1">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">BH</span>
-                </div>
+                <img src="assets/board/benjamin_hope.png" alt="Benjamin Bækkelund Hope" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_2">Nestleder</span>
@@ -1548,9 +1650,7 @@
             <!-- Member 3: Selma Leifsdatter Eikenes -->
             <div class="board-card reveal delay-2">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">SE</span>
-                </div>
+                <img src="assets/board/selma_eikenes.png" alt="Selma Leifsdatter Eikenes" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_3">Økonomiansvarlig</span>
@@ -1571,9 +1671,7 @@
             <!-- Member 4: Henrik Knutsen Falck -->
             <div class="board-card reveal">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">HF</span>
-                </div>
+                <img src="assets/board/henrik_falck.png" alt="Henrik Knutsen Falck" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_4">Arrangementsansvarlig</span>
@@ -1594,9 +1692,7 @@
             <!-- Member 5: Lisa Thunold Håheim -->
             <div class="board-card reveal delay-1">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">LH</span>
-                </div>
+                <img src="assets/board/lisa_haaheim.png" alt="Lisa Thunold Håheim" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_5">Markedsføringsansvarlig</span>
@@ -1617,9 +1713,7 @@
             <!-- Member 6: Sunniva Kolstad Myhre -->
             <div class="board-card reveal delay-2">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">SM</span>
-                </div>
+                <img src="assets/board/sunniva_myhre.png" alt="Sunniva Kolstad Myhre" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_6">Markedsføringsansvarlig</span>
@@ -1640,9 +1734,7 @@
             <!-- Member 7: Than Nhan Nguyen -->
             <div class="board-card reveal">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">TN</span>
-                </div>
+                <img src="assets/board/thanh_nguyen.png" alt="Than Nhan Nguyen" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_styremedlem">Styremedlem</span>
@@ -1663,9 +1755,7 @@
             <!-- Member 8: Veslemøy Emilie Molvik Bøe -->
             <div class="board-card reveal delay-1">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">VB</span>
-                </div>
+                <img src="assets/board/veslemoy_boe.png" alt="Veslemøy Emilie Molvik Bøe" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_styremedlem">Styremedlem</span>
@@ -1709,9 +1799,7 @@
             <!-- Member 10: Tobias Botnevik -->
             <div class="board-card reveal delay-3">
               <div class="board-portrait-frame">
-                <div class="board-avatar-placeholder">
-                  <span class="avatar-initials">TB</span>
-                </div>
+                <img src="assets/board/tobias_botnevik.png" alt="Tobias Botnevik" class="board-portrait-photo" width="400" height="400" loading="lazy" decoding="async">
               </div>
               <div class="board-card-info">
                 <span class="board-role-badge" data-i18n="board_role_styremedlem">Styremedlem</span>
@@ -1735,7 +1823,7 @@
       <!-- Previous Boards Section (Expandable Archive) -->
       <section class="section-container previous-boards-section" id="previous-boards">
         <div class="page-container center-col">
-          <h2 class="section-heading reveal" data-i18n="prev_boards_heading">Tidligere Styrer & Grunnleggere</h2>
+          <h2 class="section-heading reveal" data-i18n="prev_boards_heading">Tidligere styrer</h2>
           <p class="section-subheading reveal" data-i18n="prev_boards_subheading">
             Vi hedrer studentlederne som grunnla, bygget og utviklet UiA Case Club gjennom årene.
           </p>
@@ -1747,8 +1835,7 @@
                 <div class="prev-board-header-left">
                   <span class="prev-board-year-pill">2025 / 2026</span>
                   <div class="prev-board-title-group">
-                    <h3 class="prev-board-title" data-i18n="board_2526_title">Hovedstyret 2025 / 2026</h3>
-                    <span class="prev-board-count" data-i18n="board_2526_subtitle">10 Medlemmer • 2. Generasjons Styre</span>
+                    <h3 class="prev-board-title" data-i18n="board_2526_title">Styret 2025 / 2026</h3>
                   </div>
                 </div>
                 <div class="prev-board-header-right">
@@ -1762,7 +1849,7 @@
               </button>
               <div class="prev-board-content" id="content-2025-2026" hidden>
                 <div class="prev-board-photo-wrap">
-                  <img src="assets/photos/board-2025-2026.webp" alt="UiA Case Club Hovedstyret 2025 / 2026" class="prev-board-photo" width="860" height="573" loading="lazy" decoding="async">
+                  <img src="assets/photos/board-2025-2026.webp" alt="UiA Case Club Styret 2025 / 2026" class="prev-board-photo" width="860" height="573" loading="lazy" decoding="async">
                 </div>
                 <div class="prev-members-grid">
                   <!-- 1: Even Skår -->
@@ -1835,8 +1922,7 @@
                 <div class="prev-board-header-left">
                   <span class="prev-board-year-pill founding">2024 / 2025</span>
                   <div class="prev-board-title-group">
-                    <h3 class="prev-board-title" data-i18n="board_2425_title">Grunnleggerstyret 2024 / 2025</h3>
-                    <span class="prev-board-count" data-i18n="board_2425_subtitle">Grunnleggere & 1. Generasjons Styre</span>
+                    <h3 class="prev-board-title" data-i18n="board_2425_title">Styret 2024 / 2025</h3>
                   </div>
                 </div>
                 <div class="prev-board-header-right">
@@ -1903,10 +1989,19 @@
 
     <!-- ==================== VIEW 4: MEMBERS (FOR MEDLEMMER) ==================== -->
     <div class="spa-view" id="view-members" hidden>
-      <!-- Subpage Hero -->
-      <section class="subpage-hero">
+      <!-- Photo Hero -->
+      <section class="program-photo-hero is-members-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/casetraining-social.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
+        </div>
+        <div class="page-container center-col program-hero-foreground">
+          <h1 class="program-hero-title reveal" data-i18n="members_hero_title">Medlemsportal</h1>
+        </div>
+      </section>
+
+      <section class="program-intro-band is-compact-intro">
         <div class="page-container center-col">
-          <h1 class="subpage-title reveal" data-i18n="members_hero_title">Medlemsportal</h1>
           <p class="subpage-desc reveal delay-1" data-i18n="members_hero_desc">
             Workshops, rammeverk, konkurranser og offisielt medlemsbevis for UiA-studenter.
           </p>
@@ -1929,7 +2024,7 @@
             </div>
 
             <p class="certificate-desc" data-i18n="cert_desc">
-              Aktive medlemmer kan få utstedt offisielt medlemsbevis til bruk på CV og LinkedIn. Send oss navn og studieprogram på e-post.
+              Medlemmer kan få utstedt offisielt medlemsbevis til bruk på CV og LinkedIn. Send oss navn og studieprogram på e-post.
             </p>
 
             <div class="certificate-actions">
@@ -2458,7 +2553,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="ios-toast" role="alert" aria-live="polite"></div>
 
-  <script src="app.js?v=22.0" defer></script>
+  <script src="app.js?v=25.0" defer></script>
   <script src="https://elfsightcdn.com/platform.js" defer></script>
 </body>
 </html>
