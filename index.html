@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary Meta Tags -->
-  <title>UiA Case Club | Hjem</title>
-  <meta name="title" content="UiA Case Club | Hjem">
-  <meta name="description" content="UiA Case Club er den offisielle studentdrevne caseløsningsorganisasjonen ved Universitetet i Agder (UiA). Bli med på workshops, bedriftskvelder og nasjonale casekonkurranser på Campus Kristiansand.">
-  <meta name="keywords" content="UiA Case Club, UiACC, Universitetet i Agder, UiA Kristiansand, caseløsning, case competition, case club norge, studentorganisasjon UiA, studentforening Kristiansand, management consulting uia, business case, caseintervju">
+  <title>UiA Case Club | Caseløsning, strategi og caseklubb ved Universitetet i Agder (UiA)</title>
+  <meta name="title" content="UiA Case Club | Caseløsning, strategi og caseklubb ved Universitetet i Agder (UiA)">
+  <meta name="description" content="UiA Case Club (UiACC) er den offisielle studentdrevne organisasjonen for caseløsning og strategi ved Universitetet i Agder (UiA), Campus Kristiansand. Én av Norges universitetsbaserte caseklubber, med workshops, bedriftskvelder og UiA Case Teams.">
+  <meta name="keywords" content="UiA Case Club, UiACC, UiA Case Teams, UiA Case Klubb, Universitetet i Agder, UiA Kristiansand, caseløsning, caseklubb Norge, norske caseklubber, case competition, Nordic Case Challenge, studentforening Kristiansand, management consulting UiA, business case">
   <meta name="author" content="UiA Case Club">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
-  <!-- Canonical & Alternate Hreflang URLs -->
+  <!-- Canonical, Alternate Hreflang & LLM Context Links -->
   <link rel="canonical" href="https://uiacaseclub.no/">
   <link rel="alternate" hreflang="no" href="https://uiacaseclub.no/">
   <link rel="alternate" hreflang="en" href="https://uiacaseclub.no/">
   <link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/">
+  <link rel="alternate" type="text/markdown" title="UiA Case Club LLM Context (llms.txt)" href="https://uiacaseclub.no/llms.txt">
+  <link rel="alternate" type="text/markdown" title="UiA Case Club Full LLM Context (llms-full.txt)" href="https://uiacaseclub.no/llms-full.txt">
+  <link rel="author" href="humans.txt">
 
   <!-- Open Graph / Facebook / LinkedIn / Discord -->
   <meta property="og:type" content="website">
@@ -27,7 +30,7 @@
   <meta property="og:image" content="https://uiacaseclub.no/assets/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="UiA Case Club Executive Board at Campus Kristiansand">
+  <meta property="og:image:alt" content="UiA Case Club ved Universitetet i Agder, Campus Kristiansand">
   <meta property="og:locale" content="no_NO">
   <meta property="og:locale:alternate" content="en_US">
 
@@ -56,36 +59,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=41.0">
+  <link rel="stylesheet" href="style.css?v=47.0">
   <script>
     (function(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('uiacc_theme')||'light');d.setAttribute('data-text-size',localStorage.getItem('uiacc_text_size')||'normal');d.setAttribute('lang',localStorage.getItem('uiacc_lang_v2')||'no');var h=window.location.hash;if((h&&/^#(partners|about|board|members|privacy|case-club|case-teams)$/i.test(h))||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('skip-intro');}})();
   </script>
 
-  <!-- Schema.org JSON-LD Structured Data -->
+  <!-- Schema.org JSON-LD Structured Data (SEO / GEO / AEO / LLMO) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "EducationalOrganization"],
         "@id": "https://uiacaseclub.no/#organization",
         "name": "UiA Case Club",
-        "alternateName": ["UiACC", "UiA Case Klubb", "Case Club UiA"],
+        "alternateName": ["UiACC", "UiA Case Klubb", "Case Club UiA", "UiA Case Teams"],
         "url": "https://uiacaseclub.no",
+        "foundingDate": "2024",
         "logo": {
           "@type": "ImageObject",
           "url": "https://uiacaseclub.no/assets/logo.png",
           "caption": "UiA Case Club Logo"
         },
-        "image": "https://uiacaseclub.no/assets/UiACC-Styrebilde.webp",
-        "description": "Student-driven case solving organization at the University of Agder (Universitetet i Agder) in Kristiansand, Norway. Bridging academic theory with boardroom strategy.",
+        "image": "https://uiacaseclub.no/assets/og-share.jpg",
+        "description": "Student-driven case solving organization at the University of Agder (Universitetet i Agder) in Kristiansand, Norway. Bridging academic theory with boardroom strategy for 200+ students across 20+ disciplines.",
         "email": "uiacaseclub@gmail.com",
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Agder"
+          },
+          {
+            "@type": "Country",
+            "name": "Norway"
+          }
+        ],
+        "knowsAbout": [
+          "Business Case Solving",
+          "Management Consulting Frameworks",
+          "MECE Principle",
+          "Strategic Analysis",
+          "Executive Pitching",
+          "Case Competitions",
+          "Corporate Case Nights"
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Universitetsveien 25",
           "addressLocality": "Kristiansand",
+          "addressRegion": "Agder",
           "postalCode": "4630",
           "addressCountry": "NO"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 58.1638,
+          "longitude": 8.0030
         },
         "location": {
           "@type": "Place",
@@ -94,8 +123,21 @@
         "parentOrganization": {
           "@type": "CollegeOrUniversity",
           "name": "Universitetet i Agder",
+          "alternateName": "University of Agder",
           "url": "https://www.uia.no"
         },
+        "member": [
+          {
+            "@type": "Person",
+            "name": "Andreas Skimmeland Kirkeng",
+            "jobTitle": "President (Leder)"
+          },
+          {
+            "@type": "Person",
+            "name": "Benjamin Bækkelund Hope",
+            "jobTitle": "Vice President (Nestleder)"
+          }
+        ],
         "sameAs": [
           "https://www.instagram.com/uiacaseclub",
           "https://www.linkedin.com/company/102478436/"
@@ -106,11 +148,128 @@
         "@id": "https://uiacaseclub.no/#website",
         "url": "https://uiacaseclub.no/",
         "name": "UiA Case Club",
-        "description": "Official website of UiA Case Club at the University of Agder.",
+        "description": "Official website of UiA Case Club at the University of Agder (Campus Kristiansand, Norway).",
         "publisher": {
           "@id": "https://uiacaseclub.no/#organization"
         },
         "inLanguage": ["nb-NO", "en"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://uiacaseclub.no/#webpage",
+        "url": "https://uiacaseclub.no/",
+        "name": "UiA Case Club | Caseløsning, strategi og caseklubb ved Universitetet i Agder (UiA)",
+        "isPartOf": {
+          "@id": "https://uiacaseclub.no/#website"
+        },
+        "about": {
+          "@id": "https://uiacaseclub.no/#organization"
+        },
+        "inLanguage": ["nb-NO", "en"],
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [
+            ".hero-heading",
+            ".hero-subtext",
+            "#what-we-do .section-heading",
+            "#faq"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://uiacaseclub.no/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Trenger jeg forkunnskaper for å bli med?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nei. Vi går gjennom alt fra bunnen av på introduksjonssamlingene våre."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvilke studieretninger kan delta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alle studier ved UiA! Økonomi, IT, ingeniør, juss og samfunnsfag utfyller hverandre i caseløsning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvem kan bli medlem i UiA Case Club?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alle registrerte studenter ved Universitetet i Agder, uansett årstrinn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Koster det noe å være medlem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nei, det koster ingenting å være medlem eller delta på arrangementene våre for studenter ved UiA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvordan kan bedrifter arrangere en casekveld?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send en e-post til uiacaseclub@gmail.com eller bruk Kontakt-knappen nederst til høyre, vi avtaler dato og opplegg."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://uiacaseclub.no/#site-navigation",
+        "name": "Main Navigation",
+        "itemListElement": [
+          {
+            "@type": "SiteNavigationElement",
+            "position": 1,
+            "name": "Hjem",
+            "url": "https://uiacaseclub.no/"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 2,
+            "name": "UiA Case Club",
+            "url": "https://uiacaseclub.no/case-club.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "UiA Case Teams",
+            "url": "https://uiacaseclub.no/case-teams.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 4,
+            "name": "Næringsliv",
+            "url": "https://uiacaseclub.no/partners.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 5,
+            "name": "Om oss",
+            "url": "https://uiacaseclub.no/about.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 6,
+            "name": "Styret",
+            "url": "https://uiacaseclub.no/board.html"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 7,
+            "name": "Medlemmer",
+            "url": "https://uiacaseclub.no/members.html"
+          }
+        ]
       }
     ]
   }
@@ -885,30 +1044,24 @@
 
     <!-- ==================== VIEW 1B: PARTNERS (NÆRINGSLIV) ==================== -->
     <div class="spa-view" id="view-partners" hidden>
-      <!-- Subpage Hero -->
-      <section class="subpage-hero">
+      <!-- Photo Hero -->
+      <section class="program-photo-hero is-partners-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/ey-case-night-2026.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
+        </div>
+        <div class="page-container center-col program-hero-foreground">
+          <h1 class="program-hero-title reveal" data-i18n="partners_hero_title">Møt morgendagens rådgivere og ledere</h1>
+        </div>
+      </section>
+
+      <section class="program-intro-band is-partners-intro">
         <div class="page-container center-col">
-          <span class="partners-eyebrow" data-i18n="partners_eyebrow">For næringsliv &amp; partnere</span>
-          <h1 class="subpage-title reveal" data-i18n="partners_hero_title">Møt morgendagens rådgivere og ledere</h1>
           <p class="subpage-desc reveal delay-1" data-i18n="partners_hero_desc">
             Engasjer tverrfaglige UiA-studenter i reelle forretningsutfordringer. Vi ordner lokaler, påmelding og gjennomføring, dere stiller med casen.
           </p>
 
-          <div class="partners-hero-actions reveal delay-1">
-            <button type="button" class="btn btn-primary btn-hero btn-crimson-gradient" data-open-contact-topic="Company Case Night / Collaboration">
-              <span data-i18n="partners_btn_book">Book en casekveld</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </button>
-            <a href="#partners-pdf" class="btn btn-crimson-outline btn-hero" id="btn-partner-pdf" data-partner-pdf-trigger>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
-              <span data-i18n="partners_btn_pdf">Last ned partner-PDF</span>
-            </a>
-            <button type="button" class="btn btn-secondary-dark btn-hero btn-copy-email" data-i18n="btn_copy_email">
-              Kopier e-post
-            </button>
-          </div>
-
-          <div class="subpage-stats-row reveal delay-2">
+          <div class="subpage-stats-row reveal delay-1">
             <div class="subpage-stat-card">
               <div class="subpage-stat-num" data-i18n="partners_stat1_num">200+</div>
               <div class="subpage-stat-lbl" data-i18n="partners_stat1_lbl">Medlemmer</div>
@@ -923,14 +1076,15 @@
             </div>
           </div>
 
-          <div class="partners-trust-strip reveal delay-2">
-            <span class="partners-trust-label" data-i18n="partners_trust_label">Tidligere casekvelder og samarbeid</span>
-            <div class="partners-trust-pills">
-              <span>PwC</span>
-              <span>EY</span>
-              <span>BDO</span>
-              <span>MOWI</span>
-            </div>
+          <div class="partners-hero-actions reveal delay-2">
+            <button type="button" class="btn btn-primary btn-hero btn-crimson-gradient" data-open-contact-topic="Company Case Night / Collaboration">
+              <span data-i18n="partners_btn_book">Book en casekveld</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <a href="#partners-pdf" class="btn btn-partners-ghost btn-hero" id="btn-partner-pdf" data-partner-pdf-trigger>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+              <span data-i18n="partners_btn_pdf">Last ned partner-PDF</span>
+            </a>
           </div>
         </div>
       </section>
@@ -938,6 +1092,7 @@
       <!-- Section A: Why Partner With Us -->
       <section class="section-container">
         <div class="page-container center-col">
+          <span class="partners-chapter-kicker reveal" data-i18n="partners_ch1_kicker">01 · Verdien</span>
           <h2 class="section-heading reveal" data-i18n="partners_why_heading">Hvorfor samarbeide med UiA Case Club?</h2>
           <p class="section-subheading reveal" data-i18n="partners_why_sub">
             Tre grunner til at rådgivningsselskaper, finansmiljøer og industribedrifter velger casekveld hos oss.
@@ -986,7 +1141,7 @@
 
           <div class="pathway-panning-image-card reveal delay-2" style="margin-top: 28px; margin-bottom: 0;">
             <div class="panning-image-wrap">
-              <img src="assets/photos/ey-case-night-2026.webp" alt="EY Casekveld ved Universitetet i Agder" class="panning-img" width="900" height="250" loading="lazy" decoding="async">
+              <img src="assets/photos/mowi-pitch-andreas-even.webp" alt="Studenter fra UiA Case Club presenterer strategi på scenen" class="panning-img" width="900" height="250" loading="lazy" decoding="async">
               <div class="panning-image-overlay">
                 <p class="panning-caption" data-i18n="partners_banner_caption">Fullsatt casekveld på Campus Kristiansand, problemløsning, jury-pitch og nettverksbygging.</p>
               </div>
@@ -998,6 +1153,7 @@
       <!-- Section B: Collaboration Formats -->
       <section class="section-container alt-surface">
         <div class="page-container center-col">
+          <span class="partners-chapter-kicker reveal" data-i18n="partners_ch2_kicker">02 · Opplegget</span>
           <h2 class="section-heading reveal" data-i18n="partners_formats_heading">Samarbeidsformater</h2>
           <p class="section-subheading reveal" data-i18n="partners_formats_sub">
             Tilpass kvelden etter deres mål, fra uformell rekruttering til faglige konkurranser.
@@ -1051,7 +1207,7 @@
           <!-- Interactive Case Night Configurator -->
           <div class="case-builder-card reveal" id="case-night-builder">
             <div class="case-builder-header">
-              <span class="partners-eyebrow" data-i18n="builder_eyebrow">Skreddersy opplegget</span>
+              <span class="partners-chapter-kicker" data-i18n="builder_eyebrow">Skreddersy opplegget</span>
               <h3 class="case-builder-title" data-i18n="builder_heading">Sett sammen deres casekveld</h3>
               <p class="case-builder-sub" data-i18n="builder_subheading">
                 Velg ønsket format og tidspunkt, vi klargjør et ferdig utkast rett inn i kontaktskjemaet.
@@ -1111,9 +1267,10 @@
         </div>
       </section>
 
-      <!-- Section C: 3-Step Onboarding & Crimson CTA -->
+      <!-- Section C: 3-Step Onboarding & Executive Closing CTA -->
       <section class="section-container">
         <div class="page-container center-col">
+          <span class="partners-chapter-kicker reveal" data-i18n="partners_ch3_kicker">03 · Prosessen</span>
           <h2 class="section-heading reveal" data-i18n="partners_steps_heading">Slik kommer dere i gang</h2>
           <p class="section-subheading reveal" data-i18n="partners_steps_sub">
             Tre enkle steg fra første e-post til gjennomført kveld på campus.
@@ -1139,17 +1296,17 @@
             </div>
           </div>
 
-          <div class="callout-box-crimson reveal">
+          <div class="callout-box-crimson is-partners-closing reveal">
             <div class="callout-content">
               <h3 class="callout-title" data-i18n="partners_cta_title">Klar for en casekveld på UiA?</h3>
               <p class="callout-text" data-i18n="partners_cta_text">Ta uforpliktende kontakt, vi svarer raskt og skreddersyr et opplegg som passer dere.</p>
             </div>
             <div class="callout-actions">
-              <button type="button" class="btn btn-navy-solid btn-callout" data-open-contact-topic="Company Case Night / Collaboration">
+              <button type="button" class="btn btn-primary btn-callout btn-crimson-gradient" data-open-contact-topic="Company Case Night / Collaboration">
                 <span data-i18n="partners_btn_book">Book en casekveld</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
-              <button type="button" class="btn btn-crimson-outline btn-callout btn-copy-email" data-i18n="btn_copy_email">
+              <button type="button" class="btn btn-partners-ghost btn-callout btn-copy-email" data-i18n="btn_copy_email">
                 Kopier e-post
               </button>
             </div>
@@ -2028,9 +2185,9 @@
             </p>
 
             <div class="certificate-actions">
-              <a href="mailto:uiacaseclub@gmail.com?subject=UiA%20Case%20Club%20-%20Request%20for%20Certificate%20of%20Membership&body=Hi%20UiA%20Case%20Club%20Board%2C%0A%0AI%20would%20like%20to%20request%20an%20official%20Certificate%20of%20Membership.%0A%0AMy%20information%3A%0AFull%20Name%3A%20%0AStudy%20Program%20%26%20Year%3A%20%0AStudent%20ID%20(optional)%3A%20%0A%0AThank%20you!" class="btn btn-primary btn-callout" data-i18n="cert_btn_email">
+              <button type="button" class="btn btn-primary btn-callout" id="btn-open-cert-modal" data-i18n="cert_btn_email">
                 Be om medlemsbevis
-              </a>
+              </button>
               <button type="button" class="btn btn-secondary btn-copy-email" id="cert-copy-email-btn" data-i18n="cert_btn_copy">
                 Kopier uiacaseclub@gmail.com
               </button>
@@ -2550,10 +2707,104 @@
     </div>
   </div>
 
+  <!-- Certificate of Membership Request Modal Overlay -->
+  <div class="join-modal-backdrop cert-modal-backdrop" id="cert-modal-backdrop" aria-hidden="true"></div>
+  <div class="join-modal cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" aria-hidden="true">
+    <div class="join-modal-content cert-modal-content">
+      <button type="button" class="join-modal-close" id="cert-modal-close-btn" aria-label="Lukk vindu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Step 1: Request Form Pane -->
+      <div class="join-pane-form" id="cert-pane-form">
+        <div class="join-modal-header">
+          <h2 class="join-modal-title" id="cert-modal-title" data-i18n="cert_modal_title">Be om medlemsbevis</h2>
+          <p class="join-modal-lead" data-i18n="cert_modal_lead">Fyll inn opplysningene dine under, så sender vi forespørselen direkte til styret og utsteder offisielt medlemsbevis til CV og LinkedIn.</p>
+        </div>
+
+        <form class="join-form-element" id="cert-form">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+          <div class="join-field-group">
+            <label for="cert-name" class="join-label">
+              <span data-i18n="cert_label_name">Fullt navn</span>
+              <span class="required-star">*</span>
+            </label>
+            <input type="text" name="name" id="cert-name" class="join-input" required placeholder="F.eks. Nora Hansen" data-i18n-placeholder="cert_ph_name" autocomplete="name">
+          </div>
+
+          <div class="join-field-group">
+            <label for="cert-email" class="join-label">
+              <span data-i18n="cert_label_email">Din e-post</span>
+              <span class="required-star">*</span>
+            </label>
+            <div class="email-input-wrap">
+              <input type="email" name="email" id="cert-email" class="join-input" required placeholder="F.eks. student@uia.no" data-i18n-placeholder="cert_ph_email" autocomplete="email">
+              <span class="email-valid-icon" id="cert-email-icon" aria-hidden="true"></span>
+            </div>
+            <span class="email-validation-status" id="cert-email-status" aria-live="polite"></span>
+          </div>
+
+          <div class="join-field-group">
+            <label for="cert-study" class="join-label">
+              <span data-i18n="cert_label_study">Studieprogram og årstrinn</span>
+              <span class="required-star">*</span>
+            </label>
+            <input type="text" name="study_program" id="cert-study" class="join-input" required placeholder="F.eks. Økonomi og administrasjon, 2. år" data-i18n-placeholder="cert_ph_study">
+          </div>
+
+          <div class="join-field-group">
+            <label for="cert-studentid" class="join-label">
+              <span data-i18n="cert_label_studentid">Studentnummer</span>
+              <span class="optional-tag" data-i18n="join_optional_tag">(Valgfritt)</span>
+            </label>
+            <input type="text" name="student_id" id="cert-studentid" class="join-input" placeholder="F.eks. 123456" data-i18n-placeholder="cert_ph_studentid">
+          </div>
+
+          <div class="join-field-group">
+            <label for="cert-message" class="join-label">
+              <span data-i18n="cert_label_message">Innledning / Melding</span>
+            </label>
+            <textarea name="message" id="cert-message" class="join-input cert-textarea" rows="4" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-join-submit" id="cert-submit-btn">
+            <span class="btn-text" data-i18n="cert_btn_submit">Send forespørsel</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Success Confirmation Pane -->
+      <div class="join-pane-success" id="cert-pane-success" style="display: none;" aria-live="polite">
+        <div class="logo-squares-celebration">
+          <div class="logo-squares-spinner">
+            <div class="logo-square-box square-1"></div>
+            <div class="logo-square-box square-2"></div>
+            <div class="celebration-check-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="join-success-title" data-i18n="cert_success_title">Forespørsel sendt!</h2>
+        <p class="join-success-lead" data-i18n="cert_success_lead">Vi har mottatt forespørselen din og sender medlemsbeviset til e-posten din så snart det er klart.</p>
+
+        <button type="button" class="btn btn-primary btn-block btn-join-done" id="cert-done-btn" data-i18n="join_btn_done">
+          Ferdig
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="ios-toast" role="alert" aria-live="polite"></div>
 
-  <script src="app.js?v=25.0" defer></script>
+  <script src="app.js?v=29.0" defer></script>
   <script src="https://elfsightcdn.com/platform.js" defer></script>
 </body>
 </html>

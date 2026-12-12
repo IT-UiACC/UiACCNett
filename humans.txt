@@ -1,0 +1,14 @@
+/* ORGANIZATION */
+Organization: UiA Case Club
+Role: Student-driven Case Solving & Strategy Hub
+University: Universitetet i Agder (University of Agder, UiA)
+Campus: Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand, Norway
+Contact: uiacaseclub@gmail.com
+LinkedIn: https://www.linkedin.com/company/102478436/
+Instagram: https://www.instagram.com/uiacaseclub
+
+/* SITE */
+Last update: 2026-12-12
+Language: Norwegian (nb-NO) / English (en-US)
+Standards: HTML5, CSS3, Vanilla JS, Schema.org JSON-LD, llms.txt (llmstxt.org)
+URL: https://uiacaseclub.no/

@@ -5,7 +5,7 @@
   <!-- 1. Home / Forside -->
   <url>
     <loc>https://uiacaseclub.no/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/"/>
@@ -13,10 +13,32 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/"/>
   </url>
 
-  <!-- 2. For Companies / For næringsliv -->
+  <!-- 2. UiA Case Club Track -->
+  <url>
+    <loc>https://uiacaseclub.no/case-club.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/case-club.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uiacaseclub.no/case-club.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/case-club.html"/>
+  </url>
+
+  <!-- 3. UiA Case Teams Competition Track -->
+  <url>
+    <loc>https://uiacaseclub.no/case-teams.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/case-teams.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uiacaseclub.no/case-teams.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/case-teams.html"/>
+  </url>
+
+  <!-- 4. For Companies / For næringsliv -->
   <url>
     <loc>https://uiacaseclub.no/partners.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/partners.html"/>
@@ -24,10 +46,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/partners.html"/>
   </url>
 
-  <!-- 3. For Members / For medlemmer -->
+  <!-- 5. For Members / For medlemmer -->
   <url>
     <loc>https://uiacaseclub.no/members.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/members.html"/>
@@ -35,21 +57,21 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/members.html"/>
   </url>
 
-  <!-- 4. About / Om oss -->
+  <!-- 6. About / Om oss -->
   <url>
     <loc>https://uiacaseclub.no/about.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://uiacaseclub.no/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/about.html"/>
   </url>
 
-  <!-- 5. The Board / Styret -->
+  <!-- 7. The Board / Styret -->
   <url>
     <loc>https://uiacaseclub.no/board.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/board.html"/>
@@ -57,10 +79,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uiacaseclub.no/board.html"/>
   </url>
 
-  <!-- 6. Privacy & Compliance / Personvern & Vilkår -->
+  <!-- 8. Privacy & Compliance / Personvern & Vilkår -->
   <url>
     <loc>https://uiacaseclub.no/privacy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="no" href="https://uiacaseclub.no/privacy.html"/>

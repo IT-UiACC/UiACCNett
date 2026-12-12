@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlowLoadScroll();
   initDynamicYear();
   initJoinModal();
+  initCertificateModal();
   initPreviousBoardsAccordion();
   initBoardSheetSync();
   initCaseNightBuilder();
@@ -228,6 +229,7 @@ const I18N = {
     partners_stat3_num: "2–3 hrs",
     partners_stat3_lbl: "Focused case night",
     partners_trust_label: "Past case nights & collaborations",
+    partners_ch1_kicker: "01 · Value",
     partners_why_heading: "Why partner with UiA Case Club?",
     partners_why_sub: "Three reasons consulting firms, finance teams, and industry leaders host sessions with us.",
     partners_w1_title: "See talent in action",
@@ -237,6 +239,7 @@ const I18N = {
     partners_w3_title: "Turnkey execution",
     partners_w3_desc: "Our board handles campus auditoriums, promotion, registration, and evening timing.",
     partners_banner_caption: "Packed case evening at Campus Kristiansand, teamwork, jury pitches, and networking.",
+    partners_ch2_kicker: "02 · Formats",
     partners_formats_heading: "Collaboration formats",
     partners_formats_sub: "Tailor the format to your goals, from informal recruiting to full competitions.",
     partners_badge_popular: "Most popular",
@@ -246,6 +249,7 @@ const I18N = {
     partners_f2_desc: "Teach the frameworks, modeling habits, or industry insights your team relies on every day.",
     partners_f3_title: "Championship & Partner",
     partners_f3_desc: "Sponsor UiA Case Championship with a flagship case or support our Nordic competition delegations.",
+    partners_ch3_kicker: "03 · Process",
     partners_steps_heading: "How it works",
     partners_steps_sub: "Three simple steps from first message to a full room on campus.",
     partners_s1_title: "15-min intro call",
@@ -423,6 +427,21 @@ const I18N = {
     cert_desc: "Members can request an official Certificate of Membership for their CV and LinkedIn. Email us your full name and study program.",
     cert_btn_email: "Request Certificate",
     cert_btn_copy: "Copy uiacaseclub@gmail.com",
+    cert_modal_title: "Request Certificate of Membership",
+    cert_modal_lead: "Fill in your details below to send your request directly to the board and receive an official Certificate of Membership for your CV and LinkedIn.",
+    cert_label_name: "Full name",
+    cert_ph_name: "e.g. Nora Hansen",
+    cert_label_email: "Your email",
+    cert_ph_email: "e.g. student@uia.no",
+    cert_label_study: "Study program & year",
+    cert_ph_study: "e.g. Economics & Administration, 2nd year",
+    cert_label_studentid: "Student ID",
+    cert_ph_studentid: "e.g. 123456",
+    cert_label_message: "Intro message",
+    cert_default_message: "Hi UiA Case Club Board,\n\nI would like to request an official Certificate of Membership for my membership in UiA Case Club.",
+    cert_btn_submit: "Send request",
+    cert_success_title: "Request sent!",
+    cert_success_lead: "We received your request and will send your Certificate of Membership to your email as soon as it is ready.",
     members_sec_heading: "Member benefits & resources",
     members_sec_subheading: "What you unlock as an active member of UiA Case Club.",
     members_banner_caption: "Interdisciplinary teams training on real cases at Campus Kristiansand.",
@@ -655,6 +674,7 @@ const I18N = {
     partners_stat3_num: "2–3 t",
     partners_stat3_lbl: "Effektiv casekveld",
     partners_trust_label: "Tidligere casekvelder og samarbeid",
+    partners_ch1_kicker: "01 · Verdien",
     partners_why_heading: "Hvorfor samarbeide med UiA Case Club?",
     partners_why_sub: "Tre grunner til at rådgivningsselskaper, finansmiljøer og industribedrifter velger casekveld hos oss.",
     partners_w1_title: "Se talenter i praksis",
@@ -664,6 +684,7 @@ const I18N = {
     partners_w3_title: "Nøkkelferdig opplegg",
     partners_w3_desc: "Styret fikser auditorium, markedsføring, påmelding og tidsplan på Campus Kristiansand.",
     partners_banner_caption: "Fullsatt casekveld på Campus Kristiansand, problemløsning, jury-pitch og nettverksbygging.",
+    partners_ch2_kicker: "02 · Opplegget",
     partners_formats_heading: "Samarbeidsformater",
     partners_formats_sub: "Tilpass kvelden etter deres mål, fra uformell rekruttering til faglige konkurranser.",
     partners_badge_popular: "Mest populær",
@@ -673,6 +694,7 @@ const I18N = {
     partners_f2_desc: "Lær bort verktøy, metodikk eller bransjeinnsikt dere bruker i hverdagen gjennom en praktisk kveld.",
     partners_f3_title: "Konkurranse & Partner",
     partners_f3_desc: "Bli casegiver til UiA Case Mesterskap eller støtt UiAs delegasjoner i nordiske konkurranser.",
+    partners_ch3_kicker: "03 · Prosessen",
     partners_steps_heading: "Slik kommer dere i gang",
     partners_steps_sub: "Tre enkle steg fra første e-post til gjennomført kveld på campus.",
     partners_s1_title: "Kort prat (15 min)",
@@ -850,6 +872,21 @@ const I18N = {
     cert_desc: "Medlemmer kan få utstedt offisielt medlemsbevis til bruk på CV og LinkedIn. Send oss navn og studieprogram på e-post.",
     cert_btn_email: "Be om medlemsbevis",
     cert_btn_copy: "Kopier uiacaseclub@gmail.com",
+    cert_modal_title: "Be om medlemsbevis",
+    cert_modal_lead: "Fyll inn opplysningene dine under, så sender vi forespørselen direkte til styret og utsteder offisielt medlemsbevis til CV og LinkedIn.",
+    cert_label_name: "Fullt navn",
+    cert_ph_name: "F.eks. Nora Hansen",
+    cert_label_email: "Din e-post",
+    cert_ph_email: "F.eks. student@uia.no",
+    cert_label_study: "Studieprogram og årstrinn",
+    cert_ph_study: "F.eks. Økonomi og administrasjon, 2. år",
+    cert_label_studentid: "Studentnummer",
+    cert_ph_studentid: "F.eks. 123456",
+    cert_label_message: "Innledning / Melding",
+    cert_default_message: "Hei styret i UiA Case Club,\n\nJeg ønsker å be om et offisielt medlemsbevis for mitt medlemskap i UiA Case Club.",
+    cert_btn_submit: "Send forespørsel",
+    cert_success_title: "Forespørsel sendt!",
+    cert_success_lead: "Vi har mottatt forespørselen din og sender medlemsbeviset til e-posten din så snart det er klart.",
     members_sec_heading: "Medlemsfordeler & ressurser",
     members_sec_subheading: "Dette får du tilgang til som aktivt medlem i UiA Case Club.",
     members_banner_caption: "Tverrfaglige team i gang med casetrening på Campus Kristiansand.",
@@ -964,6 +1001,10 @@ function initLanguageSwitcher() {
       window.__syncContactTopicPlaceholder();
     }
 
+    if (window.__syncCertificateIntroLanguage) {
+      window.__syncCertificateIntroLanguage();
+    }
+
     if (window.__renderUpcomingEvents) {
       window.__renderUpcomingEvents();
     }
@@ -1006,23 +1047,23 @@ let isSpaTransitioning = false;
 
 const PAGE_TITLE_MAP = {
   en: {
-    home: "UiA Case Club | Home",
-    partners: "UiA Case Club | For Companies",
-    "case-club": "UiA Case Club | UiA Case Club",
-    "case-teams": "UiA Case Teams | UiA Case Club",
-    about: "UiA Case Club | About",
-    board: "UiA Case Club | Board",
-    members: "UiA Case Club | For Members",
+    home: "UiA Case Club | Case Solving & Strategy at University of Agder",
+    partners: "UiA Case Club | For Companies & Partners",
+    "case-club": "UiA Case Club | Open Case Community at UiA",
+    "case-teams": "UiA Case Teams | Competitive Case Track at UiA",
+    about: "UiA Case Club | About & Case Method",
+    board: "UiA Case Club | The Board",
+    members: "UiA Case Club | Member Portal",
     privacy: "UiA Case Club | Privacy & Terms"
   },
   no: {
-    home: "UiA Case Club | Hjem",
-    partners: "UiA Case Club | Næringsliv",
-    "case-club": "UiA Case Club | UiA Case Club",
-    "case-teams": "UiA Case Teams | UiA Case Club",
-    about: "UiA Case Club | Om oss",
+    home: "UiA Case Club | Caseløsning, strategi og caseklubb ved Universitetet i Agder (UiA)",
+    partners: "UiA Case Club | For næringsliv & partnere",
+    "case-club": "UiA Case Club | Åpen studentforening for caseløsning",
+    "case-teams": "UiA Case Teams | Konkurransesatsing ved UiA",
+    about: "UiA Case Club | Om oss & casemetoden",
     board: "UiA Case Club | Styret",
-    members: "UiA Case Club | Medlemmer",
+    members: "UiA Case Club | Medlemsportal",
     privacy: "UiA Case Club | Personvern & Vilkår"
   }
 };
@@ -1753,12 +1794,14 @@ function initMorphingContactWidget() {
   const autoResizeMessage = () => {
     if (!msgInput) return;
     msgInput.style.height = 'auto';
-    const maxHeight = 220;
-    if (msgInput.scrollHeight <= maxHeight) {
+    const widgetMaxH = Math.min(720, window.innerHeight - 48);
+    const nonTextareaH = Math.max(0, widget.scrollHeight - msgInput.scrollHeight);
+    const availableForMsg = Math.max(88, Math.min(200, widgetMaxH - nonTextareaH - 12));
+    if (msgInput.scrollHeight <= availableForMsg) {
       msgInput.style.height = `${msgInput.scrollHeight}px`;
       msgInput.style.overflowY = 'hidden';
     } else {
-      msgInput.style.height = `${maxHeight}px`;
+      msgInput.style.height = `${availableForMsg}px`;
       msgInput.style.overflowY = 'auto';
     }
   };
@@ -1766,6 +1809,12 @@ function initMorphingContactWidget() {
   if (msgInput) {
     msgInput.addEventListener('input', autoResizeMessage);
   }
+
+  window.addEventListener('resize', () => {
+    if (widget.classList.contains('is-expanded')) {
+      autoResizeMessage();
+    }
+  }, { passive: true });
 
   const expand = (topicValue, prefillMessage = '') => {
     showFormState();
@@ -2450,6 +2499,298 @@ function initJoinModal() {
           showToast(toastMsg, 6000);
         }
       }, 350);
+    });
+  }
+}
+
+/* ==========================================================================
+   Certificate of Membership Dedicated Overlay Modal
+   ========================================================================== */
+function initCertificateModal() {
+  const triggerBtn = document.getElementById('btn-open-cert-modal');
+  const backdrop = document.getElementById('cert-modal-backdrop');
+  const modal = document.getElementById('cert-modal');
+  const closeBtn = document.getElementById('cert-modal-close-btn');
+  const doneBtn = document.getElementById('cert-done-btn');
+  const form = document.getElementById('cert-form');
+  const paneForm = document.getElementById('cert-pane-form');
+  const paneSuccess = document.getElementById('cert-pane-success');
+  const submitBtn = document.getElementById('cert-submit-btn');
+  const nameInput = document.getElementById('cert-name');
+  const emailInput = document.getElementById('cert-email');
+  const emailIcon = document.getElementById('cert-email-icon');
+  const emailStatus = document.getElementById('cert-email-status');
+  const studyInput = document.getElementById('cert-study');
+  const studentIdInput = document.getElementById('cert-studentid');
+  const msgInput = document.getElementById('cert-message');
+
+  if (!triggerBtn || !modal || !backdrop) return;
+
+  let lastFocusedElement = null;
+
+  const isUntouchedIntro = (val) => {
+    const trimmed = String(val || '').trim();
+    const noDef = (I18N.no && I18N.no.cert_default_message) ? I18N.no.cert_default_message.trim() : '';
+    const enDef = (I18N.en && I18N.en.cert_default_message) ? I18N.en.cert_default_message.trim() : '';
+    return !trimmed || trimmed === noDef || trimmed === enDef;
+  };
+
+  const syncIntroMessageToLang = () => {
+    if (!msgInput) return;
+    const dict = I18N[currentLang] || I18N.no;
+    if (isUntouchedIntro(msgInput.value) && dict.cert_default_message) {
+      msgInput.value = dict.cert_default_message;
+    }
+  };
+
+  window.__syncCertificateIntroLanguage = syncIntroMessageToLang;
+
+  const checkValidEmail = (val) => {
+    const trimmed = String(val || '').trim();
+    if (!trimmed) return false;
+    if (/\s/.test(trimmed)) return false;
+    return /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-zA-Z]{2,}$/.test(trimmed);
+  };
+
+  const validateEmailField = (forceShowError = false) => {
+    if (!emailInput) return true;
+    const val = emailInput.value.trim();
+
+    if (!val) {
+      emailInput.classList.remove('is-valid', 'is-invalid');
+      if (emailIcon) {
+        emailIcon.classList.remove('is-valid', 'is-invalid');
+        emailIcon.innerHTML = '';
+      }
+      if (emailStatus) {
+        emailStatus.classList.remove('is-valid', 'is-invalid');
+        emailStatus.textContent = '';
+      }
+      return false;
+    }
+
+    const isValid = checkValidEmail(val);
+    if (isValid) {
+      emailInput.classList.add('is-valid');
+      emailInput.classList.remove('is-invalid');
+      if (emailIcon) {
+        emailIcon.classList.add('is-valid');
+        emailIcon.classList.remove('is-invalid');
+        emailIcon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+      if (emailStatus) {
+        emailStatus.classList.add('is-valid');
+        emailStatus.classList.remove('is-invalid');
+        emailStatus.textContent = currentLang === 'no' ? 'Gyldig e-postadresse' : 'Valid email address';
+      }
+      return true;
+    }
+
+    if (forceShowError || val.includes('@')) {
+      emailInput.classList.add('is-invalid');
+      emailInput.classList.remove('is-valid');
+      if (emailIcon) {
+        emailIcon.classList.add('is-invalid');
+        emailIcon.classList.remove('is-valid');
+        emailIcon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      }
+      if (emailStatus) {
+        emailStatus.classList.add('is-invalid');
+        emailStatus.classList.remove('is-valid');
+        emailStatus.textContent = currentLang === 'no'
+          ? 'Oppgi en gyldig e-post (f.eks. student@uia.no)'
+          : 'Enter a valid email (e.g. student@uia.no)';
+      }
+    } else {
+      emailInput.classList.remove('is-valid', 'is-invalid');
+      if (emailIcon) {
+        emailIcon.classList.remove('is-valid', 'is-invalid');
+        emailIcon.innerHTML = '';
+      }
+      if (emailStatus) {
+        emailStatus.classList.remove('is-valid', 'is-invalid');
+        emailStatus.textContent = '';
+      }
+    }
+    return false;
+  };
+
+  if (emailInput) {
+    emailInput.addEventListener('input', () => validateEmailField(false));
+    emailInput.addEventListener('blur', () => {
+      if (emailInput.value.trim()) validateEmailField(true);
+    });
+  }
+
+  const openModal = () => {
+    lastFocusedElement = document.activeElement;
+    syncIntroMessageToLang();
+
+    if (paneForm) paneForm.style.display = '';
+    if (paneSuccess) paneSuccess.style.display = 'none';
+
+    backdrop.classList.add('is-open');
+    modal.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('aria-hidden', 'false');
+    setModalBackgroundInert(true);
+    document.body.style.overflow = 'hidden';
+
+    setTimeout(() => {
+      if (nameInput) nameInput.focus();
+      else if (closeBtn) closeBtn.focus();
+    }, 120);
+  };
+
+  const closeModal = () => {
+    backdrop.classList.remove('is-open');
+    modal.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('aria-hidden', 'true');
+    setModalBackgroundInert(false);
+    document.body.style.overflow = '';
+
+    if (lastFocusedElement && document.contains(lastFocusedElement) && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
+
+    setTimeout(() => {
+      if (paneForm && paneSuccess && paneSuccess.style.display !== 'none') {
+        paneForm.style.display = '';
+        paneSuccess.style.display = 'none';
+        if (form) form.reset();
+        if (emailInput) emailInput.classList.remove('is-valid', 'is-invalid');
+        if (emailStatus) {
+          emailStatus.classList.remove('is-valid', 'is-invalid');
+          emailStatus.textContent = '';
+        }
+        if (emailIcon) {
+          emailIcon.classList.remove('is-valid', 'is-invalid');
+          emailIcon.innerHTML = '';
+        }
+        syncIntroMessageToLang();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          const dict = I18N[currentLang] || I18N.no;
+          submitBtn.innerHTML = `<span class="btn-text" data-i18n="cert_btn_submit">${dict.cert_btn_submit}</span>`;
+        }
+      }
+    }, 300);
+  };
+
+  triggerBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal();
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (doneBtn) doneBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      closeModal();
+    } else if (e.key === 'Tab') {
+      trapFocus(modal, e);
+    }
+  });
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value) return;
+
+      if (emailInput && !validateEmailField(true)) {
+        emailInput.focus();
+        return;
+      }
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const study = studyInput ? studyInput.value.trim() : '';
+      const studentId = studentIdInput ? studentIdInput.value.trim() : '';
+      const intro = msgInput ? msgInput.value.trim() : '';
+
+      const subjectText = currentLang === 'no'
+        ? `UiA Case Club, Forespørsel om medlemsbevis fra ${name}`
+        : `UiA Case Club, Certificate of Membership request from ${name}`;
+
+      const formattedMessage = currentLang === 'no'
+        ? `${intro}\n\nOpplysninger:\nFullt navn: ${name}\nE-post: ${email}\nStudieprogram & år: ${study}${studentId ? `\nStudentnummer: ${studentId}` : ''}`
+        : `${intro}\n\nDetails:\nFull Name: ${name}\nEmail: ${email}\nStudy Program & Year: ${study}${studentId ? `\nStudent ID: ${studentId}` : ''}`;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg class="btn-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25"></circle>
+            <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-linecap="round"></path>
+          </svg>
+          <span>${currentLang === 'no' ? 'Sender forespørsel...' : 'Sending request...'}</span>
+        `;
+      }
+
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
+
+      try {
+        const res = await fetch(CONTACT_FORM_CONFIG.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            study_program: study,
+            student_id: studentId || '-',
+            topic: currentLang === 'no' ? 'Medlemsbevis' : 'Certificate of Membership',
+            _subject: subjectText,
+            message: formattedMessage,
+            _template: 'table',
+            _captcha: 'false'
+          }),
+          signal: controller ? controller.signal : undefined
+        });
+
+        if (timeoutId) clearTimeout(timeoutId);
+
+        let payload = null;
+        try {
+          payload = await res.json();
+        } catch (parseErr) {}
+
+        const isOk = res.ok && (!payload || (payload.success !== 'false' && payload.success !== false));
+        if (!isOk) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        if (paneForm) paneForm.style.display = 'none';
+        if (paneSuccess) paneSuccess.style.display = 'block';
+        showToast(currentLang === 'no' ? '✓ Forespørsel sendt til styret!' : '✓ Request sent to the board!');
+        if (doneBtn) {
+          setTimeout(() => doneBtn.focus(), 60);
+        }
+      } catch (err) {
+        if (timeoutId) clearTimeout(timeoutId);
+        const targetEmail = CONTACT_FORM_CONFIG.fallbackEmail || 'uiacaseclub@gmail.com';
+        const mailSubject = encodeURIComponent(subjectText);
+        const mailBody = encodeURIComponent(formattedMessage);
+        window.location.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
+        showToast(currentLang === 'no' ? 'Åpner e-postprogram som reserve...' : 'Opening your email client as fallback...');
+        closeModal();
+      } finally {
+        if (submitBtn && paneSuccess && paneSuccess.style.display === 'none') {
+          submitBtn.disabled = false;
+          const dict = I18N[currentLang] || I18N.no;
+          submitBtn.innerHTML = `<span class="btn-text" data-i18n="cert_btn_submit">${dict.cert_btn_submit}</span>`;
+        }
+      }
     });
   }
 }
