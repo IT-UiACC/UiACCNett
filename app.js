@@ -334,12 +334,12 @@ const I18N = {
     faq_a4_suffix: "or use the Contact button in the bottom right, we will coordinate dates and format.",
 
     // Footer
+    footer_address: "University of Agder • Campus Kristiansand • Universitetsveien 25, 4630 Kristiansand, Norway",
     footer_join: "Join Us",
     footer_contact: "Contact",
     footer_privacy: "Privacy & Terms",
     footer_compliance_link: "Legal & Privacy Notice",
     footer_rights: "All rights reserved. Student-driven non-profit organization.",
-    footer_ai_note: "This website was generated with the use of Vibe coding (AI generated).",
 
     // Contact Widget
     contact_btn_label: "Contact Us",
@@ -445,8 +445,8 @@ const I18N = {
     members_sec_heading: "Member benefits & resources",
     members_sec_subheading: "What you unlock as an active member of UiA Case Club.",
     members_banner_caption: "Interdisciplinary teams training on real cases at Campus Kristiansand.",
-    members_c1_title: "Weekly Workshops",
-    members_c1_desc: "Hands-on training in structured problem solving, math checks, and pitching, every week on campus.",
+    members_c1_title: "Workshops",
+    members_c1_desc: "Hands-on training in structured problem solving, math checks, and pitching on campus.",
     members_c2_title: "Frameworks & Slide Kits",
     members_c2_desc: "Curated slide templates, consulting frameworks, and sample decks from past cases.",
     members_c3_title: "Competitions & Travel",
@@ -467,22 +467,95 @@ const I18N = {
     err404_home: "Back to Home",
 
     // Privacy & Compliance Page
-    priv_hero_title: "Privacy Policy & Compliance",
-    priv_hero_desc: "UiA Case Club is committed to user privacy, data protection, and transparency pursuant to EU Regulations (GDPR, EU AI Act, ePrivacy) and Norwegian legislation (Personopplysningsloven, Ekomloven, Åndsverkloven).",
-    priv_s1_title: "1. Data Controller Identification",
-    priv_s1_text: "UiA Case Club operates as an independent student-driven non-profit association affiliated with the University of Agder (Universitetet i Agder). The controller responsible for data processing on this website is UiA Case Club, Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand, Norway. For inquiries, email uiacaseclub@gmail.com.",
-    priv_s2_title: "2. Personal Data Processing (GDPR & Personopplysningsloven)",
-    priv_s2_text: "We collect only minimal personal data strictly necessary to communicate with you and manage club membership. When you submit a contact inquiry, your name, email address, topic, and message are delivered directly to our board inbox (uiacaseclub@gmail.com) via FormSubmit solely so we can respond to you. When registering via Google Forms, data collected includes your name, student email, study program, and study year.",
-    priv_s2_legal_title: "Legal Basis (Rettslig Grunnlag):",
-    priv_s2_legal_desc: "Data processing is based on explicit consent (GDPR Art. 6(1)(a)) provided upon submitting contact or registration forms, and our legitimate interest (GDPR Art. 6(1)(f)) in organizing university club activities.",
-    priv_s2_rights_title: "Your Rights as a Data Subject:",
-    priv_s2_rights_desc: "You have the right to request access to, rectification of, or erasure of your personal data at any time. You may withdraw your consent by emailing uiacaseclub@gmail.com. You also have the right to lodge a complaint with Datatilsynet (the Norwegian Data Protection Authority at datatilsynet.no).",
-    priv_s3_title: "3. Cookie & Tracking Policy (Ekomloven § 3-15 Exemption)",
-    priv_s3_text: "This website operates with strict privacy-by-design. We do NOT use tracking cookies, commercial marketing beacons, or third-party behavioral analytics. We only store strictly necessary technical preferences locally (language, theme, and a short read-only cache of public event schedules from Google Sheets / Google Drive in localStorage), which is exempt from cookie consent walls pursuant to Norwegian Ekomloven § 3-15 and the ePrivacy Directive.",
-    priv_s4_title: "4. AI Transparency & Vibe Coding Disclosure (EU AI Act Art. 50)",
-    priv_s4_text: "Pursuant to Article 50 of the European Union Artificial Intelligence Act (Regulation (EU) 2024/1689), we openly disclose that this website's technical source code, structural layout, and initial digital assets were crafted using artificial intelligence assistance ('Vibe coding'). All content, organizational statements, and student resources are curated, edited, and published under human editorial responsibility by the board of UiA Case Club.",
-    priv_s5_title: "5. Intellectual Property & External Links (Åndsverkloven)",
-    priv_s5_text: "All original content, texts, and graphics on this website are protected under the Norwegian Copyright Act (Åndsverkloven). The University of Agder name and logo remain the property of Universitetet i Agder. This site contains links to external services (Google Forms, Instagram, LinkedIn); UiA Case Club assumes no responsibility for third-party privacy practices or external content.",
+    priv_last_updated: "Last updated: December 2026",
+    priv_hero_title: "Legal & Privacy Notice",
+    priv_hero_desc: "UiA Case Club is committed to protecting user privacy and complying with applicable Norwegian and EU/EEA law, including the GDPR, the Norwegian Personal Data Act, the Electronic Communications Act (Ekomloven § 3-15), the ePrivacy Directive, the EU AI Act (Regulation (EU) 2024/1689), the Norwegian Copyright Act (Åndsverkloven), and universal design requirements.",
+    priv_s1_title: "1. Data Controller & Contact",
+    priv_s1_badge: "GDPR Art. 13",
+    priv_s1_text1: "UiA Case Club is an independent, student-driven non-profit association affiliated with the University of Agder (separate from the university's central administration). The association, represented by its elected board, is the data controller for personal data processed via this website.",
+    priv_s1_text2: "As a student-run non-profit association, UiA Case Club is not legally required to appoint a formal Data Protection Officer under GDPR Article 37. All privacy, access, or erasure inquiries are handled directly by the board via email.",
+    priv_s1_callout_title: "Official Privacy Contact Point:",
+    priv_s1_callout_addr: "UiA Case Club • Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand (P.O. Box 422, 4604 Kristiansand, Norway)",
+    priv_s1_callout_email_label: "Email:",
+    priv_s2_title: "2. Personal Data, Purposes & Legal Basis",
+    priv_s2_badge: "GDPR Art. 6 & 13",
+    priv_s2_text: "We apply strict data minimization and only collect personal data necessary for association operations, communication, and member services:",
+    priv_s2_li1_label: "Membership Registration (Google Forms):",
+    priv_s2_li1_text: "Full name, email address, study program and year, phone number, and optional student ID. Purpose: administer membership, share event invitations, and maintain membership records. Legal basis: membership request/contract (GDPR Art. 6(1)(b)) and consent (Art. 6(1)(a)).",
+    priv_s2_li2_label: "Contact Form & Corporate Inquiries (FormSubmit):",
+    priv_s2_li2_text: "Name, email address, topic, and message (including drafts from the case-night builder). Purpose: answer inquiries and coordinate partnerships. Legal basis: legitimate interest in responding (Art. 6(1)(f)) and pre-contractual steps (Art. 6(1)(b)).",
+    priv_s2_li3_label: "Certificate of Membership Requests (FormSubmit):",
+    priv_s2_li3_text: "Full name, email address, study program and year, optional student ID, and intro message. Purpose: verify membership and issue a personal certificate for CV/LinkedIn. Legal basis: fulfillment of your request (Art. 6(1)(b)).",
+    priv_s2_li4_label: "Board Portraits & Event Photography:",
+    priv_s2_li4_text: "Name, board role, portraits, and situational event photos. Legal basis: consent (Art. 6(1)(a)) or legitimate interest (Art. 6(1)(f)), together with Norwegian Copyright Act § 104.",
+    priv_s2_li5_label: "Technical Delivery (GitHub Pages):",
+    priv_s2_li5_text: "When visiting the site, technical connection logs (IP address, timestamp, requested URL, and browser user agent) are processed for security, DDoS protection, and HTTPS delivery. Legal basis: legitimate interest in secure operation (Art. 6(1)(f)).",
+    priv_s2_vol_title: "Voluntary Provision & No Automated Profiling:",
+    priv_s2_vol_text: "Providing personal data is voluntary and not a statutory requirement. However, without required contact fields we cannot register membership, reply to inquiries, or issue certificates. We do not perform automated decision-making or profiling (GDPR Art. 22).",
+    priv_s3_title: "3. Retention & Information Security",
+    priv_s3_badge: "GDPR Art. 5 & 32",
+    priv_s3_text: "Personal data is retained no longer than necessary for the purposes for which it was collected:",
+    priv_s3_li1_label: "Membership Records:",
+    priv_s3_li1_text: "Stored while you remain an active student member of UiA Case Club. Lists are reviewed periodically and deleted upon withdrawal, graduation, or request.",
+    priv_s3_li2_label: "Contact & Partnership Inquiries:",
+    priv_s3_li2_text: "Deleted once resolved or no longer relevant to active collaboration (typically within 12 months of last contact).",
+    priv_s3_li3_label: "Certificate Requests:",
+    priv_s3_li3_text: "Deleted after issuance and reasonable verification follow-up (typically within 12 months).",
+    priv_s3_li4_label: "Technical Access Logs:",
+    priv_s3_li4_text: "Short-term operational retention by GitHub Pages in accordance with GitHub's security policies.",
+    priv_s3_sec_title: "Technical and Organizational Security Measures:",
+    priv_s3_sec_text: "The site is served over encrypted HTTPS/TLS using a static architecture with no web-server user database. Embedded frames enforce strict privacy attributes (including referrerpolicy=\"no-referrer\" and sandbox restrictions), and access to board email and member records is restricted to authorized board members protected by two-factor authentication.",
+    priv_s4_title: "4. Data Processors, Third Parties & Non-EEA Transfers",
+    priv_s4_badge: "GDPR Ch. V",
+    priv_s4_text: "We never sell, rent, or share personal data with advertisers or unauthorized third parties. To operate the website and forms, we rely on the following service providers (where processing involves transfers outside the EEA, transfers rely on approved safeguards such as the EU–US Data Privacy Framework or EU Standard Contractual Clauses):",
+    priv_s4_li1_label: "GitHub Pages (GitHub, Inc. / Microsoft, USA):",
+    priv_s4_li1_text: "Static web hosting and HTTPS/CDN delivery of website assets.",
+    priv_s4_li2_label: "Google LLC / Google Ireland Ltd. (Forms, Sheets, Drive, Fonts, Gmail):",
+    priv_s4_li2_text: "Membership form, public events spreadsheet, member resource drive, web fonts, and board email inbox (uiacaseclub@gmail.com).",
+    priv_s4_li3_label: "FormSubmit (formsubmit.co):",
+    priv_s4_li3_text: "Technical form relay delivering contact form submissions and certificate requests to the board's email inbox.",
+    priv_s4_li4_label: "Elfsight (elfsightcdn.com):",
+    priv_s4_li4_text: "Renders the public Instagram feed (@uiacaseclub) on the homepage; processes technical request metadata (IP address and browser details) when loading.",
+    priv_s5_title: "5. Cookies, Local Storage & Third-Party Embeds",
+    priv_s5_badge: "Ekomloven § 3-15",
+    priv_s5_text: "Under the Norwegian Electronic Communications Act (Ekomloven § 3-15, effective January 1, 2025) and the ePrivacy Directive, rules apply equally to HTTP cookies and browser localStorage. Here is an exact breakdown of what happens on this website:",
+    priv_s5_li1_label: "First-Party Cookies & Analytics:",
+    priv_s5_li1_text: "UiA Case Club sets zero first-party HTTP cookies and uses no analytics trackers, advertising cookies, or tracking pixels (no Google Analytics, Meta Pixel, etc.). GitHub Pages does not set cookies on static pages either.",
+    priv_s5_li2_label: "Strictly Necessary localStorage (Consent-Exempt):",
+    priv_s5_li2_text: "We store only four technical keys locally with no personal data: uiacc_lang_v2 (language), uiacc_theme (light/dark mode), uiacc_text_size (text size), and uiacc_board_sheet_cache_v2 (a 5-minute read cache for public event listings). These are strictly necessary for user-selected preferences and core functionality, and are exempt from consent requirements under Ekomloven § 3-15.",
+    priv_s5_li3_label: "Third-Party Embeds & External Resources:",
+    priv_s5_li3_text: "The Elfsight Instagram feed on the homepage may set a short-lived technical view cookie (elfsight_viewed_recently, approx. 15s) and local cache to prevent duplicate view counts. The embedded Google Drive folder on the Members view loads with referrerpolicy=\"no-referrer\" and connects to drive.google.com, where Google may read or set technical cookies if third-party cookies are enabled in your browser. Google Fonts and Google Sheets fetch fonts and public schedules without tracking cookies, though technical connection data (IP address) is transmitted.",
+    priv_s5_li4_label: "How to Manage Storage:",
+    priv_s5_li4_text: "You can block third-party cookies or clear site data (localStorage) at any time via your browser settings.",
+    priv_s5_callout_label: "Tracking Status:",
+    priv_s5_callout_text: "Zero first-party cookies • Zero analytics or ad tracking • Strictly necessary localStorage and documented third-party embeds only.",
+    priv_s6_title: "6. Your Rights & Supervisory Authorities",
+    priv_s6_badge: "GDPR Art. 15–22",
+    priv_s6_text: "Under the GDPR you have comprehensive rights regarding your personal data. Requests sent to uiacaseclub@gmail.com are answered without undue delay and within 30 days (GDPR Art. 12(3)):",
+    priv_s6_li1_label: "Access, Rectification & Erasure (Art. 15–17):",
+    priv_s6_li1_text: "You may request a copy of your stored data, correction of inaccuracies, or immediate deletion ('right to be forgotten').",
+    priv_s6_li2_label: "Restriction, Objection & Portability (Art. 18, 20 & 21):",
+    priv_s6_li2_text: "You may request restriction of processing, object to processing based on legitimate interests, or receive your data in a structured, machine-readable format.",
+    priv_s6_li3_label: "Withdrawing Consent (Art. 7(3)):",
+    priv_s6_li3_text: "Any consent given (such as for photo publication or optional communications) can be withdrawn at any time without affecting prior lawful processing.",
+    priv_s6_li4_label: "Supervisory Authorities (Art. 77):",
+    priv_s6_li4_text: "If you believe we violate data protection laws, you may lodge a complaint with Datatilsynet (Norwegian Data Protection Authority, P.O. Box 458 Sentrum, 0105 Oslo, datatilsynet.no). Nkom (nkom.no) also supervises Ekomloven § 3-15.",
+    priv_s7_title: "7. AI Transparency & Development Disclosure",
+    priv_s7_badge: "EU AI Act Art. 50",
+    priv_s7_text: "In alignment with the transparency principles of the EU Artificial Intelligence Act (Regulation (EU) 2024/1689, Article 50), we openly disclose that this website's technical source code, structural layout, and selected initial digital elements were crafted with the assistance of generative artificial intelligence ('Vibe coding').",
+    priv_s7_text2: "The website does not run interactive AI chatbots, AI-driven visitor profiling, or automated AI processing of personal data.",
+    priv_s7_callout_label: "Human Oversight & Editorial Responsibility:",
+    priv_s7_callout_text: "All content, board information, member programs, and educational resources are reviewed, approved, and maintained under human editorial responsibility by the elected board of UiA Case Club.",
+    priv_s8_title: "8. Copyright, Image Rights, Accessibility & Terms",
+    priv_s8_badge: "Copyright & WCAG",
+    priv_s8_li1_label: "Copyright & Trademarks (Åndsverkloven):",
+    priv_s8_li1_text: "Original texts, templates, and graphics produced by UiA Case Club are protected under the Norwegian Copyright Act (Åndsverkloven). Names and logos of the University of Agder and partner companies remain the property of their respective owners.",
+    priv_s8_li2_label: "Photographs & Right to One's Own Image (Åndsverkloven § 104):",
+    priv_s8_li2_text: "Portraits and event photos are published with consent or as lawful situational photography from open student events. If you appear in an image and wish it removed, email uiacaseclub@gmail.com and we will remove it promptly.",
+    priv_s8_li3_label: "Universal Design & Accessibility (WCAG 2.1 AA):",
+    priv_s8_li3_text: "This website is built with accessibility in mind, including keyboard navigation, high-contrast light/dark modes, adjustable text size, semantic HTML, and reduced-motion support. Please contact uiacaseclub@gmail.com if you encounter any barriers.",
+    priv_s8_li4_label: "Terms of Use & External Links:",
+    priv_s8_li4_text: "Membership and event participation are free and non-binding for UiA students; schedules are subject to change. This site links to external platforms (Instagram, LinkedIn, Google), and UiA Case Club is not responsible for third-party content or privacy practices.",
 
     // Join Us Modal
     join_modal_title: "Join UiA Case Club",
@@ -779,12 +852,12 @@ const I18N = {
     faq_a4_suffix: "eller bruk Kontakt-knappen nederst til høyre, vi avtaler dato og opplegg.",
 
     // Footer
+    footer_address: "Universitetet i Agder • Campus Kristiansand • Universitetsveien 25, 4630 Kristiansand",
     footer_join: "Bli med",
     footer_contact: "Kontakt",
     footer_privacy: "Personvern & Vilkår",
     footer_compliance_link: "Juridisk & Personvernerklæring",
     footer_rights: "Alle rettigheter reservert. Studentdrevet ideell organisasjon.",
-    footer_ai_note: "Dette nettstedet ble generert ved bruk av Vibe coding (AI-generert).",
 
     // Contact Widget
     contact_btn_label: "Kontakt oss",
@@ -890,8 +963,8 @@ const I18N = {
     members_sec_heading: "Medlemsfordeler & ressurser",
     members_sec_subheading: "Dette får du tilgang til som aktivt medlem i UiA Case Club.",
     members_banner_caption: "Tverrfaglige team i gang med casetrening på Campus Kristiansand.",
-    members_c1_title: "Ukentlige Workshops",
-    members_c1_desc: "Praktisk trening i problemløsning, tallanalyse og presentasjon, hver uke på campus.",
+    members_c1_title: "Workshops",
+    members_c1_desc: "Praktisk trening i problemløsning, tallanalyse og presentasjon på campus.",
     members_c2_title: "Rammeverk & Slide-maler",
     members_c2_desc: "Ferdige slide-maler, konsulentrammeverk og eksempler fra tidligere caser.",
     members_c3_title: "Konkurranser & Reiser",
@@ -912,22 +985,95 @@ const I18N = {
     err404_home: "Tilbake til forsiden",
 
     // Privacy & Compliance Page
-    priv_hero_title: "Personvern, Etterlevelse & Vilkår",
-    priv_hero_desc: "UiA Case Club er forpliktet til å beskytte brukernes personvern og etterleve alle gjeldende EU-forordninger (GDPR, EU AI Act, ePrivacy) og norsk lovverk (Personopplysningsloven, Ekomloven, Åndsverkloven).",
-    priv_s1_title: "1. Behandlingsansvarlig",
-    priv_s1_text: "UiA Case Club er en uavhengig studentdrevet ideell forening tilknyttet Universitetet i Agder. Behandlingsansvarlig for personopplysninger behandlet via denne nettsiden er UiA Case Club, Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand. Henvendelser kan rettes til uiacaseclub@gmail.com.",
-    priv_s2_title: "2. Behandling av Personopplysninger (GDPR & Personopplysningsloven)",
-    priv_s2_text: "Vi samler kun inn minimale personopplysninger som er strengt nødvendige for å besvare henvendelser og administrere medlemskap. Når du bruker «Kontakt oss»-skjemaet, sendes navn, e-postadresse, emne og melding direkte til styrets e-post (uiacaseclub@gmail.com) via FormSubmit utelukkende for å kunne svare deg. Ved medlemsregistrering via Google Forms samles navn, student-e-post, studieretning og kull inn.",
-    priv_s2_legal_title: "Rettslig Grunnlag:",
-    priv_s2_legal_desc: "Behandlingen er basert på eksplisitt samtykke (GDPR art. 6 nr. 1 bokstav a) avgitt ved innsending, samt berettiget interesse (GDPR art. 6 nr. 1 bokstav f) for å administrere foreningens studentaktiviteter.",
-    priv_s2_rights_title: "Dine Rettigheter:",
-    priv_s2_rights_desc: "Du har rett til innsyn, retting eller sletting av dine personopplysninger når som helst. Samtykke kan trekkes tilbake ved å kontakte uiacaseclub@gmail.com. Du har også rett til å klage til Datatilsynet (datatilsynet.no).",
-    priv_s3_title: "3. Informasjonskapsler & Sporing (Ekomloven § 3-15)",
-    priv_s3_text: "Dette nettstedet benytter ikke sporings-cookies, kommersielle piksler eller tredjeparts atferdsanalyse. Vi lagrer utelukkende tekniske preferanser lokalt (valgt språk, tema og lesebuffer for offentlige arrangementslister fra Google Sheets/Google Disk i localStorage), som er strengt nødvendig for nettsidens funksjon og unntatt fra samtykkekrav etter ekomloven § 3-15 og ePrivacy-direktivet.",
-    priv_s4_title: "4. AI-Åpenhet & Vibe Coding-Erklæring (EU AI Act art. 50)",
-    priv_s4_text: "I henhold til artikkel 50 i EUs forordning om kunstig intelligens (EU AI Act - Forordning (EU) 2024/1689), opplyser vi åpent om at nettstedets tekniske kildekode, strukturelle oppbygning og grafiske designelementer er generert med bistand av kunstig intelligens ('Vibe coding'). Alt innhold, organisatorisk informasjon og ressurser er kvalitetssikret og publisert under menneskelig redaksjonelt ansvar av styret i UiA Case Club.",
-    priv_s5_title: "5. Opphavsrett & Eksterne Lenker (Åndsverkloven)",
-    priv_s5_text: "Alt originalt innhold, tekster og grafikk er beskyttet i henhold til åndsverkloven. Navnet og logoen til Universitetet i Agder tilhører Universitetet i Agder. Nettstedet inneholder lenker til eksterne tjenester (Google Forms, Instagram, LinkedIn); UiA Case Club har ikke ansvar for tredjeparters personvernpraksis eller eksternt innhold.",
+    priv_last_updated: "Sist oppdatert: Desember 2026",
+    priv_hero_title: "Juridisk & Personvernerklæring",
+    priv_hero_desc: "UiA Case Club forplikter seg til å beskytte brukernes personvern og etterleve gjeldende norsk og europeisk regelverk, herunder personvernforordningen (GDPR), personopplysningsloven, ekomloven § 3-15, ePrivacy-direktivet, EU AI Act (forordning (EU) 2024/1689), åndsverkloven og likestillings- og diskrimineringsloven.",
+    priv_s1_title: "1. Behandlingsansvarlig & Kontakt",
+    priv_s1_badge: "GDPR art. 13",
+    priv_s1_text1: "UiA Case Club er en uavhengig, studentdrevet ideell forening tilknyttet Universitetet i Agder (ikke en del av universitetets sentrale forvaltning). Foreningen ved styret er behandlingsansvarlig for personopplysninger som samles inn og behandles via denne nettsiden.",
+    priv_s1_text2: "Som ideell studentforening er UiA Case Club ikke lovpålagt å utpeke eget personvernombud etter GDPR artikkel 37. Alle spørsmål om personvern, innsyn eller sletting behandles direkte av styret via e-post.",
+    priv_s1_callout_title: "Offisielt kontaktpunkt for personvern:",
+    priv_s1_callout_addr: "UiA Case Club • Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand (Postboks 422, 4604 Kristiansand)",
+    priv_s1_callout_email_label: "E-post:",
+    priv_s2_title: "2. Personopplysninger, Formål & Rettslig Grunnlag",
+    priv_s2_badge: "GDPR art. 6 & 13",
+    priv_s2_text: "Vi praktiserer streng dataminimering og samler kun inn personopplysninger som er nødvendige for foreningens drift, kommunikasjon og medlemstilbud:",
+    priv_s2_li1_label: "Medlemsregistrering (Google Forms):",
+    priv_s2_li1_text: "Fullt navn, e-postadresse, studieprogram og årstrinn, telefonnummer og valgfritt studentnummer. Formål: registrere medlemskap, sende invitasjoner til samlinger og casekvelder, og føre samlet medlemsoversikt. Grunnlag: oppfyllelse av medlemskapsforespørsel/avtale (GDPR art. 6 nr. 1 bokstav b) og samtykke (bokstav a).",
+    priv_s2_li2_label: "Kontaktskjema & bedriftssamarbeid (FormSubmit):",
+    priv_s2_li2_text: "Navn, e-postadresse, emne og melding (inkludert eventuelle utkast fra casekveld-planleggeren). Formål: besvare henvendelser og koordinere samarbeid. Grunnlag: berettiget interesse i å besvare henvendelser (art. 6 nr. 1 bokstav f) og tiltak før avtale (bokstav b).",
+    priv_s2_li3_label: "Forespørsel om medlemsbevis / diplom (FormSubmit):",
+    priv_s2_li3_text: "Fullt navn, e-postadresse, studieprogram og årstrinn, valgfritt studentnummer og innledning. Formål: verifisere aktivt medlemskap og utstede personlig bekreftelse til CV/LinkedIn. Grunnlag: oppfyllelse av forespørsel (art. 6 nr. 1 bokstav b).",
+    priv_s2_li4_label: "Styreportretter & arrangementsbilder:",
+    priv_s2_li4_text: "Navn, styreverv, portrettbilder og situasjonsbilder fra samlinger og mesterskap. Grunnlag: samtykke (art. 6 nr. 1 bokstav a) eller berettiget interesse (bokstav f), samt åndsverkloven § 104.",
+    priv_s2_li5_label: "Teknisk leveranse (GitHub Pages):",
+    priv_s2_li5_text: "Ved besøk behandles tekniske tilkoblingsdata (IP-adresse, tidspunkt, forespurt URL og nettlesertype) i serverlogger for sikkerhet, DDoS-vern og HTTPS-leveranse. Grunnlag: berettiget interesse i sikker drift (art. 6 nr. 1 bokstav f).",
+    priv_s2_vol_title: "Frivillighet & ingen automatisert profilering:",
+    priv_s2_vol_text: "Det er frivillig å oppgi personopplysninger, og det foreligger ingen lovpålagt plikt til å dele dem med oss. Uten obligatoriske kontaktopplysninger kan vi imidlertid ikke registrere medlemskap, besvare henvendelser eller utstede medlemsbevis. Vi benytter ingen automatiserte avgjørelser eller profilering (GDPR art. 22).",
+    priv_s3_title: "3. Lagringstid & Informasjonssikkerhet",
+    priv_s3_badge: "GDPR art. 5 & 32",
+    priv_s3_text: "Personopplysninger lagres ikke lenger enn det som er nødvendig for formålet de ble samlet inn for:",
+    priv_s3_li1_label: "Medlemsregister:",
+    priv_s3_li1_text: "Oppbevares så lenge du er aktiv studentmedlem i UiA Case Club. Medlemslistene gjennomgås jevnlig, og opplysninger slettes ved utmelding, fullførte studier eller på forespørsel.",
+    priv_s3_li2_label: "Kontakt- & samarbeidshenvendelser:",
+    priv_s3_li2_text: "Slettes når saken er ferdigbehandlet eller ikke lenger aktuell for pågående samarbeid (normalt innen 12 måneder etter siste kontakt).",
+    priv_s3_li3_label: "Forespørsler om medlemsbevis:",
+    priv_s3_li3_text: "Slettes etter at medlemsbevis er utstedt og eventuell oppfølging er avsluttet (normalt innen 12 måneder).",
+    priv_s3_li4_label: "Tekniske driftslogger:",
+    priv_s3_li4_text: "Kortvarig operasjonell lagring hos GitHub Pages i henhold til deres sikkerhetsrutiner.",
+    priv_s3_sec_title: "Tekniske og organisatoriske sikkerhetstiltak:",
+    priv_s3_sec_text: "Nettsiden leveres over kryptert HTTPS/TLS og har en statisk arkitektur uten egen webserver-database med brukerkontoer. Innebygde tredjepartsrammer benytter strenge personverninnstillinger (bl.a. referrerpolicy=\"no-referrer\" og sandbox-begrensninger), og tilgang til foreningens e-post og medlemsregister er begrenset til autoriserte styremedlemmer med tofaktorautentisering.",
+    priv_s4_title: "4. Databehandlere, Tredjeparter & Overføring utenfor EØS",
+    priv_s4_badge: "GDPR kap. V",
+    priv_s4_text: "Vi selger, leier ut eller deler aldri personopplysninger med annonsører eller uvedkommende. For å drifte nettsiden og foreningens skjemaer benytter vi følgende tekniske leverandører (og ved eventuell overføring utenfor EØS benyttes godkjent overføringsgrunnlag som EU–US Data Privacy Framework eller EUs standardkontraktsklausuler, SCC):",
+    priv_s4_li1_label: "GitHub Pages (GitHub, Inc. / Microsoft, USA):",
+    priv_s4_li1_text: "Statisk hosting og HTTPS/CDN-leveranse av nettsidens filer.",
+    priv_s4_li2_label: "Google LLC / Google Ireland Ltd. (Forms, Sheets, Drive, Fonts, Gmail):",
+    priv_s4_li2_text: "Medlemsskjema, offentlig arrangementsoversikt, ressursmappe for medlemmer, skrifttyper og styrets e-postmottak (uiacaseclub@gmail.com).",
+    priv_s4_li3_label: "FormSubmit (formsubmit.co):",
+    priv_s4_li3_text: "Teknisk videresending av henvendelser fra kontaktskjema og forespørsler om medlemsbevis til styrets e-postadresse.",
+    priv_s4_li4_label: "Elfsight (elfsightcdn.com):",
+    priv_s4_li4_text: "Visning av offentlig Instagram-feed (@uiacaseclub) på forsiden; behandler teknisk forespørselsdata (IP-adresse og nettlesertype) når feeden lastes.",
+    priv_s5_title: "5. Informasjonskapsler (Cookies) & Lokal Lagring",
+    priv_s5_badge: "Ekomloven § 3-15",
+    priv_s5_text: "Etter norsk ekomlov § 3-15 (i kraft 1. januar 2025) og ePrivacy-direktivet gjelder reglene både for tradisjonelle cookies og nettleserens localStorage. Her er en nøyaktig oversikt over hva som faktisk skjer på denne nettsiden:",
+    priv_s5_li1_label: "Førsteparts cookies & analyse:",
+    priv_s5_li1_text: "UiA Case Club setter ingen egne HTTP-cookies og har ingen analyseverktøy, annonsekapsler eller sporingspiksler (ingen Google Analytics, Meta Pixel e.l.). GitHub Pages setter heller ikke cookies for statiske sider.",
+    priv_s5_li2_label: "Strengt nødvendig localStorage (unntatt samtykke):",
+    priv_s5_li2_text: "Vi lagrer kun fire tekniske nøkler lokalt uten personopplysninger: uiacc_lang_v2 (valgt språk), uiacc_theme (lys/mørk modus), uiacc_text_size (tekststørrelse) og uiacc_board_sheet_cache_v2 (5 minutters lesebuffer for offentlig arrangementsliste). Dette er strengt nødvendig for dine egne visningsvalg og grunnleggende funksjon, og unntatt samtykkekrav etter ekomloven § 3-15.",
+    priv_s5_li3_label: "Tredjeparts-embeds & eksterne ressurser:",
+    priv_s5_li3_text: "Instagram-feeden fra Elfsight på forsiden kan sette en kortvarig teknisk visningskapsel (elfsight_viewed_recently, ca. 15 sek) og lokal mellomlagring for å hindre dobbelttelling av visninger. Den innebygde Google Disk-mappen på medlemssiden lastes med referrerpolicy=\"no-referrer\" og kobler mot drive.google.com, der Google kan lese eller sette egne tekniske kapsler dersom nettleseren tillater tredjeparts cookies. Google Fonts og Google Sheets henter skrifttyper og offentlige lister uten sporings-cookies, men mottar teknisk tilkoblingsdata (IP-adresse).",
+    priv_s5_li4_label: "Slik styrer du dette:",
+    priv_s5_li4_text: "Du kan når som helst blokkere tredjeparts cookies eller slette nettstedsdata (localStorage) via innstillingene i nettleseren din.",
+    priv_s5_callout_label: "Sporingsstatus:",
+    priv_s5_callout_text: "Ingen egne cookies • Ingen analyse- eller reklamesporing • Kun nødvendig localStorage og dokumenterte tredjeparts-embeds.",
+    priv_s6_title: "6. Dine Rettigheter & Klageadgang",
+    priv_s6_badge: "GDPR art. 15–22",
+    priv_s6_text: "Etter personvernforordningen (GDPR) har du omfattende rettigheter over egne opplysninger. Henvendelser sendes til uiacaseclub@gmail.com og besvares uten ugrunnet opphold, senest innen 30 dager (GDPR art. 12 nr. 3):",
+    priv_s6_li1_label: "Innsyn, retting & sletting (art. 15–17):",
+    priv_s6_li1_text: "Du kan be om kopi av registrerte opplysninger, korrigering av feil eller umiddelbar sletting («retten til å bli glemt»).",
+    priv_s6_li2_label: "Begrensning, protest & dataportabilitet (art. 18, 20 & 21):",
+    priv_s6_li2_text: "Du kan kreve begrenset behandling, protestere mot behandling basert på berettiget interesse, eller få utlevert opplysninger i et strukturert, maskinlesbart format.",
+    priv_s6_li3_label: "Tilbaketrekking av samtykke (art. 7 nr. 3):",
+    priv_s6_li3_text: "Samtykke (for eksempel til medlemsbevis eller publisering av bilde) kan når som helst trekkes tilbake uten at det påvirker lovligheten av behandling før tilbaketrekkingen.",
+    priv_s6_li4_label: "Klage til tilsynsmyndighet (art. 77):",
+    priv_s6_li4_text: "Mener du vi bryter personvernreglene, kan du klage til Datatilsynet (Postboks 458 Sentrum, 0105 Oslo, datatilsynet.no). For spørsmål om ekomloven § 3-15 fører også Nkom (nkom.no) tilsyn.",
+    priv_s7_title: "7. KI-Åpenhet & Utviklingserklæring",
+    priv_s7_badge: "EU AI Act art. 50",
+    priv_s7_text: "I tråd med åpenhetsprinsippene i EUs forordning om kunstig intelligens (EU AI Act – forordning (EU) 2024/1689, artikkel 50) opplyser vi åpent om at denne nettsidens tekniske kildekode, strukturelle oppbygning og utvalgte innledende digitale elementer er utarbeidet med bistand fra kunstig intelligens («Vibe coding»).",
+    priv_s7_text2: "Nettsiden inneholder ingen interaktive KI-chatboter, ingen KI-drevet profilering og ingen automatisert behandling av besøkendes personopplysninger.",
+    priv_s7_callout_label: "Menneskelig tilsyn & redaksjonelt ansvar:",
+    priv_s7_callout_text: "Alt innhold, styreinformasjon, medlemstilbud og faglige ressurser kvalitetssikres, godkjennes og vedlikeholdes av det valgte styret i UiA Case Club.",
+    priv_s8_title: "8. Opphavsrett, Bilder, Tilgjengelighet & Vilkår",
+    priv_s8_badge: "Åndsverkloven & WCAG",
+    priv_s8_li1_label: "Opphavsrett & varemerker (Åndsverkloven):",
+    priv_s8_li1_text: "Originalt innhold, tekster, maler og grafikk produsert av UiA Case Club er beskyttet etter åndsverkloven. Navn og logoer tilhørende Universitetet i Agder og samarbeidende bedrifter tilhører respektive rettighetshavere.",
+    priv_s8_li2_label: "Bilder & retten til eget bilde (Åndsverkloven § 104):",
+    priv_s8_li2_text: "Portretter og bilder fra samlinger publiseres kun med samtykke eller som lovlige situasjonsbilder fra åpne arrangementer. Ønsker du et bilde av deg selv fjernet, send e-post til uiacaseclub@gmail.com så fjerner vi det raskt.",
+    priv_s8_li3_label: "Universell utforming (Likestillings- og diskrimineringsloven §§ 17–18):",
+    priv_s8_li3_text: "Nettsiden er utviklet med fokus på tilgjengelighet, inkludert tastaturnavigasjon, høy kontrast i lys og mørk modus, justerbar tekststørrelse, semantisk HTML og støtte for redusert bevegelse. Meld gjerne fra til uiacaseclub@gmail.com hvis du opplever barrierer.",
+    priv_s8_li4_label: "Vilkår & eksterne lenker:",
+    priv_s8_li4_text: "Medlemskap og deltakelse er gratis og uforpliktende for UiA-studenter; program og datoer publiseres med forbehold om endringer. Nettsiden lenker til eksterne plattformer (Instagram, LinkedIn, Google), og UiA Case Club er ikke ansvarlig for tredjeparters innhold eller personvernpraksis.",
 
     // Join Us Modal
     join_modal_title: "Bli med i UiA Case Club",
@@ -2852,7 +2998,7 @@ const FALLBACK_UPCOMING_EVENTS = [
 ];
 
 function initBoardSheetSync() {
-  const grid = document.getElementById('upcoming-events-grid');
+  const grids = Array.from(document.querySelectorAll('.upcoming-events-grid'));
   const partnerPdfBtn = document.getElementById('btn-partner-pdf');
   const driveLiveBox = document.getElementById('resource-drive-live');
   const drivePlaceholderBox = document.getElementById('resource-drive-placeholder');
@@ -3053,7 +3199,7 @@ function initBoardSheetSync() {
   };
 
   const renderEvents = () => {
-    if (!grid) return;
+    if (!grids.length) return;
     const dict = I18N[currentLang] || I18N.en;
     const todayIso = new Date().toISOString().slice(0, 10);
 
@@ -3069,21 +3215,7 @@ function initBoardSheetSync() {
         return 0;
       });
 
-    grid.classList.toggle('is-single', visibleEvents.length === 1);
-    grid.classList.toggle('is-pair', visibleEvents.length === 2);
-    grid.replaceChildren();
-
-    if (!visibleEvents.length) {
-      const empty = document.createElement('p');
-      empty.className = 'upcoming-empty-state';
-      empty.textContent = dict.upcoming_empty || 'No upcoming events scheduled yet.';
-      grid.appendChild(empty);
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    visibleEvents.forEach(ev => {
+    const createEventCard = (ev) => {
       const card = document.createElement('article');
       card.className = ev.featured ? 'ios-card upcoming-event-card is-featured' : 'ios-card upcoming-event-card';
 
@@ -3183,10 +3315,26 @@ function initBoardSheetSync() {
       card.append(topRow, title, desc);
       if (metaParts.length) card.appendChild(meta);
       card.appendChild(actions);
-      fragment.appendChild(card);
-    });
+      return card;
+    };
 
-    grid.appendChild(fragment);
+    grids.forEach(grid => {
+      grid.classList.toggle('is-single', visibleEvents.length === 1);
+      grid.classList.toggle('is-pair', visibleEvents.length === 2);
+      grid.replaceChildren();
+
+      if (!visibleEvents.length) {
+        const empty = document.createElement('p');
+        empty.className = 'upcoming-empty-state';
+        empty.textContent = dict.upcoming_empty || 'No upcoming events scheduled yet.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      visibleEvents.forEach(ev => fragment.appendChild(createEventCard(ev)));
+      grid.appendChild(fragment);
+    });
   };
 
   window.__renderUpcomingEvents = renderEvents;

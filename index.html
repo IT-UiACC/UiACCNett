@@ -2226,9 +2226,9 @@
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
               </div>
-              <h3 class="member-card-title" data-i18n="members_c1_title">Ukentlige Workshops</h3>
+              <h3 class="member-card-title" data-i18n="members_c1_title">Workshops</h3>
               <p class="member-card-text" data-i18n="members_c1_desc">
-                Praktisk trening i problemløsning, tallanalyse og presentasjon, hver uke på campus.
+                Praktisk trening i problemløsning, tallanalyse og presentasjon på campus.
               </p>
             </div>
 
@@ -2261,9 +2261,29 @@
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Member Resource Library Banner & Live Google Drive Integration -->
-          <div class="resource-library-card reveal delay-2" id="member-resource-library">
+      <!-- Upcoming Events (Google Sheets Sync + Fallback) -->
+      <section class="section-container alt-surface" id="members-upcoming-events">
+        <div class="page-container center-col">
+          <h2 class="section-heading reveal" data-i18n="upcoming_heading">Kommende arrangementer</h2>
+          <p class="section-subheading reveal" data-i18n="upcoming_subheading">
+            Neste casekvelder, workshops og mesterskap på Campus Kristiansand.
+          </p>
+
+          <div class="upcoming-events-grid reveal" id="members-upcoming-events-grid" aria-live="polite"></div>
+
+          <p class="upcoming-events-note reveal" data-i18n="upcoming_note">
+            Flere datoer publiseres fortløpende på Instagram (@uiacaseclub) og i medlemsportalen.
+          </p>
+        </div>
+      </section>
+
+      <!-- Member Resource Library Banner & Live Google Drive Integration -->
+      <section class="section-container" id="members-resources-section">
+        <div class="page-container center-col">
+          <div class="resource-library-card reveal delay-2" id="member-resource-library" style="margin-top: 0;">
             <div class="resource-library-header">
               <span class="structure-eyebrow" data-i18n="members_lib_eyebrow">Google Disk • Live synkronisering</span>
               <h3 class="resource-library-title" data-i18n="members_lib_title">Ressursbibliotek for medlemmer</h3>
@@ -2310,96 +2330,177 @@
 
     <!-- ==================== VIEW 5: PRIVACY (PERSONVERN) ==================== -->
     <div class="spa-view" id="view-privacy" hidden>
-      <!-- Subpage Hero -->
-      <section class="subpage-hero">
+      <!-- Photo Hero -->
+      <section class="program-photo-hero is-privacy-hero">
+        <div class="program-hero-media" aria-hidden="true">
+          <img src="assets/photos/campus-uia-business-school.webp" alt="" class="program-hero-bg-img" width="1440" height="720" loading="eager" decoding="async">
+          <div class="program-hero-scrim"></div>
+        </div>
+        <div class="page-container center-col program-hero-foreground">
+          <span class="program-hero-pill reveal" data-i18n="priv_last_updated">Sist oppdatert: Desember 2026</span>
+          <h1 class="program-hero-title reveal" data-i18n="priv_hero_title">Juridisk & Personvernerklæring</h1>
+        </div>
+      </section>
+
+      <section class="program-intro-band is-compact-intro">
         <div class="page-container center-col">
-          <h1 class="subpage-title reveal" data-i18n="priv_hero_title">Personvern, Etterlevelse & Vilkår</h1>
           <p class="subpage-desc reveal delay-1" data-i18n="priv_hero_desc">
-            UiA Case Club er forpliktet til å beskytte brukernes personvern og etterleve alle gjeldende EU-forordninger (GDPR, EU AI Act, ePrivacy) og norsk lovverk (Personopplysningsloven, Ekomloven, Åndsverkloven).
+            UiA Case Club forplikter seg til å beskytte brukernes personvern og etterleve gjeldende norsk og europeisk regelverk, herunder personvernforordningen (GDPR), personopplysningsloven, ekomloven § 3-15, ePrivacy-direktivet, EU AI Act (forordning (EU) 2024/1689), åndsverkloven og likestillings- og diskrimineringsloven.
           </p>
         </div>
       </section>
 
       <!-- Legal Content Container -->
-      <section class="section-container" style="padding-top: 10px;">
-        <div class="page-container center-col">
+      <section class="section-container" style="padding-top: 36px;">
+        <div class="page-container">
           <div class="legal-content-wrapper">
-            <!-- Section 1: Controller -->
+            <!-- Section 1: Data Controller & Contact -->
             <div class="legal-section-block reveal">
               <div class="legal-section-header">
-                <h3 data-i18n="priv_s1_title">1. Behandlingsansvarlig</h3>
+                <h3 data-i18n="priv_s1_title">1. Behandlingsansvarlig & Kontakt</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s1_badge">GDPR art. 13</span>
               </div>
-              <p class="legal-body-text" data-i18n="priv_s1_text">
-                UiA Case Club er en uavhengig studentdrevet ideell forening tilknyttet Universitetet i Agder. Behandlingsansvarlig for personopplysninger behandlet via denne nettsiden er UiA Case Club, Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand. Henvendelser kan rettes til uiacaseclub@gmail.com.
+              <p class="legal-body-text" data-i18n="priv_s1_text1">
+                UiA Case Club er en uavhengig, studentdrevet ideell forening tilknyttet Universitetet i Agder (ikke en del av universitetets sentrale forvaltning). Foreningen ved styret er behandlingsansvarlig for personopplysninger som samles inn og behandles via denne nettsiden.
+              </p>
+              <p class="legal-body-text" data-i18n="priv_s1_text2">
+                Som ideell studentforening er UiA Case Club ikke lovpålagt å utpeke eget personvernombud etter GDPR artikkel 37. Alle spørsmål om personvern, innsyn eller sletting behandles direkte av styret via e-post.
               </p>
               <div class="legal-callout-box">
-                <strong>Offisielt Kontaktpunkt:</strong><br>
-                UiA Case Club • Universitetet i Agder • Campus Kristiansand<br>
-                Postboks 422, 4604 Kristiansand • E-post: <a href="mailto:uiacaseclub@gmail.com" class="direct-email-link">uiacaseclub@gmail.com</a>
+                <strong data-i18n="priv_s1_callout_title">Offisielt kontaktpunkt for personvern:</strong><br>
+                <span data-i18n="priv_s1_callout_addr">UiA Case Club • Campus Kristiansand, Universitetsveien 25, 4630 Kristiansand (Postboks 422, 4604 Kristiansand)</span><br>
+                <span data-i18n="priv_s1_callout_email_label">E-post:</span> <a href="mailto:uiacaseclub@gmail.com" class="direct-email-link">uiacaseclub@gmail.com</a>
               </div>
             </div>
 
-            <!-- Section 2: Personal Data Processing & Rights -->
+            <!-- Section 2: Personal Data Processing & Legal Basis -->
             <div class="legal-section-block reveal">
               <div class="legal-section-header">
-                <h3 data-i18n="priv_s2_title">2. Behandling av Personopplysninger (GDPR & Personopplysningsloven)</h3>
+                <h3 data-i18n="priv_s2_title">2. Personopplysninger, Formål & Rettslig Grunnlag</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s2_badge">GDPR art. 6 & 13</span>
               </div>
               <p class="legal-body-text" data-i18n="priv_s2_text">
-                Vi samler kun inn minimale personopplysninger som er strengt nødvendige for å besvare henvendelser og administrere medlemskap. Når du bruker «Kontakt oss»-skjemaet, sendes navn, e-postadresse, emne og melding direkte til styrets e-post (uiacaseclub@gmail.com) via FormSubmit utelukkende for å kunne svare deg. Ved medlemsregistrering via Google Forms samles navn, student-e-post, studieretning og kull inn.
-              </p>
-              
-              <h4 class="legal-subheading" data-i18n="priv_s2_legal_title">Rettslig Grunnlag:</h4>
-              <p class="legal-body-text" data-i18n="priv_s2_legal_desc">
-                Behandlingen er basert på eksplisitt samtykke (GDPR art. 6 nr. 1 bokstav a) avgitt ved innsending, samt berettiget interesse (GDPR art. 6 nr. 1 bokstav f) for å administrere foreningens studentaktiviteter.
+                Vi praktiserer streng dataminimering og samler kun inn personopplysninger som er nødvendige for foreningens drift, kommunikasjon og medlemstilbud:
               </p>
 
-              <h4 class="legal-subheading" data-i18n="priv_s2_rights_title">Dine Rettigheter:</h4>
-              <p class="legal-body-text" data-i18n="priv_s2_rights_desc">
-                Du har rett til innsyn, retting eller sletting av dine personopplysninger når som helst. Samtykke kan trekkes tilbake ved å kontakte uiacaseclub@gmail.com. Du har også rett til å klage til Datatilsynet (datatilsynet.no).
-              </p>
-              
               <ul class="legal-bullet-list">
-                <li><strong>Innsynsrett:</strong> Be om kopi av opplysninger vi har registrert om deg.</li>
-                <li><strong>Rett til retting:</strong> Be om korrigering av feilaktig kontaktinformasjon.</li>
-                <li><strong>Rett til sletting:</strong> Be om umiddelbar sletting fra medlemslister.</li>
-                <li><strong>Tilsynsmyndighet:</strong> Datatilsynet, Postboks 458 Sentrum, 0105 Oslo (<a href="https://www.datatilsynet.no" target="_blank" rel="noopener noreferrer" class="footer-privacy-link">datatilsynet.no</a>).</li>
+                <li><span><strong data-i18n="priv_s2_li1_label">Medlemsregistrering (Google Forms):</strong> <span data-i18n="priv_s2_li1_text">Fullt navn, e-postadresse, studieprogram og årstrinn, telefonnummer og valgfritt studentnummer. Formål: registrere medlemskap, sende invitasjoner til samlinger og casekvelder, og føre samlet medlemsoversikt. Grunnlag: oppfyllelse av medlemskapsforespørsel/avtale (GDPR art. 6 nr. 1 bokstav b) og samtykke (bokstav a).</span></span></li>
+                <li><span><strong data-i18n="priv_s2_li2_label">Kontaktskjema & bedriftssamarbeid (FormSubmit):</strong> <span data-i18n="priv_s2_li2_text">Navn, e-postadresse, emne og melding (inkludert eventuelle utkast fra casekveld-planleggeren). Formål: besvare henvendelser og koordinere samarbeid. Grunnlag: berettiget interesse i å besvare henvendelser (art. 6 nr. 1 bokstav f) og tiltak før avtale (bokstav b).</span></span></li>
+                <li><span><strong data-i18n="priv_s2_li3_label">Forespørsel om medlemsbevis / diplom (FormSubmit):</strong> <span data-i18n="priv_s2_li3_text">Fullt navn, e-postadresse, studieprogram og årstrinn, valgfritt studentnummer og innledning. Formål: verifisere aktivt medlemskap og utstede personlig bekreftelse til CV/LinkedIn. Grunnlag: oppfyllelse av forespørsel (art. 6 nr. 1 bokstav b).</span></span></li>
+                <li><span><strong data-i18n="priv_s2_li4_label">Styreportretter & arrangementsbilder:</strong> <span data-i18n="priv_s2_li4_text">Navn, styreverv, portrettbilder og situasjonsbilder fra samlinger og mesterskap. Grunnlag: samtykke (art. 6 nr. 1 bokstav a) eller berettiget interesse (bokstav f), samt åndsverkloven § 104.</span></span></li>
+                <li><span><strong data-i18n="priv_s2_li5_label">Teknisk leveranse (GitHub Pages):</strong> <span data-i18n="priv_s2_li5_text">Ved besøk behandles tekniske tilkoblingsdata (IP-adresse, tidspunkt, forespurt URL og nettlesertype) i serverlogger for sikkerhet, DDoS-vern og HTTPS-leveranse. Grunnlag: berettiget interesse i sikker drift (art. 6 nr. 1 bokstav f).</span></span></li>
+              </ul>
+
+              <h4 class="legal-subheading" data-i18n="priv_s2_vol_title">Frivillighet & ingen automatisert profilering:</h4>
+              <p class="legal-body-text" data-i18n="priv_s2_vol_text">
+                Det er frivillig å oppgi personopplysninger, og det foreligger ingen lovpålagt plikt til å dele dem med oss. Uten obligatoriske kontaktopplysninger kan vi imidlertid ikke registrere medlemskap, besvare henvendelser eller utstede medlemsbevis. Vi benytter ingen automatiserte avgjørelser eller profilering (GDPR art. 22).
+              </p>
+            </div>
+
+            <!-- Section 3: Retention & Information Security -->
+            <div class="legal-section-block reveal">
+              <div class="legal-section-header">
+                <h3 data-i18n="priv_s3_title">3. Lagringstid & Informasjonssikkerhet</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s3_badge">GDPR art. 5 & 32</span>
+              </div>
+              <p class="legal-body-text" data-i18n="priv_s3_text">
+                Personopplysninger lagres ikke lenger enn det som er nødvendig for formålet de ble samlet inn for:
+              </p>
+              <ul class="legal-bullet-list">
+                <li><span><strong data-i18n="priv_s3_li1_label">Medlemsregister:</strong> <span data-i18n="priv_s3_li1_text">Oppbevares så lenge du er aktiv studentmedlem i UiA Case Club. Medlemslistene gjennomgås jevnlig, og opplysninger slettes ved utmelding, fullførte studier eller på forespørsel.</span></span></li>
+                <li><span><strong data-i18n="priv_s3_li2_label">Kontakt- & samarbeidshenvendelser:</strong> <span data-i18n="priv_s3_li2_text">Slettes når saken er ferdigbehandlet eller ikke lenger aktuell for pågående samarbeid (normalt innen 12 måneder etter siste kontakt).</span></span></li>
+                <li><span><strong data-i18n="priv_s3_li3_label">Forespørsler om medlemsbevis:</strong> <span data-i18n="priv_s3_li3_text">Slettes etter at medlemsbevis er utstedt og eventuell oppfølging er avsluttet (normalt innen 12 måneder).</span></span></li>
+                <li><span><strong data-i18n="priv_s3_li4_label">Tekniske driftslogger:</strong> <span data-i18n="priv_s3_li4_text">Kortvarig operasjonell lagring hos GitHub Pages i henhold til deres sikkerhetsrutiner.</span></span></li>
+              </ul>
+              <h4 class="legal-subheading" data-i18n="priv_s3_sec_title">Tekniske og organisatoriske sikkerhetstiltak:</h4>
+              <p class="legal-body-text" data-i18n="priv_s3_sec_text">
+                Nettsiden leveres over kryptert HTTPS/TLS og har en statisk arkitektur uten egen webserver-database med brukerkontoer. Innebygde tredjepartsrammer benytter strenge personverninnstillinger (bl.a. referrerpolicy="no-referrer" og sandbox-begrensninger), og tilgang til foreningens e-post og medlemsregister er begrenset til autoriserte styremedlemmer med tofaktorautentisering.
+              </p>
+            </div>
+
+            <!-- Section 4: Processors, Third Parties & Non-EEA Transfers -->
+            <div class="legal-section-block reveal">
+              <div class="legal-section-header">
+                <h3 data-i18n="priv_s4_title">4. Databehandlere, Tredjeparter & Overføring utenfor EØS</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s4_badge">GDPR kap. V</span>
+              </div>
+              <p class="legal-body-text" data-i18n="priv_s4_text">
+                Vi selger, leier ut eller deler aldri personopplysninger med annonsører eller uvedkommende. For å drifte nettsiden og foreningens skjemaer benytter vi følgende tekniske leverandører (og ved eventuell overføring utenfor EØS benyttes godkjent overføringsgrunnlag som EU–US Data Privacy Framework eller EUs standardkontraktsklausuler, SCC):
+              </p>
+              <ul class="legal-bullet-list">
+                <li><span><strong data-i18n="priv_s4_li1_label">GitHub Pages (GitHub, Inc. / Microsoft, USA):</strong> <span data-i18n="priv_s4_li1_text">Statisk hosting og HTTPS/CDN-leveranse av nettsidens filer.</span></span></li>
+                <li><span><strong data-i18n="priv_s4_li2_label">Google LLC / Google Ireland Ltd. (Forms, Sheets, Drive, Fonts, Gmail):</strong> <span data-i18n="priv_s4_li2_text">Medlemsskjema, offentlig arrangementsoversikt, ressursmappe for medlemmer, skrifttyper og styrets e-postmottak (uiacaseclub@gmail.com).</span></span></li>
+                <li><span><strong data-i18n="priv_s4_li3_label">FormSubmit (formsubmit.co):</strong> <span data-i18n="priv_s4_li3_text">Teknisk videresending av henvendelser fra kontaktskjema og forespørsler om medlemsbevis til styrets e-postadresse.</span></span></li>
+                <li><span><strong data-i18n="priv_s4_li4_label">Elfsight (elfsightcdn.com):</strong> <span data-i18n="priv_s4_li4_text">Visning av offentlig Instagram-feed (@uiacaseclub) på forsiden; behandler teknisk forespørselsdata (IP-adresse og nettlesertype) når feeden lastes.</span></span></li>
               </ul>
             </div>
 
-            <!-- Section 3: Cookie Policy -->
+            <!-- Section 5: Cookies, Local Storage & Third-Party Embeds -->
             <div class="legal-section-block reveal">
               <div class="legal-section-header">
-                <h3 data-i18n="priv_s3_title">3. Informasjonskapsler & Sporing (Ekomloven § 3-15)</h3>
-              </div>
-              <p class="legal-body-text" data-i18n="priv_s3_text">
-                Denne nettsiden benytter ikke sporings-cookies, kommersielle piksler eller tredjeparts atferdsanalyse. Vi lagrer utelukkende tekniske preferanser lokalt (valgt språk, tema og lesebuffer for offentlige arrangementslister fra Google Sheets/Google Disk i localStorage), som er strengt nødvendig for nettsidens funksjon og unntatt fra samtykkekrav etter ekomloven § 3-15 og ePrivacy-direktivet.
-              </p>
-              <div class="legal-callout-box">
-                <strong>Sporingsstatus:</strong> Ingen tredjeparts sporere • Ingen annonsekapsler • Personvernorientert nordisk arkitektur.
-              </div>
-            </div>
-
-            <!-- Section 4: AI Transparency & Vibe Coding -->
-            <div class="legal-section-block reveal">
-              <div class="legal-section-header">
-                <h3 data-i18n="priv_s4_title">4. KI-Åpenhet & Vibe Coding Erklæring (EU AI Act art. 50)</h3>
-              </div>
-              <p class="legal-body-text" data-i18n="priv_s4_text">
-                I henhold til artikkel 50 i EUs forordning om kunstig intelligens (forordning (EU) 2024/1689), opplyser vi åpent om at nettsidens tekniske kildekode, strukturelle oppbygning og innledende digitale elementer er utarbeidet med bistand fra kunstig intelligens ('Vibe coding'). Alt innhold, organisasjonsvedtak og faglige ressurser kvalitetssikres, redigeres og publiseres under fullt redaksjonelt ansvar av styret i UiA Case Club.
-              </p>
-              <div class="legal-callout-box">
-                <strong>Menneskelig tilsyn:</strong> Veiledet, kvalitetssikret og vedlikeholdt av studentstyret i UiA Case Club.
-              </div>
-            </div>
-
-            <!-- Section 5: Intellectual Property & External Links -->
-            <div class="legal-section-block reveal">
-              <div class="legal-section-header">
-                <h3 data-i18n="priv_s5_title">5. Opphavsrett & Eksterne Lenker (Åndsverkloven)</h3>
+                <h3 data-i18n="priv_s5_title">5. Informasjonskapsler (Cookies) & Lokal Lagring</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s5_badge">Ekomloven § 3-15</span>
               </div>
               <p class="legal-body-text" data-i18n="priv_s5_text">
-                Alt originalt innhold, tekster og grafikk på denne nettsiden er beskyttet etter den norske åndsverkloven. Navnet og logoen til Universitetet i Agder tilhører Universitetet i Agder. Nettstedet inneholder lenker til eksterne tjenester (Google Forms, Instagram, LinkedIn); UiA Case Club fraskriver seg ansvar for innhold eller personvernpraksis på eksterne nettsider.
+                Etter norsk ekomlov § 3-15 (i kraft 1. januar 2025) og ePrivacy-direktivet gjelder reglene både for tradisjonelle cookies og nettleserens localStorage. Her er en nøyaktig oversikt over hva som faktisk skjer på denne nettsiden:
               </p>
+              <ul class="legal-bullet-list">
+                <li><span><strong data-i18n="priv_s5_li1_label">Førsteparts cookies & analyse:</strong> <span data-i18n="priv_s5_li1_text">UiA Case Club setter ingen egne HTTP-cookies og har ingen analyseverktøy, annonsekapsler eller sporingspiksler (ingen Google Analytics, Meta Pixel e.l.). GitHub Pages setter heller ikke cookies for statiske sider.</span></span></li>
+                <li><span><strong data-i18n="priv_s5_li2_label">Strengt nødvendig localStorage (unntatt samtykke):</strong> <span data-i18n="priv_s5_li2_text">Vi lagrer kun fire tekniske nøkler lokalt uten personopplysninger: uiacc_lang_v2 (valgt språk), uiacc_theme (lys/mørk modus), uiacc_text_size (tekststørrelse) og uiacc_board_sheet_cache_v2 (5 minutters lesebuffer for offentlig arrangementsliste). Dette er strengt nødvendig for dine egne visningsvalg og grunnleggende funksjon, og unntatt samtykkekrav etter ekomloven § 3-15.</span></span></li>
+                <li><span><strong data-i18n="priv_s5_li3_label">Tredjeparts-embeds & eksterne ressurser:</strong> <span data-i18n="priv_s5_li3_text">Instagram-feeden fra Elfsight på forsiden kan sette en kortvarig teknisk visningskapsel (elfsight_viewed_recently, ca. 15 sek) og lokal mellomlagring for å hindre dobbelttelling av visninger. Den innebygde Google Disk-mappen på medlemssiden lastes med referrerpolicy="no-referrer" og kobler mot drive.google.com, der Google kan lese eller sette egne tekniske kapsler dersom nettleseren tillater tredjeparts cookies. Google Fonts og Google Sheets henter skrifttyper og offentlige lister uten sporings-cookies, men mottar teknisk tilkoblingsdata (IP-adresse).</span></span></li>
+                <li><span><strong data-i18n="priv_s5_li4_label">Slik styrer du dette:</strong> <span data-i18n="priv_s5_li4_text">Du kan når som helst blokkere tredjeparts cookies eller slette nettstedsdata (localStorage) via innstillingene i nettleseren din.</span></span></li>
+              </ul>
+              <div class="legal-callout-box">
+                <strong data-i18n="priv_s5_callout_label">Sporingsstatus:</strong> <span data-i18n="priv_s5_callout_text">Ingen egne cookies • Ingen analyse- eller reklamesporing • Kun nødvendig localStorage og dokumenterte tredjeparts-embeds.</span>
+              </div>
+            </div>
+
+            <!-- Section 6: Data Subject Rights & Supervisory Authorities -->
+            <div class="legal-section-block reveal">
+              <div class="legal-section-header">
+                <h3 data-i18n="priv_s6_title">6. Dine Rettigheter & Klageadgang</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s6_badge">GDPR art. 15–22</span>
+              </div>
+              <p class="legal-body-text" data-i18n="priv_s6_text">
+                Etter personvernforordningen (GDPR) har du omfattende rettigheter over egne opplysninger. Henvendelser sendes til uiacaseclub@gmail.com og besvares uten ugrunnet opphold, senest innen 30 dager (GDPR art. 12 nr. 3):
+              </p>
+              <ul class="legal-bullet-list">
+                <li><span><strong data-i18n="priv_s6_li1_label">Innsyn, retting & sletting (art. 15–17):</strong> <span data-i18n="priv_s6_li1_text">Du kan be om kopi av registrerte opplysninger, korrigering av feil eller umiddelbar sletting («retten til å bli glemt»).</span></span></li>
+                <li><span><strong data-i18n="priv_s6_li2_label">Begrensning, protest & dataportabilitet (art. 18, 20 & 21):</strong> <span data-i18n="priv_s6_li2_text">Du kan kreve begrenset behandling, protestere mot behandling basert på berettiget interesse, eller få utlevert opplysninger i et strukturert, maskinlesbart format.</span></span></li>
+                <li><span><strong data-i18n="priv_s6_li3_label">Tilbaketrekking av samtykke (art. 7 nr. 3):</strong> <span data-i18n="priv_s6_li3_text">Samtykke (for eksempel til medlemsbevis eller publisering av bilde) kan når som helst trekkes tilbake uten at det påvirker lovligheten av behandling før tilbaketrekkingen.</span></span></li>
+                <li><span><strong data-i18n="priv_s6_li4_label">Klage til tilsynsmyndighet (art. 77):</strong> <span data-i18n="priv_s6_li4_text">Mener du vi bryter personvernreglene, kan du klage til Datatilsynet (Postboks 458 Sentrum, 0105 Oslo, datatilsynet.no). For spørsmål om ekomloven § 3-15 fører også Nkom (nkom.no) tilsyn.</span></span></li>
+              </ul>
+            </div>
+
+            <!-- Section 7: AI Transparency & Development Disclosure -->
+            <div class="legal-section-block reveal">
+              <div class="legal-section-header">
+                <h3 data-i18n="priv_s7_title">7. KI-Åpenhet & Utviklingserklæring</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s7_badge">EU AI Act art. 50</span>
+              </div>
+              <p class="legal-body-text" data-i18n="priv_s7_text">
+                I tråd med åpenhetsprinsippene i EUs forordning om kunstig intelligens (EU AI Act – forordning (EU) 2024/1689, artikkel 50) opplyser vi åpent om at denne nettsidens tekniske kildekode, strukturelle oppbygning og utvalgte innledende digitale elementer er utarbeidet med bistand fra kunstig intelligens («Vibe coding»).
+              </p>
+              <p class="legal-body-text" data-i18n="priv_s7_text2">
+                Nettsiden inneholder ingen interaktive KI-chatboter, ingen KI-drevet profilering og ingen automatisert behandling av besøkendes personopplysninger.
+              </p>
+              <div class="legal-callout-box">
+                <strong data-i18n="priv_s7_callout_label">Menneskelig tilsyn & redaksjonelt ansvar:</strong> <span data-i18n="priv_s7_callout_text">Alt innhold, styreinformasjon, medlemstilbud og faglige ressurser kvalitetssikres, godkjennes og vedlikeholdes av det valgte styret i UiA Case Club.</span>
+              </div>
+            </div>
+
+            <!-- Section 8: Copyright, Image Rights, Accessibility & Terms -->
+            <div class="legal-section-block reveal">
+              <div class="legal-section-header">
+                <h3 data-i18n="priv_s8_title">8. Opphavsrett, Bilder, Tilgjengelighet & Vilkår</h3>
+                <span class="legal-badge-pill" data-i18n="priv_s8_badge">Åndsverkloven & WCAG</span>
+              </div>
+              <ul class="legal-bullet-list">
+                <li><span><strong data-i18n="priv_s8_li1_label">Opphavsrett & varemerker (Åndsverkloven):</strong> <span data-i18n="priv_s8_li1_text">Originalt innhold, tekster, maler og grafikk produsert av UiA Case Club er beskyttet etter åndsverkloven. Navn og logoer tilhørende Universitetet i Agder og samarbeidende bedrifter tilhører respektive rettighetshavere.</span></span></li>
+                <li><span><strong data-i18n="priv_s8_li2_label">Bilder & retten til eget bilde (Åndsverkloven § 104):</strong> <span data-i18n="priv_s8_li2_text">Portretter og bilder fra samlinger publiseres kun med samtykke eller som lovlige situasjonsbilder fra åpne arrangementer. Ønsker du et bilde av deg selv fjernet, send e-post til uiacaseclub@gmail.com så fjerner vi det raskt.</span></span></li>
+                <li><span><strong data-i18n="priv_s8_li3_label">Universell utforming (Likestillings- og diskrimineringsloven §§ 17–18):</strong> <span data-i18n="priv_s8_li3_text">Nettsiden er utviklet med fokus på tilgjengelighet, inkludert tastaturnavigasjon, høy kontrast i lys og mørk modus, justerbar tekststørrelse, semantisk HTML og støtte for redusert bevegelse. Meld gjerne fra til uiacaseclub@gmail.com hvis du opplever barrierer.</span></span></li>
+                <li><span><strong data-i18n="priv_s8_li4_label">Vilkår & eksterne lenker:</strong> <span data-i18n="priv_s8_li4_text">Medlemskap og deltakelse er gratis og uforpliktende for UiA-studenter; program og datoer publiseres med forbehold om endringer. Nettsiden lenker til eksterne plattformer (Instagram, LinkedIn, Google), og UiA Case Club er ikke ansvarlig for tredjeparters innhold eller personvernpraksis.</span></span></li>
+              </ul>
             </div>
           </div>
         </div>
@@ -2415,25 +2516,51 @@
         <a href="#home" class="brand-link" data-target="home" aria-label="UiA Case Club Home">
           <img src="assets/logo.webp" alt="UiA Case Club" class="footer-logo-img" width="160" height="44" loading="lazy" decoding="async">
         </a>
-        <p class="footer-desc">
-          University of Agder • Universitetsveien 25, 4630 Kristiansand, Norway
+        <p class="footer-desc" data-i18n="footer_address">
+          Universitetet i Agder • Campus Kristiansand • Universitetsveien 25, 4630 Kristiansand
         </p>
       </div>
 
       <div class="footer-links">
         <a href="#home" data-target="home" data-i18n="nav_home">Hjem</a>
+        <a href="#case-club" data-target="case-club" data-i18n="nav_case_club">UiA Case Club</a>
+        <a href="#case-teams" data-target="case-teams" data-i18n="nav_case_teams">UiA Case Teams</a>
         <a href="#partners" data-target="partners" data-i18n="nav_partners">Næringsliv</a>
         <a href="#about" data-target="about" data-i18n="nav_about">Om oss</a>
         <a href="#board" data-target="board" data-i18n="nav_board">Styret</a>
         <a href="#members" data-target="members" data-i18n="nav_members">Medlemmer</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJ9Ol_Li7k5ljvVv1ecCOG3ly1c0FMGzlRXK3NAT-8b0hvaA/viewform?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener noreferrer" data-i18n="footer_join">Bli med</a>
-        <a href="mailto:uiacaseclub@gmail.com" data-i18n="footer_contact">Kontakt</a>
-        <a href="#privacy" data-target="privacy" data-i18n="footer_privacy">Personvern & Vilkår</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJ9Ol_Li7k5ljvVv1ecCOG3ly1c0FMGzlRXK3NAT-8b0hvaA/viewform?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener noreferrer" class="btn-join-trigger" data-i18n="footer_join">Bli med</a>
+      </div>
+
+      <div class="footer-social-row">
+        <a href="https://www.instagram.com/uiacaseclub" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="UiA Case Club Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/company/102478436/" target="_blank" rel="noopener noreferrer" class="footer-social-pill" aria-label="UiA Case Club LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="mailto:uiacaseclub@gmail.com" class="footer-social-pill direct-email-link" aria-label="Send e-post til UiA Case Club">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>uiacaseclub@gmail.com</span>
+        </a>
       </div>
 
       <div class="footer-bottom">
         <p class="footer-copy">&copy; <span id="current-year">2026</span> UiA Case Club. <span data-i18n="footer_rights">Alle rettigheter reservert. Studentdrevet ideell organisasjon.</span></p>
-        <p class="footer-ai-note"><span data-i18n="footer_ai_note">Dette nettstedet ble generert ved bruk av Vibe coding (AI-generert).</span> • <a href="#privacy" data-target="privacy" class="footer-privacy-link" data-i18n="footer_compliance_link">Juridisk & Personvernerklæring</a></p>
+        <p class="footer-legal-note"><a href="#privacy" data-target="privacy" class="footer-privacy-link" data-i18n="footer_compliance_link">Juridisk & Personvernerklæring</a></p>
       </div>
     </div>
   </footer>
